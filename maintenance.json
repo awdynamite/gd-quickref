@@ -1,0 +1,232 @@
+{
+  "platform": "Subaru Impreza GD (2002-2007)",
+  "engine_family": "GD Platform / SOHC",
+  "category": "maintenance",
+  "record_count": 10,
+  "maintenance": [
+    {
+      "id": "maint-gd-general-precautions",
+      "item": "General Maintenance Safety Precautions",
+      "interval": "As needed / Pre-service",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Mandatory safety instructions covering SRS airbag handling (wait 20 seconds after disconnecting battery negative terminal), ABS servicing, jack stand safety points, and avoiding electrical damage to the ECM.",
+      "warnings": [
+        "Always disconnect the negative battery terminal and wait at least 20 seconds to discharge electrical power before working near airbag components.",
+        "Never apply paint, lubricants, or thread locker to seating surfaces unless specified, as it alters clamping torque."
+      ],
+      "search_terms": [
+        "safety precautions",
+        "airbag disable",
+        "jack points",
+        "lifting",
+        "battery disconnect"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 1-25)"
+    },
+    {
+      "id": "maint-gd-tire-rotation",
+      "item": "Tire rotation",
+      "interval": "Every 7,500 miles (12,000 km) or 7.5 months",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Rotate tires regularly to ensure even wear across all four tires.",
+      "warnings": [],
+      "search_terms": [
+        "tire rotation",
+        "maintenance schedule"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 26-50)"
+    },
+    {
+      "id": "maint-gd-engine-oil-severe",
+      "item": "Engine oil replacement (Severe conditions)",
+      "interval": "Every 3,750 miles (6,000 km) or 3.75 months",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Replace engine oil and filter more frequently when operating in high humidity, mountainous, dusty, or heavy towing conditions.",
+      "warnings": [],
+      "search_terms": [
+        "engine oil",
+        "oil change",
+        "severe service",
+        "maintenance schedule"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 26-50)"
+    },
+    {
+      "id": "maint-gd-engine-oil-filter",
+      "item": "Engine Oil Filter Replacement",
+      "interval": "Every oil change",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Apply a thin coat of clean engine oil to the filter seal, thread on by hand until seated, then tighten an additional 2/3 to 3/4 turn.",
+      "warnings": [
+        "Do not over-tighten, or oil leaks may occur."
+      ],
+      "search_terms": [
+        "oil filter",
+        "filter replacement",
+        "oil change"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 51-75)"
+    },
+    {
+      "id": "maint-gd-timing-belt-inspection",
+      "item": "Camshaft Drive Belt Inspection & Width Check",
+      "interval": "Periodic inspection",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Crank engine at least four rotations to inspect backing for cracks. Measure belt width: SOHC minimum width is 27 mm (1.06 in); DOHC minimum width is 30 mm (1.18 in). Replace if worn.",
+      "warnings": [
+        "Align all timing marks correctly during installation to avoid piston and valve interference."
+      ],
+      "search_terms": [
+        "timing belt",
+        "camshaft drive belt",
+        "belt width",
+        "timing inspection"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 51-75)"
+    },
+    {
+      "id": "maint-gd-suspension-rust-check",
+      "item": "Suspension Salt Damage and Rust Inspection",
+      "interval": "Every 12 months after lapse of 60 months (in winter salt-sprayed districts)",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "Inspect suspension parts for damage and rust caused by winter road salt. Apply rust prevention or replace parts as needed.",
+      "warnings": [
+        "Critical in regions where salt is sprayed on roads during winter."
+      ],
+      "search_terms": [
+        "suspension rust",
+        "salt damage",
+        "periodic maintenance"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 76-82)"
+    },
+    {
+      "id": "maint-gd-brake-fluid-replacement",
+      "component": "Brake Fluid Replacement Sequence",
+      "section": "Brake Fluid / Air Bleeding",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "specs": {
+        "bleeding_sequence": "1. Front Right -> 2. Rear Left -> 3. Front Left -> 4. Rear Right"
+      },
+      "plain_summary": "Bleed and replace brake fluid in the specified diagonal sequence: Front Right, Rear Left, Front Left, Rear Right.",
+      "warnings": [
+        "Keep the master cylinder reservoir tank filled during the entire bleeding process to prevent air entry."
+      ],
+      "search_terms": [
+        "brake fluid replacement",
+        "bleeding sequence",
+        "air bleeding order"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "5 - Chassis (Pages 401-425)"
+    },
+    {
+      "id": "maint-gd-parking-brake-break-in",
+      "component": "Parking Brake Lining Break-in",
+      "section": "PB-11 / Parking Brake Assembly",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "interval_description": "After replacing parking brake linings",
+      "plain_summary": "Drive vehicle at ~35 km/h (22 MPH), push release button, pull parking brake lever gently for ~200 meters (0.12 miles). Allow 5-10 minutes to cool, repeat once, then re-adjust.",
+      "warnings": [
+        "Ensure the parking brake cools down for 5 to 10 minutes between runs to prevent overheating."
+      ],
+      "search_terms": [
+        "parking brake break-in",
+        "lining replacement",
+        "adjustment after replacement"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "5 - Chassis (Pages 426-450)"
+    },
+    {
+      "id": "maint-sohc-fuel-water-condensation",
+      "task": "Preventing Fuel Tank Water Condensation & Cold-Weather Fuel Care",
+      "section": "FU(SOHC)-71",
+      "trims": [
+        "SOHC"
+      ],
+      "plain_summary": "When storing a car or driving in freezing weather, keep the tank topped up (or drained if stored long-term), refill before the tank runs near empty, and drain water/condensation from the fuel filter and tank when needed.",
+      "warnings": [
+        "In prolonged sub-freezing (below 32°F / 0°C) conditions, topping off regularly helps prevent condensation buildup—drain water after winter if detected."
+      ],
+      "search_terms": [
+        "fuel water",
+        "condensation",
+        "winter fuel",
+        "fuel filter",
+        "storage"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "SOHC",
+      "source_pdf": "2 - SOHC Engine.pdf"
+    },
+    {
+      "id": "maint-sohc-fuel-filter-and-evap-check",
+      "task": "Fuel Filter Inspection & EVAP/Fuel Hose Condition Check",
+      "section": "FU(SOHC)-26, FU(SOHC)-65, FU(SOHC)-70, EC(SOHC)-5, EC(SOHC)-6",
+      "trims": [
+        "SOHC"
+      ],
+      "plain_summary": "Check the fuel filter for dirt or trapped water, replace it when clogged or at its service interval, and inspect fuel/EVAP hoses and clamps for cracks, wear, or loose fittings.",
+      "warnings": [
+        "Relieve fuel pressure before disconnecting fuel filter lines and replace damaged hoses or clamps."
+      ],
+      "search_terms": [
+        "fuel filter",
+        "maintenance",
+        "evap hoses",
+        "fuel hoses",
+        "water in fuel"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "SOHC",
+      "source_pdf": "2 - SOHC Engine.pdf"
+    }
+  ]
+}

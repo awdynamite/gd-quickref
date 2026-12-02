@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GD QuickRef | Prototype</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <meta name="theme-color" content="#0f1115"><style>
+    :root {
+      --bg-dark: #0f1115;
+      --card-bg: #181b21;
+      --border: #282c35;
+      --accent: #ff6b00;
+      --accent-subtle: rgba(255, 107, 0, 0.15);
+      --text: #e6e8eb;
+      --text-muted: #8c939e;
+      --badge-bg: #222730;
+      --warning-bg: #2a1b12;
+      --warning-border: #803e00;
+      --warning-text: #ffb066;
+      --success: #2ecc71;
+      --star-active: #f1c40f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 60px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 21, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .action-btn {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .action-btn.active {
+      background: rgba(46, 204, 113, 0.15);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .search-wrapper { position: relative; margin-bottom: 10px; }
+    #search {
+      width: 100%;
+      padding: 12px 14px 12px 38px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+    }
+
+    .chip-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chip-scroll::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: var(--badge-bg);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--accent-subtle);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .chip.pinned-chip.active {
+      background: rgba(241, 196, 15, 0.15);
+      border-color: var(--star-active);
+      color: var(--star-active);
+    }
+
+    main {
+      max-width: 680px;
+      margin: 16px auto;
+      padding: 0 16px;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-list { display: flex; flex-direction: column; gap: 12px; }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      position: relative;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      padding-right: 32px;
+    }
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .card-type {
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--badge-bg);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pin-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--border);
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px;
+      transition: color 0.15s ease, transform 0.1s ease;
+    }
+    .pin-btn:hover { transform: scale(1.15); }
+    .pin-btn.pinned {
+      color: var(--star-active);
+    }
+
+    .torque-pill {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      background: #102015;
+      border: 1px solid #1e4526;
+      color: var(--success);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin: 4px 0;
+    }
+    .torque-secondary {
+      font-size: 0.75rem;
+      color: #72a87f;
+      font-weight: 500;
+    }
+
+    .specs-grid {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 10px;
+      background: var(--bg-dark);
+      padding: 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+    }
+    .spec-key { color: var(--text-muted); font-weight: 600; }
+    .spec-val { color: var(--text); font-family: monospace; }
+
+    .summary-text { font-size: 0.85rem; color: #ced3dc; }
+    .warning-box {
+      background: var(--warning-bg);
+      border-left: 3px solid var(--warning-border);
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      color: var(--warning-text);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+    .trims-list { display: flex; gap: 4px; }
+    .trim-tag {
+      background: var(--badge-bg);
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    #debug-box {
+      padding: 12px;
+      background: #1e1215;
+      border: 1px solid #6b242a;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      display: none;
+    }
+    #debug-box button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-row">
+      <div class="title">⚡ GD QUICKREF</div>
+      <div class="header-actions">
+        <button id="wakeBtn" class="action-btn" onclick="toggleWakeLock()">☀️ AWAKE: OFF</button>
+        <button id="unitBtn" class="action-btn" onclick="toggleUnits()">FT-LBS</button>
+      </div>
+    </div>
+
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="Search bolt, clearance, P0300, 75w90..." oninput="triggerSearch()">
+    </div>
+
+    <div class="chip-scroll" style="margin-bottom: 6px;">
+      <div class="chip active" data-cat="all" onclick="setCategory('all', this)">All Types</div>
+      <div class="chip pinned-chip" data-cat="pinned" onclick="setCategory('pinned', this)" id="pinnedChip">⭐ Pinned (0)</div>
+      <div class="chip" data-cat="torque" onclick="setCategory('torque', this)">Torque Specs</div>
+      <div class="chip" data-cat="specs" onclick="setCategory('specs', this)">Clearances</div>
+      <div class="chip" data-cat="ts" onclick="setCategory('ts', this)">Diagnostic / DTC</div>
+      <div class="chip" data-cat="maint" onclick="setCategory('maint', this)">Maintenance & Fluids</div>
+    </div>
+
+    <div class="chip-scroll">
+      <div class="chip active" data-trim="all" onclick="setTrim('all', this)">All Trims</div>
+      <div class="chip" data-trim="2.5RS" onclick="setTrim('2.5RS', this)">2.5RS / 2.5i</div>
+      <div class="chip" data-trim="WRX" onclick="setTrim('WRX', this)">WRX</div>
+      <div class="chip" data-trim="STI" onclick="setTrim('STI', this)">STI</div>
+    </div>
+  </header>
+
+  <main>
+    <div id="debug-box">
+      <div id="debug-msg">Checking data files...</div>
+      <input type="file" id="filePicker" multiple accept=".json" style="display:none;" onchange="handleManualFiles(event)">
+      <button onclick="document.getElementById('filePicker').click()">Select JSONs Manually</button>
+    </div>
+
+    <div class="status-bar">
+      <span id="recordCount">Loading records...</span>
+      <span id="loadStatus">Initializing</span>
+    </div>
+
+    <div id="results" class="card-list"></div>
+  </main>
+
+  <script>
+    let masterDatabase = [];
+    let currentCategory = 'all';
+    let currentTrim = 'all';
+    let useImperial = true;
+    let wakeLockSentinel = null;
+
+    // Load pinned IDs from localStorage
+    const PINNED_STORAGE_KEY = 'gd_quickref_pinned_ids';
+    let pinnedIds = new Set(JSON.parse(localStorage.getItem(PINNED_STORAGE_KEY) || '[]'));
+
+    const DATA_FILES = [
+      'torque_specs.json',
+      'mechanical_specs.json',
+      'troubleshooting.json',
+      'maintenance.json'
+    ];
+
+    function extractArray(rawJson) {
+      if (Array.isArray(rawJson)) return rawJson;
+      if (rawJson && typeof rawJson === 'object') {
+        for (const k of ['torque_specs', 'mechanical_specs', 'troubleshooting', 'fluids', 'maintenance', 'records', 'items', 'data']) {
+          if (Array.isArray(rawJson[k])) return rawJson[k];
+        }
+        const vals = Object.values(rawJson);
+        if (vals.length > 0 && typeof vals[0] === 'object' && !Array.isArray(vals[0])) {
+          return vals;
+        }
+      }
+      return [];
+    }
+
+    function normalizeRecords(rawInput) {
+      const arr = extractArray(rawInput);
+      return arr.map((item, idx) => {
+        if (!item || typeof item !== 'object') return null;
+        const idStr = String(item.id || `rec-${idx}`);
+        
+        let recType = 'specs';
+        if (idStr.startsWith('torq-')) recType = 'torque';
+        else if (idStr.startsWith('ts-')) recType = 'ts';
+        else if (idStr.startsWith('fl-') || idStr.startsWith('maint-')) recType = 'maint';
+
+        return {
+          ...item,
+          id: idStr,
+          _type: recType,
+          _searchIndex: [
+            item.component || '',
+            item.symptom || '',
+            item.item || '',
+            item.system || '',
+            item.plain_summary || '',
+            Array.isArray(item.search_terms) ? item.search_terms.join(' ') : '',
+            Array.isArray(item.possible_causes) ? item.possible_causes.join(' ') : ''
+          ].join(' ').toLowerCase()
+        };
+      }).filter(Boolean);
+    }
+
+    async function initApp() {
+      updatePinnedBadge();
+      let loaded = [];
+      let loadErrors = [];
+
+      for (const path of DATA_FILES) {
+        try {
+          const res = await fetch(path);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const raw = await res.json();
+          const items = normalizeRecords(raw);
+          loaded = loaded.concat(items);
+        } catch (e) {
+          loadErrors.push(`${path} (${e.message})`);
+        }
+      }
+
+      if (loaded.length > 0) {
+        masterDatabase = loaded;
+        document.getElementById('loadStatus').textContent = `${masterDatabase.length} loaded`;
+        triggerSearch();
+      } else {
+        const debugBox = document.getElementById('debug-box');
+        debugBox.style.display = 'block';
+        document.getElementById('debug-msg').innerHTML = 
+          `<b>Could not auto-load files:</b><br>${loadErrors.join('<br>')}<br><br>` +
+          `Click below to manually select the 4 JSON files from <code>C:\\GD_App_Work</code>:`;
+        document.getElementById('recordCount').textContent = '0 records loaded';
+      }
+    }
+
+    function handleManualFiles(event) {
+      const files = event.target.files;
+      if (!files.length) return;
+
+      let count = 0;
+      masterDatabase = [];
+
+      Array.from(files).forEach(file => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const raw = JSON.parse(e.target.result);
+            masterDatabase = masterDatabase.concat(normalizeRecords(raw));
+          } catch (err) {
+            console.error('Parse error on ' + file.name, err);
+          }
+          count++;
+          if (count === files.length) {
+            document.getElementById('debug-box').style.display = 'none';
+            document.getElementById('loadStatus').textContent = `${masterDatabase.length} loaded`;
+            triggerSearch();
+          }
+        };
+        reader.readAsText(file);
+      });
+    }
+
+    function setCategory(cat, el) {
+      currentCategory = cat;
+      document.querySelectorAll('[data-cat]').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      triggerSearch();
+    }
+
+    function setTrim(trim, el) {
+      currentTrim = trim;
+      document.querySelectorAll('[data-trim]').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+      triggerSearch();
+    }
+
+    function toggleUnits() {
+      useImperial = !useImperial;
+      document.getElementById('unitBtn').textContent = useImperial ? 'FT-LBS' : 'NM';
+      triggerSearch();
+    }
+
+    // --- Screen Wake Lock API ---
+    async function toggleWakeLock() {
+      const btn = document.getElementById('wakeBtn');
+      if (!('wakeLock' in navigator)) {
+        alert('Wake Lock is not supported on this browser or requires HTTPS.');
+        return;
+      }
+
+      if (wakeLockSentinel !== null) {
+        await wakeLockSentinel.release();
+        wakeLockSentinel = null;
+        btn.textContent = '☀️ AWAKE: OFF';
+        btn.classList.remove('active');
+      } else {
+        try {
+          wakeLockSentinel = await navigator.wakeLock.request('screen');
+          btn.textContent = '☀️ AWAKE: ON';
+          btn.classList.add('active');
+          wakeLockSentinel.addEventListener('release', () => {
+            wakeLockSentinel = null;
+            btn.textContent = '☀️ AWAKE: OFF';
+            btn.classList.remove('active');
+          });
+        } catch (err) {
+          console.warn('Wake Lock request failed:', err);
+          btn.textContent = '☀️ AWAKE: OFF';
+          btn.classList.remove('active');
+        }
+      }
+    }
+
+    // --- Pinning & Favorites ---
+    function togglePin(id) {
+      if (pinnedIds.has(id)) {
+        pinnedIds.delete(id);
+      } else {
+        pinnedIds.add(id);
+      }
+      localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(Array.from(pinnedIds)));
+      updatePinnedBadge();
+      triggerSearch();
+    }
+
+    function updatePinnedBadge() {
+      const chip = document.getElementById('pinnedChip');
+      if (chip) chip.textContent = `⭐ Pinned (${pinnedIds.size})`;
+    }
+
+    function triggerSearch() {
+      const query = document.getElementById('search').value.trim().toLowerCase();
+      const resultsDiv = document.getElementById('results');
+
+      const filtered = masterDatabase.filter(item => {
+        if (currentCategory === 'pinned') {
+          if (!pinnedIds.has(item.id)) return false;
+        } else if (currentCategory !== 'all' && item._type !== currentCategory) {
+          return false;
+        }
+
+        if (currentTrim !== 'all') {
+          const trims = item.trims || [];
+          if (trims.length > 0 && !trims.includes(currentTrim)) return false;
+        }
+        if (!query) return true;
+        return item._searchIndex.includes(query);
+      });
+
+      document.getElementById('recordCount').textContent = `${filtered.length} matches of ${masterDatabase.length} total`;
+
+      const displayList = filtered.slice(0, 50);
+      resultsDiv.innerHTML = displayList.map(renderCard).join('');
+    }
+
+    function renderCard(item) {
+      const isPinned = pinnedIds.has(item.id);
+      const trimsHtml = (item.trims || ['All']).map(t => `<span class="trim-tag">${t}</span>`).join('');
+      
+      let mainMetricHtml = '';
+      if (item._type === 'torque' && item.value) {
+        const primary = useImperial ? `${item.value.ft_lbs} ft-lbs` : `${item.value.nm} Nm`;
+        const secondary = useImperial ? `(${item.value.nm} Nm)` : `(${item.value.ft_lbs} ft-lbs)`;
+        mainMetricHtml = `
+          <div class="torque-pill">
+            <span>${primary}</span>
+            <span class="torque-secondary">${secondary}</span>
+          </div>`;
+      }
+
+      let specsHtml = '';
+      if (item.specs && typeof item.specs === 'object' && Object.keys(item.specs).length > 0) {
+        specsHtml = `<div class="specs-grid">` +
+          Object.entries(item.specs).map(([k, v]) => `
+            <div class="spec-key">${k.replace(/_/g, ' ')}:</div>
+            <div class="spec-val">${v}</div>
+          `).join('') + `</div>`;
+      }
+
+      let warningsHtml = '';
+      if (Array.isArray(item.warnings) && item.warnings.length > 0) {
+        warningsHtml = item.warnings.map(w => `<div class="warning-box">⚠️ ${w}</div>`).join('');
+      }
+
+      const title = item.component || item.symptom || item.item || item.system || 'Specification';
+
+      return `
+        <div class="card">
+          <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePin('${item.id}')" title="Pin Spec">
+            ${isPinned ? '★' : '☆'}
+          </button>
+          <div class="card-header">
+            <div class="card-title">${title}</div>
+            <div class="card-type">${item._type}</div>
+          </div>
+          ${mainMetricHtml}
+          ${specsHtml}
+          ${item.plain_summary ? `<div class="summary-text">${item.plain_summary}</div>` : ''}
+          ${warningsHtml}
+          <div class="card-meta">
+            <span>${item.section || 'GD Chassis'}</span>
+            <div class="trims-list">${trimsHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+// Register Service Worker for Offline PWA Support
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then((reg) => console.log('Service Worker Registered! Scope:', reg.scope))
+          .catch((err) => console.warn('Service Worker registration failed:', err));
+      });
+    }
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
