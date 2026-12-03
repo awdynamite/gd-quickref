@@ -627,11 +627,11 @@
         "STI"
       ],
       "value": {
-        "nm": 79.0,
-        "kgf_m": 7.94,
-        "ft_lbs": 73.7
+        "nm": 7.4,
+        "kgf_m": 0.75,
+        "ft_lbs": 5.4
       },
-      "plain_summary": "Torque the engine ground terminal and fuel pipe protectors RH/LH to 73.7 ft-lbs.",
+      "plain_summary": "Torque the engine ground terminal and fuel pipe protectors RH/LH to 5.4 ft-lbs.",
       "warnings": [],
       "search_terms": [
         "engine ground",
@@ -651,11 +651,11 @@
         "STI"
       ],
       "value": {
-        "nm": 79.0,
-        "kgf_m": 7.94,
-        "ft_lbs": 73.7
+        "nm": 7.4,
+        "kgf_m": 0.75,
+        "ft_lbs": 5.4
       },
-      "plain_summary": "Torque the right-hand fuel pipe protector mounting bolts to 73.7 ft-lbs.",
+      "plain_summary": "Torque the right-hand fuel pipe protector mounting bolts to 5.4 ft-lbs.",
       "warnings": [],
       "search_terms": [
         "fuel pipe protector",
@@ -674,11 +674,11 @@
         "STI"
       ],
       "value": {
-        "nm": 79.0,
-        "kgf_m": 7.94,
-        "ft_lbs": 73.7
+        "nm": 7.4,
+        "kgf_m": 0.75,
+        "ft_lbs": 5.4
       },
-      "plain_summary": "Torque the left-hand fuel pipe protector mounting bolts to 73.7 ft-lbs.",
+      "plain_summary": "Torque the left-hand fuel pipe protector mounting bolts to 5.4 ft-lbs.",
       "warnings": [],
       "search_terms": [
         "fuel pipe protector",
