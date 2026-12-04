@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.awdynamite.gdquickref",
+        "sha256_cert_fingerprints": ["1B:B5:B1:A9:DA:10:59:CC:AA:1D:05:35:4F:F3:13:AF:2B:9E:6B:2D:2E:9D:38:DB:49:D9:57:0B:4E:3C:42:D3"]
+      }
+    }]
