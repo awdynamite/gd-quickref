@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    
+    <radialGradient id="bgTile" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1c1f26" />
+      <stop offset="100%" stop-color="#0a0b0d" />
+    </radialGradient>
+
+    
+    <filter id="amberGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="7" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  
+  <rect width="512" height="512" rx="115" fill="url(#bgTile)" />
+
+  
+  <g id="CEL-Frame" filter="url(#amberGlow)">
+    
+    <path d="M 100 170 
+             L 145 170 
+             L 145 110 
+             L 225 110 
+             L 225 140 
+             L 287 140 
+             L 287 110 
+             L 367 110 
+             L 367 170 
+             L 412 170 
+             L 412 285 
+             L 352 285 
+             L 352 345 
+             L 160 345 
+             L 160 285 
+             L 100 285 Z" fill="#FF9900" fill-opacity="0.08" stroke="#FF9900" stroke-width="16" stroke-linejoin="round" stroke-linecap="round" />
+
+    
+    <path d="M 72 205 L 100 205 M 72 250 L 100 250" stroke="#FF9900" stroke-width="14" stroke-linecap="round" />
+  </g>
+
+  
+  <text x="256" y="278" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Eurostile&#39;, &#39;Montserrat&#39;, &#39;Impact&#39;, sans-serif" font-size="140" font-weight="900" letter-spacing="-1px" fill="#0A5CFF" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">GD</text>
+
+  
+  <text x="256" y="425" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, &#39;Eurostile&#39;, &#39;Montserrat&#39;, &#39;Segoe UI&#39;, sans-serif" font-size="44" font-weight="800" letter-spacing="10px" fill="#E6004C">QUICKREF</text>
+</svg>
