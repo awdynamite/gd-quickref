@@ -1389,6 +1389,34 @@
       "source_pdf": "3 - DOHC Engine (Pages 376-400)"
     },
     {
+      "id": "ts-gd-dtc-p0300",
+      "symptom": "DTC P0300: Random / Multiple Cylinder Misfire Detected",
+      "section": "Engine Diagnostics (OBD-II)",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "plain_summary": "ECM detected misfires occurring across multiple cylinders rather than a single isolated cylinder, often accompanied by flashing CEL, rough idle, or hesitation under load.",
+      "possible_causes": [
+        "Vacuum leaks (intake manifold gaskets, PCV hoses, turbo inlet, or intercooler couplings)",
+        "Low fuel pressure, clogged fuel filter, or failing fuel pump",
+        "Worn or improperly gapped spark plugs or failing ignition coils",
+        "Dirty or faulty Mass Air Flow (MAF) sensor",
+        "Low compression or jumped timing belt teeth"
+      ],
+      "search_terms": [
+        "P0300",
+        "random misfire",
+        "multiple cylinder misfire",
+        "rough idle",
+        "flashing cel"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "3 - DOHC Engine / 2 - SOHC Engine (Diagnostics)"
+    },
+    {
       "id": "ts-gd-dtc-misfire-p0301-p0304",
       "symptom": "DTC P0301, P0302, P0303, P0304: Cylinder 1-4 Misfire Detected",
       "section": "EN(DOHC TURBO)",
@@ -4642,7 +4670,7 @@
     {
       "id": "ts-gd-diff-oil-leakage",
       "component": "Rear Differential",
-      "symptom": "Oil leakage from differential housing, seals, plugs, or covers",
+      "symptom": "Rear Differential: Oil Leakage",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4671,7 +4699,7 @@
     {
       "id": "ts-gd-diff-seizure",
       "component": "Rear Differential",
-      "symptom": "Seizure of internal differential components",
+      "symptom": "Rear Differential: Seizure",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4696,7 +4724,7 @@
     {
       "id": "ts-gd-diff-internal-damage",
       "component": "Rear Differential",
-      "symptom": "Internal gear or bearing damage, chipped teeth",
+      "symptom": "Rear Differential: Internal Damage",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4723,7 +4751,7 @@
     {
       "id": "ts-gd-diff-noise-starting-shifting",
       "component": "Rear Differential",
-      "symptom": "Noises when starting or shifting gears",
+      "symptom": "Rear Differential: Noise When Starting or Shifting",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4750,7 +4778,7 @@
     {
       "id": "ts-gd-diff-noise-cornering",
       "component": "Rear Differential",
-      "symptom": "Noises when cornering",
+      "symptom": "Rear Differential: Noise When Cornering",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4776,7 +4804,7 @@
     {
       "id": "ts-gd-diff-gear-noises",
       "component": "Rear Differential",
-      "symptom": "Constant gear whining, howling, or rumbling noises",
+      "symptom": "Rear Differential: Gear Noises",
       "section": "General Diagnostic Table",
       "trims": [
         "2.5RS",
@@ -4824,28 +4852,6 @@
         "vibration",
         "propeller shaft",
         "noise"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 151-175)"
-    },
-    {
-      "id": "ts-gd-wheel-shimmy",
-      "symptom": "Front wheel shimmy",
-      "section": "Drive Shaft System",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "plain_summary": "Shimmy is often caused by issues with the hub bearing assembly.",
-      "possible_causes": [
-        "Worn or damaged hub bearing"
-      ],
-      "search_terms": [
-        "shimmy",
-        "wheel",
-        "hub bearing"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",

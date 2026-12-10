@@ -2,7 +2,7 @@
   "platform": "Subaru Impreza GD (2002-2007)",
   "engine_family": "GD Platform / SOHC",
   "category": "torque_specs",
-  "record_count": 600,
+  "record_count": 589,
   "torque_specs": [
     {
       "id": "torq-gd-engine-oil-drain-plug",
@@ -449,9 +449,9 @@
       "source_pdf": "3 - DOHC Engine (Pages 1-25)"
     },
     {
-      "id": "torq-gd-throttle-body-to-manifold",
-      "component": "Throttle Body to Intake Manifold",
-      "section": "Throttle Body",
+      "id": "torq-gd-throttle-body",
+      "component": "Throttle body to intake manifold",
+      "section": "FU(DOHC TURBO)-27",
       "trims": [
         "WRX",
         "STI"
@@ -461,17 +461,17 @@
         "kgf_m": 2.2,
         "ft_lbs": 15.9
       },
-      "plain_summary": "Tighten the throttle body bolts to the intake manifold to 22 Nm (15.9 ft-lbs).",
+      "plain_summary": "Install the throttle body with a new gasket, torquing bolts to 15.9 ft-lbs.",
       "warnings": [
-        "Always use a new gasket."
+        "Replace gasket with a new one."
       ],
       "search_terms": [
         "throttle body",
-        "torque"
+        "intake manifold"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 1-25)"
+      "source_pdf": "3 - DOHC Engine (Pages 26-50)"
     },
     {
       "id": "torq-gd-fuel-pressure-regulator",
@@ -522,9 +522,9 @@
       "source_pdf": "3 - DOHC Engine (Pages 1-25)"
     },
     {
-      "id": "torq-gd-knock-sensor-p001-p025",
+      "id": "torq-gd-knock-sensor",
       "component": "Knock Sensor",
-      "section": "Crankshaft/Camshaft/Knock Sensors",
+      "section": "FU(DOHC TURBO)-32",
       "trims": [
         "WRX",
         "STI"
@@ -534,17 +534,17 @@
         "kgf_m": 2.4,
         "ft_lbs": 17.4
       },
-      "plain_summary": "Tighten the knock sensor bolt to 24 Nm (17.4 ft-lbs).",
+      "plain_summary": "Torque the knock sensor to 17.4 ft-lbs. Position the cord at a 60-degree angle relative to the engine rear.",
       "warnings": [
-        "Ensure the sensor is clean and properly seated."
+        "Ensure correct wire orientation (60-degree angle to engine rear)."
       ],
       "search_terms": [
         "knock sensor",
-        "torque"
+        "detonation sensor"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 1-25)"
+      "source_pdf": "3 - DOHC Engine (Pages 26-50)"
     },
     {
       "id": "torq-gd-fuel-pipe-left",
@@ -588,31 +588,6 @@
       "search_terms": [
         "purge control solenoid",
         "solenoid valve"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 26-50)"
-    },
-    {
-      "id": "torq-gd-throttle-body",
-      "component": "Throttle body to intake manifold",
-      "section": "FU(DOHC TURBO)-27",
-      "trims": [
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 22.0,
-        "kgf_m": 2.2,
-        "ft_lbs": 15.9
-      },
-      "plain_summary": "Install the throttle body with a new gasket, torquing bolts to 15.9 ft-lbs.",
-      "warnings": [
-        "Replace gasket with a new one."
-      ],
-      "search_terms": [
-        "throttle body",
-        "intake manifold"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -752,31 +727,6 @@
       "search_terms": [
         "camshaft position sensor",
         "CMP"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 26-50)"
-    },
-    {
-      "id": "torq-gd-knock-sensor",
-      "component": "Knock Sensor",
-      "section": "FU(DOHC TURBO)-32",
-      "trims": [
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 24.0,
-        "kgf_m": 2.4,
-        "ft_lbs": 17.4
-      },
-      "plain_summary": "Torque the knock sensor to 17.4 ft-lbs. Position the cord at a 60-degree angle relative to the engine rear.",
-      "warnings": [
-        "Ensure correct wire orientation (60-degree angle to engine rear)."
-      ],
-      "search_terms": [
-        "knock sensor",
-        "detonation sensor"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -3503,9 +3453,9 @@
       "source_pdf": "4 - Transmission (Pages 51-75)"
     },
     {
-      "id": "torq-gd-at-drain-plug-p051-p075",
+      "id": "torq-gd-atf-drain-plug",
       "component": "ATF drain plug",
-      "section": "Extension Case Oil Seal",
+      "section": "Shift Solenoids, Duty Solenoids and ATF Temperature Sensor - Removal",
       "trims": [
         "2.5RS",
         "WRX",
@@ -3516,15 +3466,16 @@
         "kgf_m": 2.5,
         "ft_lbs": 18.1
       },
-      "plain_summary": "Tighten the automatic transmission fluid drain plug to 18.1 ft-lbs.",
+      "plain_summary": "Tighten the ATF drain plug securely to 25 N·m (18.1 ft-lb) after draining fluid.",
       "warnings": [],
       "search_terms": [
         "ATF drain plug",
-        "transmission drain plug"
+        "transmission drain plug",
+        "torque spec"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 51-75)"
+      "source_pdf": "4 - Transmission (Pages 76-100)"
     },
     {
       "id": "torq-gd-at-inhibitor-switch",
@@ -3743,31 +3694,6 @@
         "oil pan",
         "transmission oil pan",
         "liquid gasket",
-        "torque spec"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 76-100)"
-    },
-    {
-      "id": "torq-gd-atf-drain-plug",
-      "component": "ATF drain plug",
-      "section": "Shift Solenoids, Duty Solenoids and ATF Temperature Sensor - Removal",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 25.0,
-        "kgf_m": 2.5,
-        "ft_lbs": 18.1
-      },
-      "plain_summary": "Tighten the ATF drain plug securely to 25 N·m (18.1 ft-lb) after draining fluid.",
-      "warnings": [],
-      "search_terms": [
-        "ATF drain plug",
-        "transmission drain plug",
         "torque spec"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
@@ -4347,9 +4273,9 @@
       "source_pdf": "4 - Transmission (Pages 226-250)"
     },
     {
-      "id": "torq-gd-trans-case-8mm",
-      "component": "Transmission case 8 mm bolts",
-      "section": "MT-7 / Transmission Case",
+      "id": "torq-gd-trans-case-8mm-p276-p300",
+      "component": "Transmission Case 8 mm Bolts",
+      "section": "MT-55 / Transmission Case",
       "trims": [
         "2.5RS",
         "WRX",
@@ -4360,16 +4286,18 @@
         "kgf_m": 2.5,
         "ft_lbs": 18.1
       },
-      "plain_summary": "Standard tightening torque for 8 mm bolts on the transmission case.",
-      "warnings": [],
+      "plain_summary": "Tighten the 8 mm transmission case coupling bolts to 25 N·m (18.1 ft-lb). Insert bolts from the bottom and nuts at the top.",
+      "warnings": [
+        "Ensure drive pinion shim and input shaft holder shim are not caught between case halves."
+      ],
       "search_terms": [
-        "transmission case",
-        "8mm bolt",
-        "case bolt torque"
+        "transmission case bolts",
+        "case tightening torque",
+        "8mm bolt transmission"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 226-250)"
+      "source_pdf": "4 - Transmission (Pages 276-300)"
     },
     {
       "id": "torq-gd-trans-case-10mm",
@@ -4676,58 +4604,6 @@
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
       "source_pdf": "4 - Transmission (Pages 251-275)"
-    },
-    {
-      "id": "torq-gd-trans-case-8mm-p276-p300",
-      "component": "Transmission Case 8 mm Bolts",
-      "section": "MT-55 / Transmission Case",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 25.0,
-        "kgf_m": 2.5,
-        "ft_lbs": 18.1
-      },
-      "plain_summary": "Tighten the 8 mm transmission case coupling bolts to 25 N·m (18.1 ft-lb). Insert bolts from the bottom and nuts at the top.",
-      "warnings": [
-        "Ensure drive pinion shim and input shaft holder shim are not caught between case halves."
-      ],
-      "search_terms": [
-        "transmission case bolts",
-        "case tightening torque",
-        "8mm bolt transmission"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 276-300)"
-    },
-    {
-      "id": "torq-gd-trans-case-10mm-p276-p300",
-      "component": "Transmission Case 10 mm Bolts",
-      "section": "MT-55 / Transmission Case",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 39.0,
-        "kgf_m": 4.0,
-        "ft_lbs": 28.9
-      },
-      "plain_summary": "Tighten the 10 mm transmission case coupling bolts to 39 N·m (28.9 ft-lb).",
-      "warnings": [],
-      "search_terms": [
-        "transmission case bolts",
-        "10mm bolt torque",
-        "transmission housing bolts"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 276-300)"
     },
     {
       "id": "torq-gd-trans-case-ball-bearing",
@@ -6065,33 +5941,6 @@
       "source_pdf": "5 - Chassis (Pages 76-100)"
     },
     {
-      "id": "torq-gd-rear-diff-drain-plug-p076-p100",
-      "component": "Rear Differential Oil Drain Plug",
-      "section": "Rear Differential - Front Oil Seal",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 49.0,
-        "kgf_m": 5.0,
-        "ft_lbs": 36.2
-      },
-      "plain_summary": "Apply fluid packing to the drain plug threads before installing and tightening to specification.",
-      "warnings": [
-        "Apply fluid packing to prevent gear oil leaks."
-      ],
-      "search_terms": [
-        "drain plug",
-        "differential drain torque",
-        "gear oil plug"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 76-100)"
-    },
-    {
       "id": "torq-gd-propeller-shaft-bush-t1",
       "component": "Propeller Shaft Bush T1",
       "section": "DS - Drive Shaft System",
@@ -6457,31 +6306,6 @@
         "axle nut",
         "front axle",
         "wheel bearing"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 126-150)"
-    },
-    {
-      "id": "torq-gd-wheel-nuts-p126-p150",
-      "component": "Wheel nuts",
-      "section": "Front Axle",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 90.0,
-        "kgf_m": 9.2,
-        "ft_lbs": 66.5
-      },
-      "plain_summary": "Tighten wheel nuts to 66.5 ft-lbs.",
-      "warnings": [],
-      "search_terms": [
-        "wheel nuts",
-        "wheels",
-        "torque"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -7046,60 +6870,6 @@
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
       "source_pdf": "5 - Chassis (Pages 226-250)"
-    },
-    {
-      "id": "torq-gd-abs-sensor-bolt",
-      "component": "ABS sensor installation bolts",
-      "section": "ABS (Diagnostics)",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 32.0,
-        "kgf_m": 3.3,
-        "ft_lbs": 24.0
-      },
-      "plain_summary": "Tighten the ABS sensor mounting bolts to 32 N·m (24 ft-lb) securely to prevent sensor gap issues and erratic readings.",
-      "warnings": [
-        "Ensure sensor gap is within specifications after tightening."
-      ],
-      "search_terms": [
-        "ABS sensor",
-        "sensor bolt",
-        "torque spec"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 276-300)"
-    },
-    {
-      "id": "torq-gd-abs-sensor-installation-p301-p325",
-      "component": "ABS Sensor Installation Bolts",
-      "section": "ABS (Diagnostics)",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 32.0,
-        "kgf_m": 3.3,
-        "ft_lbs": 24.0
-      },
-      "plain_summary": "Tighten the ABS sensor mounting bolts to 32 N·m (24 ft-lb) to ensure proper sensor positioning and gap.",
-      "warnings": [
-        "Ensure no dirt or debris is trapped under the sensor mounting flange."
-      ],
-      "search_terms": [
-        "ABS sensor torque",
-        "wheel speed sensor bolt",
-        "ABS sensor installation"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 301-325)"
     },
     {
       "id": "torq-gd-front-caliper-bleeder",
@@ -7926,31 +7696,6 @@
       "source_pdf": "5 - Chassis (Pages 401-425)"
     },
     {
-      "id": "torq-gd-air-bleeder-screw",
-      "component": "Air bleeder screw",
-      "section": "Brake Booster / Air Bleeding",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 8.0,
-        "kgf_m": 0.8,
-        "ft_lbs": 5.8
-      },
-      "plain_summary": "Tighten air bleeder screws on brake cylinders/calipers to 5.8 ft-lbs.",
-      "warnings": [],
-      "search_terms": [
-        "bleeder screw",
-        "bleed valve",
-        "torque"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 401-425)"
-    },
-    {
       "id": "torq-gd-proportioning-valve-flare-nut",
       "component": "Proportioning valve to brake pipe flare nut",
       "section": "Proportioning Valve",
@@ -8557,32 +8302,6 @@
       "search_terms": [
         "steering rack mounting bolts",
         "gearbox clamp torque"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 451-475)"
-    },
-    {
-      "id": "torq-gd-tie-rod-end-castle-nut-p451-p475",
-      "component": "Tie-rod end castle nut",
-      "section": "PS - Steering Gearbox",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 27.0,
-        "kgf_m": 2.75,
-        "ft_lbs": 19.9
-      },
-      "plain_summary": "Tighten the tie-rod end castle nut to 27 N·m (19.9 ft-lbs), then tighten further within 60 degrees to align the cotter pin hole with a slot.",
-      "warnings": [
-        "Do not hit the cap at the bottom of the tie-rod end with a hammer when connecting."
-      ],
-      "search_terms": [
-        "tie rod end nut",
-        "castle nut torque"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -11307,7 +11026,7 @@
         "rear diff",
         "rear differential",
         "gear oil",
-        "75w90",
+        "75W-90",
         "diff fluid",
         "drain plug"
       ],

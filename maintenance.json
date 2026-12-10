@@ -159,7 +159,8 @@
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 401-425)"
+      "source_pdf": "5 - Chassis (Pages 401-425)",
+      "item": "Brake Fluid Replacement Sequence"
     },
     {
       "id": "maint-gd-parking-brake-break-in",
@@ -182,7 +183,9 @@
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 426-450)"
+      "source_pdf": "5 - Chassis (Pages 426-450)",
+      "item": "Parking Brake Lining Break-in",
+      "interval": "After replacing parking brake linings"
     },
     {
       "id": "maint-sohc-fuel-water-condensation",
@@ -204,7 +207,8 @@
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
+      "source_pdf": "2 - SOHC Engine.pdf",
+      "item": "Preventing Fuel Tank Water Condensation & Cold-Weather Fuel Care"
     },
     {
       "id": "maint-sohc-fuel-filter-and-evap-check",
@@ -226,7 +230,8 @@
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
+      "source_pdf": "2 - SOHC Engine.pdf",
+      "item": "Fuel Filter Inspection & EVAP/Fuel Hose Condition Check"
     }
   ]
 }

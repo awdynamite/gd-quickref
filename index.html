@@ -223,15 +223,107 @@
 
     .specs-grid {
       display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 4px 10px;
+      grid-template-columns: minmax(115px, 44%) 1fr;
+      gap: 6px 10px;
       background: var(--bg-dark);
-      padding: 8px;
+      padding: 8px 10px;
       border-radius: 6px;
       font-size: 0.8rem;
+      align-items: baseline;
     }
     .spec-key { color: var(--text-muted); font-weight: 600; }
-    .spec-val { color: var(--text); font-family: monospace; }
+    .spec-val { color: var(--text); font-family: monospace; word-break: break-word; }
+
+    .interval-pill {
+      display: inline-block;
+      background: #141c2b;
+      border: 1px solid #263859;
+      color: #8ab4f8;
+      padding: 4px 9px;
+      border-radius: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin: 2px 0;
+    }
+
+    .causes-box {
+      background: var(--bg-dark);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      color: #ced3dc;
+    }
+    .causes-title {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 4px;
+    }
+    .causes-box ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+    .causes-box li {
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 32px 16px;
+      background: var(--card-bg);
+      border: 1px dashed #2e3440;
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+    .empty-state strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .reset-btn {
+      margin-top: 12px;
+      background: var(--accent);
+      color: #000;
+      border: none;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.8rem;
+    }
+
+    .load-more-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 11px;
+      background: var(--card-bg);
+      border: 1px solid #2e3440;
+      color: var(--accent);
+      font-weight: 700;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .load-more-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .app-footer {
+      margin-top: 28px;
+      padding: 16px 12px 24px;
+      border-top: 1px solid #22262f;
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      text-align: center;
+    }
+    .app-footer strong {
+      color: #ced3dc;
+    }
 
     .summary-text { font-size: 0.85rem; color: #ced3dc; }
     .warning-box {
@@ -292,7 +384,7 @@
 
     <div class="search-wrapper">
       <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="Search bolt, clearance, P0300, 75w90..." oninput="triggerSearch()">
+      <input type="text" id="search" placeholder="Search bolt, clearance, P0300, 75W-90..." oninput="triggerSearch()">
     </div>
 
     <div class="chip-scroll" style="margin-bottom: 6px;">
@@ -325,10 +417,19 @@
     </div>
 
     <div id="results" class="card-list"></div>
+    <button id="loadMoreBtn" class="load-more-btn" style="display:none;" onclick="showMoreResults()">Show More</button>
+
+    <footer class="app-footer">
+      <strong>GD QuickRef — 2002–2007 Subaru Impreza (GD Chassis: 2.5RS / 2.5i, WRX, STI)</strong><br>
+      Compiled from 2002–2007 Subaru Impreza Factory Service Manual reference sections (SOHC &amp; DOHC).<br>
+      <em>Disclaimer: For reference only. Always verify critical fastener torque sequences, clearances, and safety procedures against the official Subaru Factory Service Manual before service.</em>
+    </footer>
   </main>
 
   <script>
     let masterDatabase = [];
+    let currentFiltered = [];
+    let visibleLimit = 50;
     let currentCategory = 'all';
     let currentTrim = 'all';
     let useImperial = true;
@@ -359,30 +460,59 @@
       return [];
     }
 
+    function normalizeFluidText(str) {
+      return String(str || '').replace(/\b(\d{2})w[-]?(\d{2,3})\b/gi, '$1W-$2');
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
     function normalizeRecords(rawInput) {
       const arr = extractArray(rawInput);
       return arr.map((item, idx) => {
         if (!item || typeof item !== 'object') return null;
         const idStr = String(item.id || `rec-${idx}`);
-        
+        const titleStr = String(item.component || item.symptom || item.item || item.system || '').toLowerCase();
+
         let recType = 'specs';
-        if (idStr.startsWith('torq-')) recType = 'torque';
-        else if (idStr.startsWith('ts-')) recType = 'ts';
-        else if (idStr.startsWith('fl-') || idStr.startsWith('maint-')) recType = 'maint';
+        if (idStr.startsWith('torq-')) {
+          recType = 'torque';
+        } else if (idStr.startsWith('ts-')) {
+          recType = 'ts';
+        } else if (idStr.startsWith('fl-') || idStr.startsWith('maint-')) {
+          recType = 'maint';
+        } else if (
+          /capacity|fluid|gear oil|engine oil|coolant|atf/.test(titleStr) &&
+          !/clearance|runout|backlash|pressure|thickness|gap/.test(titleStr)
+        ) {
+          // Route pure fluid capacity/reference cards under Maintenance & Fluids
+          recType = 'maint';
+        }
+
+        const specsText = (item.specs && typeof item.specs === 'object')
+          ? Object.entries(item.specs).map(([k, v]) => `${k} ${v}`).join(' ')
+          : '';
+
+        const rawIndex = [
+          item.component || '',
+          item.symptom || '',
+          item.item || '',
+          item.system || '',
+          item.section || '',
+          item.interval || '',
+          item.plain_summary || '',
+          specsText,
+          Array.isArray(item.warnings) ? item.warnings.join(' ') : '',
+          Array.isArray(item.search_terms) ? item.search_terms.join(' ') : '',
+          Array.isArray(item.possible_causes) ? item.possible_causes.join(' ') : ''
+        ].join(' ');
 
         return {
           ...item,
           id: idStr,
           _type: recType,
-          _searchIndex: [
-            item.component || '',
-            item.symptom || '',
-            item.item || '',
-            item.system || '',
-            item.plain_summary || '',
-            Array.isArray(item.search_terms) ? item.search_terms.join(' ') : '',
-            Array.isArray(item.possible_causes) ? item.possible_causes.join(' ') : ''
-          ].join(' ').toLowerCase()
+          _searchIndex: normalizeFluidText(rawIndex).toLowerCase()
         };
       }).filter(Boolean);
     }
@@ -411,9 +541,9 @@
       } else {
         const debugBox = document.getElementById('debug-box');
         debugBox.style.display = 'block';
-        document.getElementById('debug-msg').innerHTML = 
+        document.getElementById('debug-msg').innerHTML =
           `<b>Could not auto-load files:</b><br>${loadErrors.join('<br>')}<br><br>` +
-          `Click below to manually select the 4 JSON files from <code>C:\\GD_App_Work</code>:`;
+          `Click below to manually select the 4 JSON files from <code>C:\GD_App_Work</code>:`;
         document.getElementById('recordCount').textContent = '0 records loaded';
       }
     }
@@ -459,10 +589,19 @@
       triggerSearch();
     }
 
+    function resetFilters() {
+      document.getElementById('search').value = '';
+      currentCategory = 'all';
+      currentTrim = 'all';
+      document.querySelectorAll('[data-cat]').forEach(c => c.classList.toggle('active', c.dataset.cat === 'all'));
+      document.querySelectorAll('[data-trim]').forEach(c => c.classList.toggle('active', c.dataset.trim === 'all'));
+      triggerSearch();
+    }
+
     function toggleUnits() {
       useImperial = !useImperial;
       document.getElementById('unitBtn').textContent = useImperial ? 'FT-LBS' : 'NM';
-      triggerSearch();
+      renderVisibleCards();
     }
 
     // --- Screen Wake Lock API ---
@@ -505,7 +644,11 @@
       }
       localStorage.setItem(PINNED_STORAGE_KEY, JSON.stringify(Array.from(pinnedIds)));
       updatePinnedBadge();
-      triggerSearch();
+      if (currentCategory === 'pinned') {
+        triggerSearch();
+      } else {
+        renderVisibleCards();
+      }
     }
 
     function updatePinnedBadge() {
@@ -513,11 +656,26 @@
       if (chip) chip.textContent = `⭐ Pinned (${pinnedIds.size})`;
     }
 
-    function triggerSearch() {
-      const query = document.getElementById('search').value.trim().toLowerCase();
-      const resultsDiv = document.getElementById('results');
+    function matchesTokens(searchIndex, tokens) {
+      for (const tok of tokens) {
+        // Enforce word boundaries on DTC codes (e.g. P0301 won't match P1301) and fluid grades
+        if (/^[pbcu]\d{4}$/i.test(tok) || /^\d{2}w-\d{2,3}$/i.test(tok)) {
+          const rx = new RegExp(`\\b${escapeRegex(tok)}\\b`, 'i');
+          if (!rx.test(searchIndex)) return false;
+        } else {
+          if (!searchIndex.includes(tok)) return false;
+        }
+      }
+      return true;
+    }
 
-      const filtered = masterDatabase.filter(item => {
+    function triggerSearch() {
+      const rawQuery = document.getElementById('search').value.trim();
+      const normQuery = normalizeFluidText(rawQuery).toLowerCase();
+      const tokens = normQuery.split(/\s+/).filter(Boolean);
+      visibleLimit = 50;
+
+      currentFiltered = masterDatabase.filter(item => {
         if (currentCategory === 'pinned') {
           if (!pinnedIds.has(item.id)) return false;
         } else if (currentCategory !== 'all' && item._type !== currentCategory) {
@@ -528,20 +686,50 @@
           const trims = item.trims || [];
           if (trims.length > 0 && !trims.includes(currentTrim)) return false;
         }
-        if (!query) return true;
-        return item._searchIndex.includes(query);
+        if (tokens.length === 0) return true;
+        return matchesTokens(item._searchIndex, tokens);
       });
 
-      document.getElementById('recordCount').textContent = `${filtered.length} matches of ${masterDatabase.length} total`;
+      document.getElementById('recordCount').textContent = `${currentFiltered.length} matches of ${masterDatabase.length} total`;
+      renderVisibleCards();
+    }
 
-      const displayList = filtered.slice(0, 50);
+    function showMoreResults() {
+      visibleLimit += 50;
+      renderVisibleCards();
+    }
+
+    function renderVisibleCards() {
+      const resultsDiv = document.getElementById('results');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+      if (currentFiltered.length === 0) {
+        loadMoreBtn.style.display = 'none';
+        resultsDiv.innerHTML = `
+          <div class="empty-state">
+            <strong>No matching specs found</strong>
+            Try fewer words, check the DTC code, or switch back to All Types / All Trims.<br>
+            <button class="reset-btn" onclick="resetFilters()">Reset Search &amp; Filters</button>
+          </div>`;
+        return;
+      }
+
+      const displayList = currentFiltered.slice(0, visibleLimit);
       resultsDiv.innerHTML = displayList.map(renderCard).join('');
+
+      const remaining = currentFiltered.length - displayList.length;
+      if (remaining > 0) {
+        loadMoreBtn.style.display = 'block';
+        loadMoreBtn.textContent = `Show More (${remaining} remaining)`;
+      } else {
+        loadMoreBtn.style.display = 'none';
+      }
     }
 
     function renderCard(item) {
       const isPinned = pinnedIds.has(item.id);
       const trimsHtml = (item.trims || ['All']).map(t => `<span class="trim-tag">${t}</span>`).join('');
-      
+
       let mainMetricHtml = '';
       if (item._type === 'torque' && item.value) {
         const primary = useImperial ? `${item.value.ft_lbs} ft-lbs` : `${item.value.nm} Nm`;
@@ -551,6 +739,8 @@
             <span>${primary}</span>
             <span class="torque-secondary">${secondary}</span>
           </div>`;
+      } else if (item.interval) {
+        mainMetricHtml = `<div class="interval-pill">⏱️ ${item.interval}</div>`;
       }
 
       let specsHtml = '';
@@ -560,6 +750,15 @@
             <div class="spec-key">${k.replace(/_/g, ' ')}:</div>
             <div class="spec-val">${v}</div>
           `).join('') + `</div>`;
+      }
+
+      let causesHtml = '';
+      if (Array.isArray(item.possible_causes) && item.possible_causes.length > 0) {
+        causesHtml = `
+          <div class="causes-box">
+            <div class="causes-title">Possible Causes</div>
+            <ul>${item.possible_causes.map(c => `<li>${c}</li>`).join('')}</ul>
+          </div>`;
       }
 
       let warningsHtml = '';
@@ -581,6 +780,7 @@
           ${mainMetricHtml}
           ${specsHtml}
           ${item.plain_summary ? `<div class="summary-text">${item.plain_summary}</div>` : ''}
+          ${causesHtml}
           ${warningsHtml}
           <div class="card-meta">
             <span>${item.section || 'GD Chassis'}</span>

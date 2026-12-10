@@ -2,8 +2,40 @@
   "platform": "Subaru Impreza GD (2002-2007)",
   "engine_family": "GD Platform / SOHC",
   "category": "mechanical_specs",
-  "record_count": 271,
+  "record_count": 264,
   "mechanical_specs": [
+    {
+      "id": "spec-gd-engine-oil-capacity",
+      "component": "Engine Oil Capacity & Recommended Viscosity",
+      "section": "Lubrication & Capacities (1 - General Info)",
+      "trims": [
+        "2.5RS",
+        "WRX",
+        "STI"
+      ],
+      "specs": {
+        "2.0L / 2.5L Turbo (WRX & STI) With Filter": "4.5 L (4.8 US qt, 4.0 Imp qt)",
+        "2.5L Naturally Aspirated (2.5RS / 2.5i) With Filter": "4.0 L (4.2 US qt, 3.5 Imp qt)",
+        "Recommended Viscosity": "SAE 5W-30 (API SL / SM or ILSAC GF-3 / GF-4)",
+        "Severe / High-Temp Track Viscosity": "SAE 10W-30 or 10W-40 (above -20°C / -4°F)"
+      },
+      "plain_summary": "Total engine oil refill capacity including oil filter replacement. Always check dipstick on level ground after running engine briefly and letting oil drain back into the pan.",
+      "warnings": [
+        "Always install a new crush washer on the oil drain plug and torque to 44 Nm (33 ft-lbs)."
+      ],
+      "search_terms": [
+        "engine oil capacity",
+        "oil capacity",
+        "motor oil",
+        "5w-30",
+        "5w30",
+        "oil change capacity",
+        "quarts"
+      ],
+      "platform": "Subaru Impreza GD (2002-2007)",
+      "engine_family": "GD Platform",
+      "source_pdf": "1 - General Info (Pages 26-50)"
+    },
     {
       "id": "spec-gd-engine-specs",
       "component": "Engine Specifications (Turbo 2.0L vs 2.5L)",
@@ -14,20 +46,20 @@
         "STI"
       ],
       "specs": {
-        "turbo_2_0_bore_stroke": "92 x 75 mm (3.62 x 2.95 in)",
-        "turbo_2_0_displacement": "1,994 cm3 (121.67 cu in)",
-        "turbo_2_0_compression_ratio": "8.0",
-        "turbo_2_0_firing_order": "1-3-2-4",
-        "turbo_2_0_idle_speed": "650 rpm (MT), 700 rpm (AT)",
-        "turbo_2_0_max_output": "169 kW (227 HP) / 6,000 rpm",
-        "turbo_2_0_max_torque": "294 N·m (30.0 kgf·m, 217 ft-lb) / 4,000 rpm",
-        "naturally_aspirated_2_5_bore_stroke": "99.5 x 79.0 mm (3.917 x 3.110 in)",
-        "naturally_aspirated_2_5_displacement": "2,457 cm3 (149.9 cu in)",
-        "naturally_aspirated_2_5_compression_ratio": "10.0",
-        "naturally_aspirated_2_5_firing_order": "1-3-2-4",
-        "naturally_aspirated_2_5_idle_speed": "750 rpm",
-        "naturally_aspirated_2_5_max_output": "123 kW (165 HP) / 5,600 rpm",
-        "naturally_aspirated_2_5_max_torque": "226 N·m (23.0 kgf·m, 166 ft-lb) / 4,000 rpm"
+        "Turbo 2.0L — Bore Stroke": "92 x 75 mm (3.62 x 2.95 in)",
+        "Turbo 2.0L — Displacement": "1,994 cm3 (121.67 cu in)",
+        "Turbo 2.0L — Compression Ratio": "8.0",
+        "Turbo 2.0L — Firing Order": "1-3-2-4",
+        "Turbo 2.0L — Idle Speed": "650 rpm (MT), 700 rpm (AT)",
+        "Turbo 2.0L — Max Output": "169 kW (227 HP) / 6,000 rpm",
+        "Turbo 2.0L — Max Torque": "294 N·m (30.0 kgf·m, 217 ft-lb) / 4,000 rpm",
+        "2.5L NA — Bore Stroke": "99.5 x 79.0 mm (3.917 x 3.110 in)",
+        "2.5L NA — Displacement": "2,457 cm3 (149.9 cu in)",
+        "2.5L NA — Compression Ratio": "10.0",
+        "2.5L NA — Firing Order": "1-3-2-4",
+        "2.5L NA — Idle Speed": "750 rpm",
+        "2.5L NA — Max Output": "123 kW (165 HP) / 5,600 rpm",
+        "2.5L NA — Max Torque": "226 N·m (23.0 kgf·m, 166 ft-lb) / 4,000 rpm"
       },
       "plain_summary": "Core engine specifications including bore, stroke, displacement, compression ratios, and output figures for both the 2.0L Turbo (WRX) and 2.5L engines.",
       "warnings": [],
@@ -52,11 +84,11 @@
         "STI"
       ],
       "specs": {
-        "turbo_2_0_spark_plug": "NGK: PFR6G",
-        "naturally_aspirated_2_5_spark_plug": "CHAMPION: RC10YC4 (Standard), NGK: BKR5E-11, NGK: BKR6E-11",
-        "generator_turbo": "12V - 75A",
-        "generator_2_5": "12V - 90A",
-        "battery_turbo": "MT: 12V - 48AH (55D23L), AT: 12V - 52AH (65D23L)"
+        "Turbo 2.0L — Spark Plug": "NGK: PFR6G",
+        "2.5L NA — Spark Plug": "CHAMPION: RC10YC4 (Standard), NGK: BKR5E-11, NGK: BKR6E-11",
+        "Generator Turbo": "12V - 75A",
+        "Generator (2.5L)": "12V - 90A",
+        "Battery Turbo": "MT: 12V - 48AH (55D23L), AT: 12V - 52AH (65D23L)"
       },
       "plain_summary": "Factory spark plug gaps, heat ranges, generator outputs, and battery type configurations for turbo and non-turbo models.",
       "warnings": [
@@ -75,7 +107,7 @@
     },
     {
       "id": "spec-gd-tire-inflation-pressure",
-      "component": "Tires",
+      "component": "Tire Inflation Pressure",
       "section": "PI - Pre-delivery Inspection",
       "trims": [
         "2.5RS",
@@ -102,7 +134,7 @@
     },
     {
       "id": "spec-gd-tread-wear-limit",
-      "component": "Tires",
+      "component": "Tire Tread Wear Limit",
       "section": "PM - Schedule",
       "trims": [
         "2.5RS",
@@ -110,7 +142,7 @@
         "STI"
       ],
       "specs": {
-        "minimum_tread_depth": "1.6 mm (0.063 in)"
+        "Minimum Tread Depth": "1.6 mm (0.063 in)"
       },
       "plain_summary": "Replace tires when the tread wear indicator appears as a solid band across the tread at 1.6 mm or less remaining depth.",
       "warnings": [],
@@ -133,10 +165,10 @@
         "STI"
       ],
       "specs": {
-        "non_turbo_gap": "1.0 - 1.1 mm (0.039 - 0.043 in)",
-        "turbo_gap": "0.7 - 0.8 mm (0.028 - 0.031 in)",
-        "non_turbo_recommended": "CHAMPION RC10YC4, NGK BKR5E-11, NGK BKR6E-11",
-        "turbo_recommended": "NGK PFR6G"
+        "Non Turbo Gap": "1.0 - 1.1 mm (0.039 - 0.043 in)",
+        "Turbo Gap": "0.7 - 0.8 mm (0.028 - 0.031 in)",
+        "Non Turbo Recommended": "CHAMPION RC10YC4, NGK BKR5E-11, NGK BKR6E-11",
+        "Turbo Recommended": "NGK PFR6G"
       },
       "plain_summary": "Check and set spark plug gaps according to whether the engine is naturally aspirated or turbocharged.",
       "warnings": [],
@@ -160,10 +192,10 @@
         "STI"
       ],
       "specs": {
-        "deflection_front_replaced": "7 - 9 mm (0.276 - 0.354 in) under 98 N (10 kgf, 22 lb) force",
-        "deflection_front_reused": "9.0 - 10.0 mm (0.354 - 0.394 in)",
-        "deflection_rear_replaced": "7.5 - 8.5 mm (0.295 - 0.335 in)",
-        "deflection_rear_reused": "9.0 - 10.0 mm (0.354 - 0.394 in)"
+        "Deflection Front Replaced": "7 - 9 mm (0.276 - 0.354 in) under 98 N (10 kgf, 22 lb) force",
+        "Deflection Front Reused": "9.0 - 10.0 mm (0.354 - 0.394 in)",
+        "Deflection Rear Replaced": "7.5 - 8.5 mm (0.295 - 0.335 in)",
+        "Deflection Rear Reused": "9.0 - 10.0 mm (0.354 - 0.394 in)"
       },
       "plain_summary": "Check drive belt tension using a tension gauge or deflection measurement under a 98 N load.",
       "warnings": [],
@@ -186,8 +218,8 @@
         "STI"
       ],
       "specs": {
-        "standard_opening_pressure": "93 - 123 kPa (0.95 - 1.25 kg/cm2, 14 - 18 psi)",
-        "service_limit_pressure": "83 kPa (0.85 kg/cm2, 12 psi)"
+        "Standard Opening Pressure": "93 - 123 kPa (0.95 - 1.25 kg/cm2, 14 - 18 psi)",
+        "Service Limit Pressure": "83 kPa (0.85 kg/cm2, 12 psi)"
       },
       "plain_summary": "Test radiator cap opening pressure with a cap tester. Replace if it fails to retain pressure above the service limit.",
       "warnings": [],
@@ -210,8 +242,8 @@
         "STI"
       ],
       "specs": {
-        "free_play": "1 - 3 mm (0.04 - 0.12 in)",
-        "reserve_distance": "more than 95 mm (3.74 in) under 490 N (50 kgf, 110 lb) load"
+        "Free Play": "1 - 3 mm (0.04 - 0.12 in)",
+        "Reserve Distance": "more than 95 mm (3.74 in) under 490 N (50 kgf, 110 lb) load"
       },
       "plain_summary": "Measure brake pedal free play and reserve distance. Adjust brake switch/clevis if out of specification.",
       "warnings": [],
@@ -234,16 +266,16 @@
         "STI"
       ],
       "specs": {
-        "front_pad_standard": "17 mm (0.67 in)",
-        "front_pad_service_limit": "7.5 mm (0.295 in)",
-        "rear_pad_standard": "14 mm (0.55 in)",
-        "rear_pad_service_limit": "6.5 mm (0.256 in)",
-        "front_disc_standard": "24 mm (0.94 in)",
-        "front_disc_wear_limit": "22 mm (0.87 in)",
-        "rear_disc_standard": "10 mm (0.39 in)",
-        "rear_disc_wear_limit": "8.5 mm (0.335 in)",
-        "front_rotor_runout_limit": "0.075 mm (0.0030 in)",
-        "rear_rotor_runout_limit": "0.070 mm (0.0028 in)"
+        "Front Pad Standard": "17 mm (0.67 in)",
+        "Front Pad Service Limit": "7.5 mm (0.295 in)",
+        "Rear Pad Standard": "14 mm (0.55 in)",
+        "Rear Pad Service Limit": "6.5 mm (0.256 in)",
+        "Front Disc Standard": "24 mm (0.94 in)",
+        "Front Disc Wear Limit": "22 mm (0.87 in)",
+        "Rear Disc Standard": "10 mm (0.39 in)",
+        "Rear Disc Wear Limit": "8.5 mm (0.335 in)",
+        "Front Rotor Runout Limit": "0.075 mm (0.0030 in)",
+        "Rear Rotor Runout Limit": "0.070 mm (0.0028 in)"
       },
       "plain_summary": "Measure pad thickness, disc thickness, and rotor runout against established wear limits.",
       "warnings": [
@@ -269,12 +301,12 @@
         "STI"
       ],
       "specs": {
-        "rear_drum_lining_standard": "4.1 mm (0.161 in)",
-        "rear_drum_lining_limit": "1.5 mm (0.059 in)",
-        "parking_brake_lining_standard": "3.2 mm (0.126 in)",
-        "parking_brake_lining_limit": "1.5 mm (0.059 in)",
-        "rear_drum_inner_diameter_standard": "228.6 mm (9.000 in)",
-        "rear_drum_inner_diameter_limit": "230.6 mm (9.079 in)"
+        "Rear Drum Lining Standard": "4.1 mm (0.161 in)",
+        "Rear Drum Lining Limit": "1.5 mm (0.059 in)",
+        "Parking Brake Lining Standard": "3.2 mm (0.126 in)",
+        "Parking Brake Lining Limit": "1.5 mm (0.059 in)",
+        "Rear Drum Inner Diameter Standard": "228.6 mm (9.000 in)",
+        "Rear Drum Inner Diameter Limit": "230.6 mm (9.079 in)"
       },
       "plain_summary": "Inspect rear drum brake linings and parking brake shoes for wear and measure drum inside diameters.",
       "warnings": [
@@ -300,7 +332,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "0.05 mm (0.0020 in) at straight-ahead position"
+        "Service Limit": "0.05 mm (0.0020 in) at straight-ahead position"
       },
       "plain_summary": "Measure axial displacement using a dial gauge attached to the hub if free play is felt by hand.",
       "warnings": [
@@ -325,7 +357,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "0.05 mm (0.0020 in) at straight-ahead position"
+        "Service Limit": "0.05 mm (0.0020 in) at straight-ahead position"
       },
       "plain_summary": "Measure axial displacement using a dial gauge attached to the hub COMPL if free play is felt by hand.",
       "warnings": [
@@ -350,7 +382,7 @@
         "STI"
       ],
       "specs": {
-        "free_play_distance": "0 - 17 mm (0 - 0.67 in)"
+        "Free Play Distance": "0 - 17 mm (0 - 0.67 in)"
       },
       "plain_summary": "Measure movement distance at the outer periphery of the steering wheel when turned left and right until front wheels start to move.",
       "warnings": [],
@@ -373,7 +405,7 @@
         "STI"
       ],
       "specs": {
-        "max_permissible_play": "0.5 mm (0.020 in)"
+        "Max Permissible Play": "0.5 mm (0.020 in)"
       },
       "plain_summary": "Check for vertical play in the gearbox by moving the steering wheel vertically toward the shaft.",
       "warnings": [],
@@ -395,9 +427,9 @@
         "STI"
       ],
       "specs": {
-        "capacity": "60 L (15.9 US gal)",
-        "shutoff_pressure": "450 - 677 kPa (65.27 - 98.2 psi)",
-        "discharge_flow": "More than 130 L/h at 300 kPa"
+        "Capacity": "60 L (15.9 US gal)",
+        "Shutoff Pressure": "450 - 677 kPa (65.27 - 98.2 psi)",
+        "Discharge Flow": "More than 130 L/h at 300 kPa"
       },
       "plain_summary": "Fuel pump specifications for the DOHC Turbo engine. Ensure the pump maintains at least 130 L/h flow at 300 kPa.",
       "warnings": [
@@ -422,11 +454,11 @@
         "STI"
       ],
       "specs": {
-        "filler_hose_insertion_depth": "35 to 40 mm (1.38 to 1.57 in)",
-        "air_vent_hose_insertion_depth": "25 to 30 mm (0.98 to 1.18 in)",
-        "fuel_delivery_hose_overlap": "20 to 25 mm (0.79 to 0.98 in)",
-        "fuel_return_hose_length": "22.5 ± 2.5 mm (0.886 ± 0.098 in)",
-        "fuel_evaporation_hose_length": "17.5 ± 2.5 mm (0.689 ± 0.098 in)"
+        "Filler Hose Insertion Depth": "35 to 40 mm (1.38 to 1.57 in)",
+        "Air Vent Hose Insertion Depth": "25 to 30 mm (0.98 to 1.18 in)",
+        "Fuel Delivery Hose Overlap": "20 to 25 mm (0.79 to 0.98 in)",
+        "Fuel Return Hose Length": "22.5 ± 2.5 mm (0.886 ± 0.098 in)",
+        "Fuel Evaporation Hose Length": "17.5 ± 2.5 mm (0.689 ± 0.098 in)"
       },
       "plain_summary": "Ensure proper hose insertion depths and overlap lengths when reconnecting fuel filler, vent, and line hoses.",
       "warnings": [
@@ -450,8 +482,8 @@
         "STI"
       ],
       "specs": {
-        "exhaust_leaks": "None allowed from connections and welds",
-        "structural_integrity": "No holes or rusting allowed"
+        "Exhaust Leaks": "None allowed from connections and welds",
+        "Structural Integrity": "No holes or rusting allowed"
       },
       "plain_summary": "Inspect catalytic converters for exhaust leaks, cracks, holes, or heavy rust. Replace gaskets when reassembling.",
       "warnings": [
@@ -475,8 +507,8 @@
         "STI"
       ],
       "specs": {
-        "hose_condition": "Not cracked, damaged, or loose",
-        "installation": "Must be correctly routed and securely clamped"
+        "Hose Condition": "Not cracked, damaged, or loose",
+        "Installation": "Must be correctly routed and securely clamped"
       },
       "plain_summary": "Check all evaporation hoses, canisters, purge valves, and pressure control components for cracking, looseness, or improper routing.",
       "warnings": [],
@@ -498,7 +530,7 @@
         "STI"
       ],
       "specs": {
-        "element_condition": "Replace if excessively damaged or dirty"
+        "Element Condition": "Replace if excessively damaged or dirty"
       },
       "plain_summary": "Inspect the air filter element and replace if clogged, dirty, or damaged.",
       "warnings": [],
@@ -519,8 +551,8 @@
         "STI"
       ],
       "specs": {
-        "intake_valve_clearance": "0.20 ± 0.02 mm (0.0079 ± 0.0008 in)",
-        "exhaust_valve_clearance": "0.25 ± 0.02 mm (0.0098 ± 0.0008 in)"
+        "Intake Valve Clearance": "0.20 ± 0.02 mm (0.0079 ± 0.0008 in)",
+        "Exhaust Valve Clearance": "0.25 ± 0.02 mm (0.0098 ± 0.0008 in)"
       },
       "plain_summary": "Check and adjust valve clearance with the engine cold. Intake spec is 0.20mm, Exhaust spec is 0.25mm.",
       "warnings": [
@@ -545,7 +577,7 @@
         "STI"
       ],
       "specs": {
-        "compression_pressure": "981 - 1,177 kPa (10 - 12 kgf/cm2, 142 - 171 psi) at 200 - 300 rpm"
+        "Compression Pressure": "981 - 1,177 kPa (10 - 12 kgf/cm2, 142 - 171 psi) at 200 - 300 rpm"
       },
       "plain_summary": "Standard engine compression pressure should be between 142 and 171 psi at cranking speeds of 200-300 rpm.",
       "warnings": [],
@@ -568,8 +600,8 @@
         "STI"
       ],
       "specs": {
-        "idling_speed_mt": "750 ± 100 rpm (No load), 800 ± 150 rpm (A/C switch ON)",
-        "idling_speed_at": "750 ± 100 rpm (No load), 825 ± 150 rpm (A/C switch ON)"
+        "Idling Speed Mt": "750 ± 100 rpm (No load), 800 ± 150 rpm (A/C switch ON)",
+        "Idling Speed at": "750 ± 100 rpm (No load), 825 ± 150 rpm (A/C switch ON)"
       },
       "plain_summary": "Idle speed for manual and automatic transmissions should be set to 750 rpm under no-load conditions in neutral.",
       "warnings": [],
@@ -591,7 +623,7 @@
         "STI"
       ],
       "specs": {
-        "ignition_timing": "12° ± 3° BTDC / 750 rpm"
+        "Ignition Timing": "12° ± 3° BTDC / 750 rpm"
       },
       "plain_summary": "Ignition timing is set to 12 degrees BTDC at 750 rpm.",
       "warnings": [],
@@ -613,10 +645,10 @@
         "STI"
       ],
       "specs": {
-        "standard_psi": "138 - 166 psi (951 - 1,147 kPa)",
-        "limit_psi": "121 psi (834 kPa)",
-        "max_difference_between_cylinders_psi": "7 psi (49 kPa)",
-        "test_conditions": "350 rpm and fully open throttle"
+        "Standard (psi)": "138 - 166 psi (951 - 1,147 kPa)",
+        "Limit (psi)": "121 psi (834 kPa)",
+        "Max Difference Between Cylinders (psi)": "7 psi (49 kPa)",
+        "Test Conditions": "350 rpm and fully open throttle"
       },
       "plain_summary": "Engine compression standard is 138-166 psi, service limit is 121 psi, and maximum allowable variance between cylinders is 7 psi.",
       "warnings": [
@@ -640,9 +672,9 @@
         "STI"
       ],
       "specs": {
-        "no_load_neutral": "750 ± 100 rpm",
-        "ac_on_mt": "800 ± 150 rpm",
-        "ac_on_at": "825 ± 150 rpm"
+        "No Load Neutral": "750 ± 100 rpm",
+        "Ac on Mt": "800 ± 150 rpm",
+        "Ac on at": "825 ± 150 rpm"
       },
       "plain_summary": "Standard idle speed is 750 rpm with no load, and 800-825 rpm with A/C active.",
       "warnings": [
@@ -657,27 +689,6 @@
       "source_pdf": "3 - DOHC Engine (Pages 126-150)"
     },
     {
-      "id": "spec-gd-ignition-timing-p126-p150",
-      "component": "Ignition Timing",
-      "section": "ME(DOHC TURBO)-24 - Ignition Timing",
-      "trims": [
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "ignition_timing": "12° ± 2° BTDC at 750 rpm"
-      },
-      "plain_summary": "Base ignition timing at idle (750 rpm) should be 12 degrees BTDC.",
-      "warnings": [],
-      "search_terms": [
-        "ignition timing",
-        "base timing"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 126-150)"
-    },
-    {
       "id": "spec-gd-intake-manifold-vacuum",
       "component": "Intake Manifold Vacuum",
       "section": "ME(DOHC TURBO)-25 - Intake Manifold Vacuum",
@@ -686,7 +697,7 @@
         "STI"
       ],
       "specs": {
-        "vacuum_at_idling_ac_off": "Less than -60.0 kPa (-450 mmHg, -17.72 inHg)"
+        "Vacuum at Idling Ac Off": "Less than -60.0 kPa (-450 mmHg, -17.72 inHg)"
       },
       "plain_summary": "Intake manifold vacuum at normal hot idle with A/C OFF should register below -60 kPa (-450 mmHg).",
       "warnings": [],
@@ -707,9 +718,9 @@
         "STI"
       ],
       "specs": {
-        "oil_pressure_low_rpm": "98 kPa (14 psi) or more at 800 rpm",
-        "oil_pressure_high_rpm": "294 kPa (43 psi) or more at 5,000 rpm",
-        "oil_temperature": "80°C (176°F)"
+        "Oil Pressure Low (RPM)": "98 kPa (14 psi) or more at 800 rpm",
+        "Oil Pressure High (RPM)": "294 kPa (43 psi) or more at 5,000 rpm",
+        "Oil Temperature": "80°C (176°F)"
       },
       "plain_summary": "Oil pressure must be at least 14 psi at 800 rpm and at least 43 psi at 5,000 rpm with oil at 80°C.",
       "warnings": [],
@@ -730,8 +741,8 @@
         "STI"
       ],
       "specs": {
-        "pressure_vacuum_hose_disconnected": "284 - 314 kPa (41 - 46 psi)",
-        "pressure_vacuum_hose_connected": "230 - 260 kPa (33 - 38 psi)"
+        "Pressure Vacuum Hose Disconnected": "284 - 314 kPa (41 - 46 psi)",
+        "Pressure Vacuum Hose Connected": "230 - 260 kPa (33 - 38 psi)"
       },
       "plain_summary": "Fuel pressure with the pressure regulator vacuum hose disconnected should be 41-46 psi, and connected should be 33-38 psi.",
       "warnings": [
@@ -754,8 +765,8 @@
         "STI"
       ],
       "specs": {
-        "intake_valve_clearance": "0.20 ± 0.02 mm (0.0079 ± 0.0008 in)",
-        "exhaust_valve_clearance": "0.25 ± 0.02 mm (0.0098 ± 0.0008 in)"
+        "Intake Valve Clearance": "0.20 ± 0.02 mm (0.0079 ± 0.0008 in)",
+        "Exhaust Valve Clearance": "0.25 ± 0.02 mm (0.0098 ± 0.0008 in)"
       },
       "plain_summary": "Cold valve clearance specifications are 0.20 mm for intakes and 0.25 mm for exhausts.",
       "warnings": [
@@ -779,10 +790,10 @@
         "STI"
       ],
       "specs": {
-        "front_belt_replaced": "7 - 9 mm (0.276 - 0.354 in) under 98 N (10 kgf, 22 lb)",
-        "front_belt_reused": "9 - 11 mm (0.354 - 0.433 in) under 98 N (10 kgf, 22 lb)",
-        "ac_belt_replaced": "7.5 - 8.5 mm (0.295 - 0.335 in) under 98 N (10 kgf, 22 lb)",
-        "ac_belt_reused": "9.0 - 10.0 mm (0.354 - 0.394 in) under 98 N (10 kgf, 22 lb)"
+        "Front Belt Replaced": "7 - 9 mm (0.276 - 0.354 in) under 98 N (10 kgf, 22 lb)",
+        "Front Belt Reused": "9 - 11 mm (0.354 - 0.433 in) under 98 N (10 kgf, 22 lb)",
+        "Ac Belt Replaced": "7.5 - 8.5 mm (0.295 - 0.335 in) under 98 N (10 kgf, 22 lb)",
+        "Ac Belt Reused": "9.0 - 10.0 mm (0.354 - 0.394 in) under 98 N (10 kgf, 22 lb)"
       },
       "plain_summary": "Drive belt deflection under a 98 N (22 lb) push should be 7-9 mm for new front belts, 9-11 mm for reused front belts.",
       "warnings": [],
@@ -804,7 +815,7 @@
         "STI"
       ],
       "specs": {
-        "clearance_mm": "1.0 ± 0.5 mm (0.039 ± 0.020 in)"
+        "Clearance (mm)": "1.0 ± 0.5 mm (0.039 ± 0.020 in)"
       },
       "plain_summary": "Check and adjust the clearance between the timing belt and the timing belt guide to between 0.5 mm and 1.5 mm.",
       "warnings": [],
@@ -825,7 +836,7 @@
         "STI"
       ],
       "specs": {
-        "rod_extension_mm": "5.7 ± 0.5 mm (0.224 ± 0.020 in)"
+        "Rod Extension (mm)": "5.7 ± 0.5 mm (0.224 ± 0.020 in)"
       },
       "plain_summary": "Measure the extension of the automatic tensioner rod beyond the body. Replace if out of specification.",
       "warnings": [],
@@ -846,7 +857,7 @@
         "STI"
       ],
       "specs": {
-        "bend_limit_mm": "0.020 mm (0.0008 in)"
+        "Bend Limit (mm)": "0.020 mm (0.0008 in)"
       },
       "plain_summary": "Measure camshaft bend; repair or replace if it exceeds the 0.020 mm limit.",
       "warnings": [],
@@ -868,8 +879,8 @@
         "STI"
       ],
       "specs": {
-        "front_center_journal_mm": "37.946 - 37.9635 mm (1.4939 - 1.4946 in)",
-        "rear_journal_mm": "29.946 - 29.963 mm (1.1790 - 1.1796 in)"
+        "Front Center Journal (mm)": "37.946 - 37.9635 mm (1.4939 - 1.4946 in)",
+        "Rear Journal (mm)": "29.946 - 29.963 mm (1.1790 - 1.1796 in)"
       },
       "plain_summary": "Standard outer diameters for camshaft journals depending on front/center vs rear positions.",
       "warnings": [],
@@ -890,8 +901,8 @@
         "STI"
       ],
       "specs": {
-        "standard_mm": "0.037 - 0.072 mm (0.0015 - 0.0028 in)",
-        "limit_mm": "0.10 mm (0.0039 in)"
+        "Standard (mm)": "0.037 - 0.072 mm (0.0015 - 0.0028 in)",
+        "Limit (mm)": "0.10 mm (0.0039 in)"
       },
       "plain_summary": "Measure oil clearance using plastigauge. Do not turn camshaft while plastigauge is installed.",
       "warnings": [
@@ -915,8 +926,8 @@
         "STI"
       ],
       "specs": {
-        "standard_mm": "0.015 - 0.070 mm (0.0006 - 0.0028 in)",
-        "limit_mm": "0.1 mm (0.004 in)"
+        "Standard (mm)": "0.015 - 0.070 mm (0.0006 - 0.0028 in)",
+        "Limit (mm)": "0.1 mm (0.004 in)"
       },
       "plain_summary": "Measure camshaft thrust clearance with a dial gauge. Replace caps and cylinder head set if limit is exceeded.",
       "warnings": [],
@@ -937,11 +948,11 @@
         "STI"
       ],
       "specs": {
-        "intake_standard_mm": "46.25 - 46.35 mm (1.821 - 1.825 in)",
-        "intake_limit_mm": "46.15 mm (1.817 in)",
-        "exhaust_standard_mm": "46.15 - 46.25 mm (1.817 - 1.821 in)",
-        "exhaust_limit_mm": "46.05 mm (1.813 in)",
-        "base_circle_diameter_mm": "37.0 mm (1.457 in)"
+        "Intake Standard (mm)": "46.25 - 46.35 mm (1.821 - 1.825 in)",
+        "Intake Limit (mm)": "46.15 mm (1.817 in)",
+        "Exhaust Standard (mm)": "46.15 - 46.25 mm (1.817 - 1.821 in)",
+        "Exhaust Limit (mm)": "46.05 mm (1.813 in)",
+        "Base Circle Diameter (mm)": "37.0 mm (1.457 in)"
       },
       "plain_summary": "Measure cam lobe height. Replace camshaft if limits are exceeded.",
       "warnings": [],
@@ -963,9 +974,9 @@
         "STI"
       ],
       "specs": {
-        "warping_limit_mm": "0.05 mm (0.0020 in)",
-        "grinding_limit_mm": "0.3 mm (0.012 in)",
-        "standard_height_mm": "127.5 mm (5.02 in)"
+        "Warping Limit (mm)": "0.05 mm (0.0020 in)",
+        "Grinding Limit (mm)": "0.3 mm (0.012 in)",
+        "Standard Height (mm)": "127.5 mm (5.02 in)"
       },
       "plain_summary": "Check cylinder head mating surface with straight edge and thickness gauge. Regrind if warping exceeds 0.05 mm up to 0.3 mm limit.",
       "warnings": [],
@@ -987,10 +998,10 @@
         "STI"
       ],
       "specs": {
-        "intake_standard_mm": "1.0 mm (0.039 in)",
-        "intake_limit_mm": "1.7 mm (0.067 in)",
-        "exhaust_standard_mm": "1.5 mm (0.059 in)",
-        "exhaust_limit_mm": "2.2 mm (0.087 in)"
+        "Intake Standard (mm)": "1.0 mm (0.039 in)",
+        "Intake Limit (mm)": "1.7 mm (0.067 in)",
+        "Exhaust Standard (mm)": "1.5 mm (0.059 in)",
+        "Exhaust Limit (mm)": "2.2 mm (0.087 in)"
       },
       "plain_summary": "Inspect intake and exhaust valve seat contact width and correct with valve seat cutter if out of spec.",
       "warnings": [],
@@ -1011,13 +1022,13 @@
         "STI"
       ],
       "specs": {
-        "intake_standard_mm": "0.035 - 0.062 mm (0.0014 - 0.0024 in)",
-        "exhaust_standard_mm": "0.040 - 0.067 mm (0.0016 - 0.0026 in)",
-        "limit_mm": "0.15 mm (0.0059 in)",
-        "guide_inner_diameter_mm": "6.000 - 6.012 mm (0.2362 - 0.2367 in)",
-        "intake_stem_outer_diameter_mm": "5.950 - 5.965 mm (0.2343 - 0.2348 in)",
-        "exhaust_stem_outer_diameter_mm": "5.945 - 5.960 mm (0.2341 - 0.2346 in)",
-        "valve_guide_protrusion_mm": "12.0 - 12.4 mm (0.472 - 0.488 in)"
+        "Intake Standard (mm)": "0.035 - 0.062 mm (0.0014 - 0.0024 in)",
+        "Exhaust Standard (mm)": "0.040 - 0.067 mm (0.0016 - 0.0026 in)",
+        "Limit (mm)": "0.15 mm (0.0059 in)",
+        "Guide Inner Diameter (mm)": "6.000 - 6.012 mm (0.2362 - 0.2367 in)",
+        "Intake Stem Outer Diameter (mm)": "5.950 - 5.965 mm (0.2343 - 0.2348 in)",
+        "Exhaust Stem Outer Diameter (mm)": "5.945 - 5.960 mm (0.2341 - 0.2346 in)",
+        "Valve Guide Protrusion (mm)": "12.0 - 12.4 mm (0.472 - 0.488 in)"
       },
       "plain_summary": "Measure valve stem and guide inner diameters to calculate clearance. Replace guide or valve if worn beyond limits.",
       "warnings": [],
@@ -1039,12 +1050,12 @@
         "STI"
       ],
       "specs": {
-        "intake_margin_h_standard_mm": "1.2 mm (0.047 in)",
-        "intake_margin_h_limit_mm": "0.8 mm (0.031 in)",
-        "exhaust_margin_h_standard_mm": "1.5 mm (0.059 in)",
-        "exhaust_margin_h_limit_mm": "0.8 mm (0.031 in)",
-        "intake_overall_length_mm": "104.4 mm (4.110 in)",
-        "exhaust_overall_length_mm": "104.7 mm (4.122 in)"
+        "Intake Margin H Standard (mm)": "1.2 mm (0.047 in)",
+        "Intake Margin H Limit (mm)": "0.8 mm (0.031 in)",
+        "Exhaust Margin H Standard (mm)": "1.5 mm (0.059 in)",
+        "Exhaust Margin H Limit (mm)": "0.8 mm (0.031 in)",
+        "Intake Overall Length (mm)": "104.4 mm (4.110 in)",
+        "Exhaust Overall Length (mm)": "104.7 mm (4.122 in)"
       },
       "plain_summary": "Check valve margin 'H' and overall length. Replace valves if worn or below thickness limits.",
       "warnings": [],
@@ -1066,10 +1077,10 @@
         "STI"
       ],
       "specs": {
-        "free_length_mm": "44.67 mm (1.7587 in)",
-        "tension_installed_1_mm": "220.7 ± 15.7 N (22.5 ± 1.6 kgf, 49.6 ± 3.5 lb) at 36.0 mm (1.417 in)",
-        "tension_installed_2_mm": "510.9 ± 25.5 N (52.1 ± 2.6 kgf, 114.9 ± 5.7 lb) at 26.6 mm (1.047 in)",
-        "squareness_limit_deg_mm": "2.5°, 2.0 mm (0.079 in)"
+        "Free Length (mm)": "44.67 mm (1.7587 in)",
+        "Tension Installed 1 (mm)": "220.7 ± 15.7 N (22.5 ± 1.6 kgf, 49.6 ± 3.5 lb) at 36.0 mm (1.417 in)",
+        "Tension Installed 2 (mm)": "510.9 ± 25.5 N (52.1 ± 2.6 kgf, 114.9 ± 5.7 lb) at 26.6 mm (1.047 in)",
+        "Squareness Limit (deg) (mm)": "2.5°, 2.0 mm (0.079 in)"
       },
       "plain_summary": "Check valve springs for damage, free length, tension at specified heights, and squareness.",
       "warnings": [],
@@ -1091,10 +1102,10 @@
         "STI"
       ],
       "specs": {
-        "lifter_outer_diameter_mm": "34.959 - 34.975 mm (1.3763 - 1.3770 in)",
-        "cylinder_head_inner_diameter_mm": "34.994 - 35.016 mm (1.3777 - 1.3786 in)",
-        "standard_clearance_mm": "0.019 - 0.057 mm (0.0007 - 0.0022 in)",
-        "limit_mm": "0.100 mm (0.0039 in)"
+        "Lifter Outer Diameter (mm)": "34.959 - 34.975 mm (1.3763 - 1.3770 in)",
+        "Cylinder Head Inner Diameter (mm)": "34.994 - 35.016 mm (1.3777 - 1.3786 in)",
+        "Standard Clearance (mm)": "0.019 - 0.057 mm (0.0007 - 0.0022 in)",
+        "Limit (mm)": "0.100 mm (0.0039 in)"
       },
       "plain_summary": "Measure valve lifter outer diameter and cylinder head bore inner diameter. Replace cylinder head if clearance exceeds limit.",
       "warnings": [],
@@ -1117,9 +1128,9 @@
         "STI"
       ],
       "specs": {
-        "warping_limit": "0.05 mm (0.0020 in)",
-        "grinding_limit": "0.1 mm (0.004 in)",
-        "standard_height": "201.0 mm (7.91 in)"
+        "Warping Limit": "0.05 mm (0.0020 in)",
+        "Grinding Limit": "0.1 mm (0.004 in)",
+        "Standard Height": "201.0 mm (7.91 in)"
       },
       "plain_summary": "Check the crankcase surface mating to the cylinder head for warpage using a straight edge. Limit is 0.05 mm.",
       "warnings": [],
@@ -1142,13 +1153,13 @@
         "STI"
       ],
       "specs": {
-        "standard_diameter_grade_a": "92.005 - 92.015 mm (3.6222 - 3.6226 in)",
-        "standard_diameter_grade_b": "91.995 - 92.005 mm (3.6218 - 3.6222 in)",
-        "taper_standard": "0.015 mm (0.0006 in)",
-        "taper_limit": "0.050 mm (0.0020 in)",
-        "out_of_roundness_standard": "0.010 mm (0.0004 in)",
-        "out_of_roundness_limit": "0.050 mm (0.0020 in)",
-        "boring_limit": "0.5 mm (0.020 in)"
+        "Standard Diameter Grade a": "92.005 - 92.015 mm (3.6222 - 3.6226 in)",
+        "Standard Diameter Grade B": "91.995 - 92.005 mm (3.6218 - 3.6222 in)",
+        "Taper Standard": "0.015 mm (0.0006 in)",
+        "Taper Limit": "0.050 mm (0.0020 in)",
+        "Out of Roundness Standard": "0.010 mm (0.0004 in)",
+        "Out of Roundness Limit": "0.050 mm (0.0020 in)",
+        "Boring Limit": "0.5 mm (0.020 in)"
       },
       "plain_summary": "Measure cylinder bore inner diameter at 20°C (68°F) in thrust and pin directions. Check taper and out-of-roundness limits.",
       "warnings": [
@@ -1174,11 +1185,11 @@
         "STI"
       ],
       "specs": {
-        "piston_grade_point_h": "37.0 mm (1.457 in)",
-        "piston_od_grade_a": "91.985 - 91.995 mm (3.6214 - 3.6218 in)",
-        "piston_od_grade_b": "91.975 - 91.985 mm (3.6211 - 3.6214 in)",
-        "cylinder_piston_clearance_standard": "0.010 - 0.030 mm (0.0004 - 0.0012 in)",
-        "cylinder_piston_clearance_limit": "0.050 mm (0.0020 in)"
+        "Piston Grade Point H": "37.0 mm (1.457 in)",
+        "Piston Od Grade a": "91.985 - 91.995 mm (3.6214 - 3.6218 in)",
+        "Piston Od Grade B": "91.975 - 91.985 mm (3.6211 - 3.6214 in)",
+        "Cylinder Piston Clearance Standard": "0.010 - 0.030 mm (0.0004 - 0.0012 in)",
+        "Cylinder Piston Clearance Limit": "0.050 mm (0.0020 in)"
       },
       "plain_summary": "Measure piston outer diameter at the specified height point. Piston-to-cylinder clearance limit is 0.050 mm.",
       "warnings": [],
@@ -1201,8 +1212,8 @@
         "STI"
       ],
       "specs": {
-        "pin_to_hole_clearance_standard": "0.004 - 0.008 mm (0.0002 - 0.0003 in)",
-        "pin_to_hole_clearance_limit": "0.020 mm (0.0008 in)"
+        "Pin to Hole Clearance Standard": "0.004 - 0.008 mm (0.0002 - 0.0003 in)",
+        "Pin to Hole Clearance Limit": "0.020 mm (0.0008 in)"
       },
       "plain_summary": "Piston pin should be pushable into the piston pin hole with a thumb at 20°C (68°F).",
       "warnings": [],
@@ -1224,10 +1235,10 @@
         "STI"
       ],
       "specs": {
-        "top_ring_gap_standard": "0.20 - 0.35 mm",
-        "top_ring_gap_limit": "1.0 mm (0.039 in)",
-        "second_ring_gap_standard": "0.20 - 0.40 mm",
-        "second_ring_gap_limit": "1.0 mm (0.039 in)"
+        "Top Ring Gap Standard": "0.20 - 0.35 mm",
+        "Top Ring Gap Limit": "1.0 mm (0.039 in)",
+        "Second Ring Gap Standard": "0.20 - 0.40 mm",
+        "Second Ring Gap Limit": "1.0 mm (0.039 in)"
       },
       "plain_summary": "Check piston ring end gap in cylinder with a thickness gauge. Top and second ring gap limit is 1.0 mm.",
       "warnings": [
@@ -1251,13 +1262,13 @@
         "STI"
       ],
       "specs": {
-        "bend_twist_limit_per_100mm": "0.10 mm (0.0039 in)",
-        "side_clearance_standard": "0.070 - 0.330 mm (0.0028 - 0.0130 in)",
-        "side_clearance_limit": "0.4 mm (0.016 in)",
-        "bearing_oil_clearance_standard": "0.020 - 0.046 mm (0.0008 - 0.0018 in)",
-        "bearing_oil_clearance_limit": "0.05 mm (0.0020 in)",
-        "pin_bushing_clearance_standard": "0 - 0.022 mm",
-        "pin_bushing_clearance_limit": "0.030 mm (0.0012 in)"
+        "Bend Twist Limit Per 100mm": "0.10 mm (0.0039 in)",
+        "Side Clearance Standard": "0.070 - 0.330 mm (0.0028 - 0.0130 in)",
+        "Side Clearance Limit": "0.4 mm (0.016 in)",
+        "Bearing Oil Clearance Standard": "0.020 - 0.046 mm (0.0008 - 0.0018 in)",
+        "Bearing Oil Clearance Limit": "0.05 mm (0.0020 in)",
+        "Pin Bushing Clearance Standard": "0 - 0.022 mm",
+        "Pin Bushing Clearance Limit": "0.030 mm (0.0012 in)"
       },
       "plain_summary": "Inspect connecting rod for bend, twist, side clearance, and bearing oil clearance via plastigauge.",
       "warnings": [],
@@ -1280,14 +1291,14 @@
         "STI"
       ],
       "specs": {
-        "bend_limit": "0.035 mm (0.0014 in)",
-        "journal_pin_out_of_roundness_limit": "0.020 mm (0.0008 in)",
-        "taper_limit": "0.07 mm (0.0028 in)",
-        "grinding_limit": "0.250 mm (0.0098 in)",
-        "thrust_clearance_standard": "0.030 - 0.115 mm (0.0012 - 0.0045 in)",
-        "thrust_clearance_limit": "0.25 mm (0.0098 in)",
-        "bearing_oil_clearance_standard": "0.010 - 0.030 mm (0.0004 - 0.0012 in)",
-        "bearing_oil_clearance_limit": "0.040 mm (0.0016 in)"
+        "Bend Limit": "0.035 mm (0.0014 in)",
+        "Journal Pin Out of Roundness Limit": "0.020 mm (0.0008 in)",
+        "Taper Limit": "0.07 mm (0.0028 in)",
+        "Grinding Limit": "0.250 mm (0.0098 in)",
+        "Thrust Clearance Standard": "0.030 - 0.115 mm (0.0012 - 0.0045 in)",
+        "Thrust Clearance Limit": "0.25 mm (0.0098 in)",
+        "Bearing Oil Clearance Standard": "0.010 - 0.030 mm (0.0004 - 0.0012 in)",
+        "Bearing Oil Clearance Limit": "0.040 mm (0.0016 in)"
       },
       "plain_summary": "Measure crankshaft runout/bend, journal taper, out-of-roundness, thrust clearance, and main bearing oil clearance.",
       "warnings": [],
@@ -1310,10 +1321,10 @@
         "STI"
       ],
       "specs": {
-        "spark_plug_type": "PFR6G (NGK)",
-        "thread_size": "14 mm, P = 1.25",
-        "spark_gap_mm": "0.7 - 0.8 mm",
-        "spark_gap_in": "0.028 - 0.031 in"
+        "Spark Plug Type": "PFR6G (NGK)",
+        "Thread Size": "14 mm, P = 1.25",
+        "Spark Gap (mm)": "0.7 - 0.8 mm",
+        "Spark Gap (in)": "0.028 - 0.031 in"
       },
       "plain_summary": "Standard spark plug gap for DOHC Turbo engines is 0.7 to 0.8 mm (0.028 - 0.031 in using NGK PFR6G plugs.",
       "warnings": [
@@ -1338,8 +1349,8 @@
         "STI"
       ],
       "specs": {
-        "standard_voltage": "12 V",
-        "specific_gravity": "Above 1.260"
+        "Standard Voltage": "12 V",
+        "Specific Gravity": "Above 1.260"
       },
       "plain_summary": "Check battery voltage and specific gravity before running engine diagnostics. Standard voltage should be 12V and specific gravity above 1.260.",
       "warnings": [
@@ -1364,9 +1375,9 @@
         "STI"
       ],
       "specs": {
-        "idling": "1.6 - 2.9 %",
-        "racing_2500_rpm": "6.4 - 12.8 %",
-        "conditions": "Engine warmed-up, transmission in neutral (MT) or N/P (AT), A/C and accessories OFF"
+        "Idling": "1.6 - 2.9 %",
+        "Racing 2500 (RPM)": "6.4 - 12.8 %",
+        "Conditions": "Engine warmed-up, transmission in neutral (MT) or N/P (AT), A/C and accessories OFF"
       },
       "plain_summary": "Check engine load via scan tool with engine warmed up and all accessories turned off. Idling load should be between 1.6% and 2.9%.",
       "warnings": [
@@ -1391,7 +1402,7 @@
         "STI"
       ],
       "specs": {
-        "fuel_pressure_idle": "284 - 314 kPa (2.9 - 3.2 kg/cm², 41 - 46 psi)"
+        "Fuel Pressure Idle": "284 - 314 kPa (2.9 - 3.2 kg/cm², 41 - 46 psi)"
       },
       "plain_summary": "Measure fuel pressure at idle with the pressure regulator vacuum hose disconnected from the intake manifold. Expected range is 41 - 46 psi.",
       "warnings": [
@@ -1485,7 +1496,7 @@
         "STI"
       ],
       "specs": {
-        "rocking_torque": "0.7 N-m (0.07 kgf-m, 0.5 ft-lb) or less"
+        "Rocking Torque": "0.7 N-m (0.07 kgf-m, 0.5 ft-lb) or less"
       },
       "plain_summary": "Check the swing/rocking torque of the rod relative to the gear shift lever. It must be 0.5 ft-lbs or less.",
       "warnings": [
@@ -1508,7 +1519,7 @@
         "2.5RS"
       ],
       "specs": {
-        "stall_speed_rpm": "2,100 - 2,600 rpm (at sea level)"
+        "Stall Speed (RPM)": "2,100 - 2,600 rpm (at sea level)"
       },
       "plain_summary": "Check engine stall speed at sea level. Non-turbo models should stall between 2,100 and 2,600 rpm.",
       "warnings": [
@@ -1532,7 +1543,7 @@
         "STI"
       ],
       "specs": {
-        "stall_speed_rpm": "2,600 - 3,300 rpm (at sea level)"
+        "Stall Speed (RPM)": "2,600 - 3,300 rpm (at sea level)"
       },
       "plain_summary": "Check engine stall speed at sea level. Turbo models should stall between 2,600 and 3,300 rpm.",
       "warnings": [
@@ -1557,7 +1568,7 @@
         "STI"
       ],
       "specs": {
-        "time_lag_seconds": "Less than 1.2 seconds"
+        "Time Lag Seconds": "Less than 1.2 seconds"
       },
       "plain_summary": "Measure time delay from shifting selector from Neutral to Drive; should be under 1.2 seconds.",
       "warnings": [
@@ -1582,7 +1593,7 @@
         "STI"
       ],
       "specs": {
-        "time_lag_seconds": "Less than 1.5 seconds"
+        "Time Lag Seconds": "Less than 1.5 seconds"
       },
       "plain_summary": "Measure time delay from shifting selector from Neutral to Reverse; should be under 1.5 seconds.",
       "warnings": [
@@ -1607,11 +1618,11 @@
         "STI"
       ],
       "specs": {
-        "throttle_duty_ratio_pct": "100%",
-        "throttle_position": "Full closed",
-        "pressure_kpa": "304 - 412 kPa",
-        "pressure_kgf_cm2": "3.1 - 4.2 kg/cm²",
-        "pressure_psi": "44 - 60 psi"
+        "Throttle Duty Ratio Pct": "100%",
+        "Throttle Position": "Full closed",
+        "Pressure (kPa)": "304 - 412 kPa",
+        "Pressure Kgf Cm2": "3.1 - 4.2 kg/cm²",
+        "Pressure (psi)": "44 - 60 psi"
       },
       "plain_summary": "Line pressure in D range at 100% duty ratio and fully closed throttle should read 304 - 412 kPa (44 - 60 psi).",
       "warnings": [],
@@ -1634,9 +1645,9 @@
         "STI"
       ],
       "specs": {
-        "awd_closed_throttle": "932 - 1,089 kPa (9.5 - 11.1 kg/cm², 135 - 158 psi)",
-        "awd_23_throttle": "216 - 294 kPa (2.2 - 3.0 kg/cm², 31 - 43 psi)",
-        "fwd_mode": "216 - 294 kPa (2.2 - 3.0 kg/cm², 31 - 43 psi)"
+        "Awd Closed Throttle": "932 - 1,089 kPa (9.5 - 11.1 kg/cm², 135 - 158 psi)",
+        "Awd 23 Throttle": "216 - 294 kPa (2.2 - 3.0 kg/cm², 31 - 43 psi)",
+        "Fwd Mode": "216 - 294 kPa (2.2 - 3.0 kg/cm², 31 - 43 psi)"
       },
       "plain_summary": "Standard transfer clutch pressure ranges from 932-1,089 kPa at closed throttle to 216-294 kPa at 2/3 throttle.",
       "warnings": [],
@@ -1659,8 +1670,8 @@
         "STI"
       ],
       "specs": {
-        "standard_voltage": "12V or more",
-        "specific_gravity": "Above 1.260"
+        "Standard Voltage": "12V or more",
+        "Specific Gravity": "Above 1.260"
       },
       "plain_summary": "Ensure battery voltage is 12V or higher and electrolyte specific gravity is above 1.260 before electrical diagnosis.",
       "warnings": [],
@@ -1681,8 +1692,8 @@
         "2.5RS"
       ],
       "specs": {
-        "terminals_1_and_2": "Must be within specified resistor ohms",
-        "terminals_3_and_4": "Must be within specified resistor ohms"
+        "Terminals 1 and 2": "Must be within specified resistor ohms",
+        "Terminals 3 and 4": "Must be within specified resistor ohms"
       },
       "plain_summary": "Check resistance across dropping resistor terminals (No. 1 to No. 2, and No. 3 to No. 4). Replace if out of specification.",
       "warnings": [],
@@ -1705,7 +1716,7 @@
         "STI"
       ],
       "specs": {
-        "resistance_at_80c": "275 to 375 ohms"
+        "Resistance at 80c": "275 to 375 ohms"
       },
       "plain_summary": "Measure resistance across transmission connector terminals (No. 11 and No. 12) after warming ATF to 80°C (176°F). Resistance should be within 275 - 375 ohms and increase as temperature drops.",
       "warnings": [
@@ -1730,9 +1741,9 @@
         "STI"
       ],
       "specs": {
-        "resistance_terminals_non_turbo": "3.0 to 4.2 kΩ (Pins 4-2), 0.35 to 0.5 kΩ (Pins 2-3)",
-        "voltage_closed": "approx. 0.5 V",
-        "voltage_open": "approx. 4.3 V"
+        "Resistance Terminals Non Turbo": "3.0 to 4.2 kΩ (Pins 4-2), 0.35 to 0.5 kΩ (Pins 2-3)",
+        "Voltage Closed": "approx. 0.5 V",
+        "Voltage Open": "approx. 4.3 V"
       },
       "plain_summary": "Check throttle position sensor resistance and closed/open signal voltages at the TCM connector to verify proper throttle tracking.",
       "warnings": [],
@@ -1755,7 +1766,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "450 to 650 ohms"
+        "Resistance": "450 to 650 ohms"
       },
       "plain_summary": "Measure resistance across front vehicle speed sensor terminals (T4 connector No. 17 and No. 18). Should be between 450 and 650 ohms.",
       "warnings": [
@@ -1780,7 +1791,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "450 to 650 Ohms"
+        "Resistance": "450 to 650 Ohms"
       },
       "plain_summary": "Check sensor resistance across transmission connector receptacle terminals to verify operation of the turbine speed sensor.",
       "warnings": [
@@ -1806,7 +1817,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 16 Ohms"
+        "Resistance": "10 to 16 Ohms"
       },
       "plain_summary": "Measure resistance between transmission connector terminals or solenoid terminal to ground to check Shift Solenoid 1 for internal open or short circuits.",
       "warnings": [
@@ -1831,7 +1842,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 16 Ohms"
+        "Resistance": "10 to 16 Ohms"
       },
       "plain_summary": "Measure resistance between transmission connector terminals or solenoid terminal to ground to check Shift Solenoid 2 for internal faults.",
       "warnings": [
@@ -1856,7 +1867,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 16 Ohms"
+        "Resistance": "10 to 16 Ohms"
       },
       "plain_summary": "Measure resistance between transmission connector terminals or solenoid to ground to check the low clutch timing solenoid.",
       "warnings": [
@@ -1881,7 +1892,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 16 Ohms"
+        "Resistance": "10 to 16 Ohms"
       },
       "plain_summary": "Measure resistance across terminals or to ground to inspect the 2-4 brake timing solenoid for internal defects.",
       "warnings": [
@@ -1906,7 +1917,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "2.0 to 4.5 Ohms"
+        "Resistance": "2.0 to 4.5 Ohms"
       },
       "plain_summary": "Measure resistance across the line pressure duty solenoid terminals to check for internal winding issues. Spec is 2.0 to 4.5 Ohms.",
       "warnings": [
@@ -1930,8 +1941,8 @@
         "2.5RS"
       ],
       "specs": {
-        "line_pressure_resistor": "9 to 11 Ohms",
-        "brake_duty_resistor": "9 to 15 Ohms"
+        "Line Pressure Resistor": "9 to 11 Ohms",
+        "Brake Duty Resistor": "9 to 15 Ohms"
       },
       "plain_summary": "Check dropping resistor resistance values on non-turbo models. Line pressure resistor should be 9-11 Ohms; 2-4 brake duty resistor should be 9-15 Ohms.",
       "warnings": [
@@ -1958,7 +1969,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "2.0 to 4.5 Ohms"
+        "Resistance": "2.0 to 4.5 Ohms"
       },
       "plain_summary": "Measure resistance across the 2-4 brake duty solenoid terminals. Spec is 2.0 to 4.5 Ohms.",
       "warnings": [
@@ -1983,7 +1994,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 17 Ohms"
+        "Resistance": "10 to 17 Ohms"
       },
       "plain_summary": "Measure resistance across the lock-up duty solenoid terminals. Spec is 10 to 17 Ohms.",
       "warnings": [
@@ -2008,7 +2019,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "10 to 17 Ohms"
+        "Resistance": "10 to 17 Ohms"
       },
       "plain_summary": "Measure resistance across the transfer duty solenoid terminals. Spec is 10 to 17 Ohms.",
       "warnings": [
@@ -2033,7 +2044,7 @@
         "STI"
       ],
       "specs": {
-        "resistance": "450 to 650 Ohms"
+        "Resistance": "450 to 650 Ohms"
       },
       "plain_summary": "Measure resistance of the rear vehicle speed sensor at the transmission connector receptacle terminals. Spec is 450 to 650 Ohms.",
       "warnings": [],
@@ -2056,8 +2067,8 @@
         "STI"
       ],
       "specs": {
-        "hypoid_gear_backlash_mm": "0.13 - 0.18 mm",
-        "hypoid_gear_backlash_in": "0.0051 - 0.0071 in"
+        "Hypoid Gear Backlash (mm)": "0.13 - 0.18 mm",
+        "Hypoid Gear Backlash (in)": "0.0051 - 0.0071 in"
       },
       "plain_summary": "Hypoid gear backlash specification for manual transmission differential setup.",
       "warnings": [],
@@ -2080,8 +2091,8 @@
         "STI"
       ],
       "specs": {
-        "clearance_mm": "0.060 - 0.100 mm",
-        "clearance_in": "0.0024 - 0.0039 in"
+        "Clearance (mm)": "0.060 - 0.100 mm",
+        "Clearance (in)": "0.0024 - 0.0039 in"
       },
       "plain_summary": "Clearance range between the outer-25 snap ring and synchronizer hub on the main shaft.",
       "warnings": [],
@@ -2096,32 +2107,32 @@
       "source_pdf": "4 - Transmission (Pages 201-225)"
     },
     {
-      "id": "spec-gd-transmission-oil-capacity",
-      "component": "Transmission gear oil capacity",
-      "section": "MT - Manual Transmission and Differential",
+      "id": "spec-gd-gear-oil-capacity",
+      "component": "Transmission Gear Oil Capacity",
+      "section": "MT-26 / Transmission Gear Oil",
       "trims": [
         "2.5RS",
         "WRX",
         "STI"
       ],
       "specs": {
-        "capacity_liters": "3.5 L",
-        "capacity_us_qt": "3.7 US qt",
-        "capacity_imp_qt": "3.1 Imp qt",
-        "oil_type": "GL-5"
+        "Recommended Oil": "GL-5 or equivalent",
+        "Capacity Liters": "3.5 L",
+        "Capacity Us Qts": "3.7 US qt",
+        "Capacity Imp Qts": "3.1 Imp qt"
       },
-      "plain_summary": "Manual transmission gear oil capacity and recommended API classification.",
+      "plain_summary": "Use API GL-5 gear oil. Fill transmission until fluid reaches the upper level mark on the dipstick gauge, total capacity is 3.5 liters.",
       "warnings": [
-        "Use API GL-5 transmission gear oil."
+        "Align the protrusion on the level gauge with the notch in the gauge hole when inserting."
       ],
       "search_terms": [
-        "transmission oil",
         "gear oil capacity",
+        "transmission fluid spec",
         "GL-5"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 201-225)"
+      "source_pdf": "4 - Transmission (Pages 226-250)"
     },
     {
       "id": "spec-gd-reverse-idler-clearance",
@@ -2133,8 +2144,8 @@
         "STI"
       ],
       "specs": {
-        "clearance_mm": "6.0 - 7.5 mm (0.236 - 0.295 in)",
-        "adjusted_washer_clearance_mm": "0 to 0.5 mm (0 to 0.020 in)"
+        "Clearance (mm)": "6.0 - 7.5 mm (0.236 - 0.295 in)",
+        "Adjusted Washer Clearance (mm)": "0 to 0.5 mm (0 to 0.020 in)"
       },
       "plain_summary": "Measure reverse idler gear to case wall clearance; use specific selection washers to bring clearance into the 0 to 0.5 mm range.",
       "warnings": [],
@@ -2157,8 +2168,8 @@
         "STI"
       ],
       "specs": {
-        "1st_2nd_3rd_4th_mm": "0.4 - 1.4 mm (0.016 - 0.055 in)",
-        "3rd_4th_5th_mm": "0.5 - 1.3 mm (0.020 - 0.051 in)"
+        "1st 2nd 3rd 4th (mm)": "0.4 - 1.4 mm (0.016 - 0.055 in)",
+        "3rd 4th 5th (mm)": "0.5 - 1.3 mm (0.020 - 0.051 in)"
       },
       "plain_summary": "Select appropriate shifter forks to ensure coupling sleeve and gears sit properly centered in synchromesh mechanisms within specified clearances.",
       "warnings": [],
@@ -2181,8 +2192,8 @@
         "STI"
       ],
       "specs": {
-        "side_clearance": "0.2 - 0.3 mm T (0.0008 - 0.012 in T)",
-        "note": "T = Tight"
+        "Side Clearance": "0.2 - 0.3 mm T (0.0008 - 0.012 in T)",
+        "Note": "T = Tight"
       },
       "plain_summary": "Ensure proper preload / side clearance between the thrust washer and taper roller bearing outer race.",
       "warnings": [],
@@ -2191,34 +2202,6 @@
         "roller bearing",
         "side clearance",
         "thrust washer"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 226-250)"
-    },
-    {
-      "id": "spec-gd-gear-oil-capacity",
-      "component": "Transmission Gear Oil Capacity",
-      "section": "MT-26 / Transmission Gear Oil",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "recommended_oil": "GL-5 or equivalent",
-        "capacity_liters": "3.5 L",
-        "capacity_us_qts": "3.7 US qt",
-        "capacity_imp_qts": "3.1 Imp qt"
-      },
-      "plain_summary": "Use API GL-5 gear oil. Fill transmission until fluid reaches the upper level mark on the dipstick gauge, total capacity is 3.5 liters.",
-      "warnings": [
-        "Align the protrusion on the level gauge with the notch in the gauge hole when inserting."
-      ],
-      "search_terms": [
-        "gear oil capacity",
-        "transmission fluid spec",
-        "GL-5"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -2234,7 +2217,7 @@
         "STI"
       ],
       "specs": {
-        "clearance": "0.01 - 0.15 mm (0.0004 - 0.0059 in)"
+        "Clearance": "0.01 - 0.15 mm (0.0004 - 0.0059 in)"
       },
       "plain_summary": "Check the clearance between the snap ring and the inner race of the ball bearing. If out of spec, select a different thickness snap ring.",
       "warnings": [],
@@ -2257,8 +2240,8 @@
         "STI"
       ],
       "specs": {
-        "neutral_resistance": "Less than 1 Ohm",
-        "other_resistance": "More than 1 MegaOhm"
+        "Neutral Resistance": "Less than 1 Ohm",
+        "Other Resistance": "More than 1 MegaOhm"
       },
       "plain_summary": "Test resistance between terminals. Should be <1 Ohm in neutral and >1 MOhm in gear.",
       "warnings": [],
@@ -2281,7 +2264,7 @@
         "STI"
       ],
       "specs": {
-        "standard_backlash": "0.73 - 0.78 mm (0.0057 - 0.0077 in)"
+        "Standard Backlash": "0.73 - 0.78 mm (0.0057 - 0.0077 in)"
       },
       "plain_summary": "Standard backlash between the differential bevel gear and pinion is 0.73 to 0.78 mm. Adjust using suitable select washers if out of spec.",
       "warnings": [],
@@ -2303,7 +2286,7 @@
         "STI"
       ],
       "specs": {
-        "standard_backlash": "0.13 - 0.18 mm (0.0051 - 0.0071 in)"
+        "Standard Backlash": "0.13 - 0.18 mm (0.0051 - 0.0071 in)"
       },
       "plain_summary": "Standard backlash between hypoid driven gear and drive pinion is 0.13 to 0.18 mm. Adjusted by turning holders in the right/left transmission cases.",
       "warnings": [],
@@ -2325,7 +2308,7 @@
         "STI"
       ],
       "specs": {
-        "starting_torque": "0.1 to 1.5 N (0.01 to 0.15 kgf, 0.02 to 0.33 ft-lbs)"
+        "Starting Torque": "0.1 to 1.5 N (0.01 to 0.15 kgf, 0.02 to 0.33 ft-lbs)"
       },
       "plain_summary": "Check starting torque of roller bearing using a spring balancer to ensure it falls between 0.1 and 1.5 N.",
       "warnings": [],
@@ -2347,7 +2330,7 @@
         "STI"
       ],
       "specs": {
-        "starting_torque": "0.3 - 0.8 N·m (0.03 - 0.08 kgf-m, 0.2 - 0.6 ft-lb)"
+        "Starting Torque": "0.3 - 0.8 N·m (0.03 - 0.08 kgf-m, 0.2 - 0.6 ft-lb)"
       },
       "plain_summary": "Measure starting torque after tightening lock nut; target is 0.3 to 0.8 N·m. Select new adjusting washer No. 1 if out of limit.",
       "warnings": [],
@@ -2369,10 +2352,10 @@
         "STI"
       ],
       "specs": {
-        "clearance_a_mm": "6.0 - 7.5 mm",
-        "clearance_a_in": "0.236 - 0.295 in",
-        "neutral_clearance_mm": "0 - 0.5 mm",
-        "neutral_clearance_in": "0 - 0.020 in"
+        "Clearance a (mm)": "6.0 - 7.5 mm",
+        "Clearance a (in)": "0.236 - 0.295 in",
+        "Neutral Clearance (mm)": "0 - 0.5 mm",
+        "Neutral Clearance (in)": "0 - 0.020 in"
       },
       "plain_summary": "Inspect clearance between reverse idler gear and transmission case wall using selective levers and washers.",
       "warnings": [
@@ -2397,9 +2380,9 @@
         "STI"
       ],
       "specs": {
-        "non_turbo_full_stroke_mm": "130 - 135 mm (5.12 - 5.31 in)",
-        "non_turbo_free_play_mm": "10 - 20 mm (0.39 - 0.79 in)",
-        "turbo_free_play_mm": "3 - 13 mm (0.12 - 0.51 in)"
+        "Non Turbo Full Stroke (mm)": "130 - 135 mm (5.12 - 5.31 in)",
+        "Non Turbo Free Play (mm)": "10 - 20 mm (0.39 - 0.79 in)",
+        "Turbo Free Play (mm)": "3 - 13 mm (0.12 - 0.51 in)"
       },
       "plain_summary": "Check clutch pedal stroke and free play to ensure proper engagement and disengagement.",
       "warnings": [],
@@ -2422,9 +2405,9 @@
         "STI"
       ],
       "specs": {
-        "rivet_head_depth_limit_mm": "0.3 mm (0.012 in)",
-        "non_turbo_deflection_limit_mm": "1.0 mm (0.039 in) at R=107 mm",
-        "turbo_deflection_limit_mm": "0.8 mm (0.031 in) at R=110 mm"
+        "Rivet Head Depth Limit (mm)": "0.3 mm (0.012 in)",
+        "Non Turbo Deflection Limit (mm)": "1.0 mm (0.039 in) at R=107 mm",
+        "Turbo Deflection Limit (mm)": "0.8 mm (0.031 in) at R=110 mm"
       },
       "plain_summary": "Measure rivet depth sinking and facing deflection. Replace clutch disc if limits are exceeded.",
       "warnings": [
@@ -2450,7 +2433,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "5.0 mm (0.197 in) or less"
+        "Service Limit": "5.0 mm (0.197 in) or less"
       },
       "plain_summary": "Move the clutch pedal pad laterally with about 10 N (2 lb) of force. If deflection exceeds 5.0 mm, replace bushings.",
       "warnings": [
@@ -2475,7 +2458,7 @@
         "STI"
       ],
       "specs": {
-        "full_stroke_length": "130 - 135 mm (5.12 - 5.31 in)"
+        "Full Stroke Length": "130 - 135 mm (5.12 - 5.31 in)"
       },
       "plain_summary": "Measure total pedal travel from rest to floor; specified full stroke is 130 to 135 mm.",
       "warnings": [],
@@ -2498,9 +2481,9 @@
         "STI"
       ],
       "specs": {
-        "depressed_resistance": "Less than 1 ohm",
-        "released_resistance": "More than 1 Mohm",
-        "switch_stroke_position": "2.0 ± 1.5 mm (0.079 ± 0.059 in)"
+        "Depressed Resistance": "Less than 1 ohm",
+        "Released Resistance": "More than 1 Mohm",
+        "Switch Stroke Position": "2.0 ± 1.5 mm (0.079 ± 0.059 in)"
       },
       "plain_summary": "Check electrical continuity across switch terminals: closed/depressed should show less than 1 ohm, released should show over 1 Mohm.",
       "warnings": [],
@@ -2524,7 +2507,7 @@
         "STI"
       ],
       "specs": {
-        "bar_diameter": "20 mm (0.79 in)"
+        "Bar Diameter": "20 mm (0.79 in)"
       },
       "plain_summary": "Standard front stabilizer bar diameter across models is 20 mm.",
       "warnings": [],
@@ -2546,8 +2529,8 @@
         "STI"
       ],
       "specs": {
-        "specified_play_limit": "Less than 0.3 mm (0.012 in)",
-        "test_load": "686 N (70 kgf, 154 lbs)"
+        "Specified Play Limit": "Less than 0.3 mm (0.012 in)",
+        "Test Load": "686 N (70 kgf, 154 lbs)"
       },
       "plain_summary": "Measure total vertical play under a 686 N load in both directions. Replace ball joint if play exceeds 0.3 mm.",
       "warnings": [
@@ -2571,8 +2554,8 @@
         "STI"
       ],
       "specs": {
-        "rod_play_limit": "Less than 0.8 mm (0.031 in)",
-        "test_force": "20 N (2 kgf, 4 lbs)"
+        "Rod Play Limit": "Less than 0.8 mm (0.031 in)",
+        "Test Force": "20 N (2 kgf, 4 lbs)"
       },
       "plain_summary": "Check piston rod free play with a dial gauge under 20 N push/pull force. Replace strut if play exceeds 0.8 mm.",
       "warnings": [
@@ -2596,13 +2579,13 @@
         "STI"
       ],
       "specs": {
-        "camber_sedan_turbo": "-1°30' (tolerance ±0°45')",
-        "camber_sedan_nonturbo": "-1°25' (tolerance ±0°45')",
-        "camber_wagon_turbo": "-1°20' (tolerance ±0°45')",
-        "camber_wagon_nonturbo": "-1°15' (tolerance ±0°45')",
-        "camber_outback": "-1°10' (tolerance ±0°45')",
-        "toe_in": "-1 to 2 mm (-0.039 to 0.079 in)",
-        "thrust_angle": "0° ±20'"
+        "Camber Sedan Turbo": "-1°30' (tolerance ±0°45')",
+        "Camber Sedan Nonturbo": "-1°25' (tolerance ±0°45')",
+        "Camber Wagon Turbo": "-1°20' (tolerance ±0°45')",
+        "Camber Wagon Nonturbo": "-1°15' (tolerance ±0°45')",
+        "Camber Outback": "-1°10' (tolerance ±0°45')",
+        "Toe (in)": "-1 to 2 mm (-0.039 to 0.079 in)",
+        "Thrust Angle": "0° ±20'"
       },
       "plain_summary": "Factory wheel alignment targets and tolerances for sedan, wagon, and outback models. Front and rear toe-in and front camber are adjustable.",
       "warnings": [
@@ -2628,10 +2611,10 @@
         "STI"
       ],
       "specs": {
-        "tire_15_inch": "P195/60R15 87H (Front: 220 kPa / 32 psi, Rear: 200 kPa / 29 psi)",
-        "tire_16_inch": "P205/55R16 89V (Front: 220 kPa / 32 psi, Rear: 200 kPa / 29 psi)",
-        "tire_17_inch": "215/45R17 87W (Front: 230 kPa / 33 psi, Rear: 220 kPa / 32 psi)",
-        "spare_t_type": "T135/70D16 100M (420 kPa / 60 psi)"
+        "Tire 15 Inch": "P195/60R15 87H (Front: 220 kPa / 32 psi, Rear: 200 kPa / 29 psi)",
+        "Tire 16 Inch": "P205/55R16 89V (Front: 220 kPa / 32 psi, Rear: 200 kPa / 29 psi)",
+        "Tire 17 Inch": "215/45R17 87W (Front: 230 kPa / 33 psi, Rear: 220 kPa / 32 psi)",
+        "Spare T Type": "T135/70D16 100M (420 kPa / 60 psi)"
       },
       "plain_summary": "Standard recommended tire pressures and sizes for 15, 16, and 17-inch wheel setups as well as the T-type emergency spare.",
       "warnings": [],
@@ -2656,10 +2639,10 @@
         "STI"
       ],
       "specs": {
-        "steel_wheel_axial_runout_limit": "1.5 mm (0.059 in)",
-        "steel_wheel_radial_runout_limit": "1.5 mm (0.059 in)",
-        "aluminum_wheel_axial_runout_limit": "1.0 mm (0.039 in)",
-        "aluminum_wheel_radial_runout_limit": "1.0 mm (0.039 in)"
+        "Steel Wheel Axial Runout Limit": "1.5 mm (0.059 in)",
+        "Steel Wheel Radial Runout Limit": "1.5 mm (0.059 in)",
+        "Aluminum Wheel Axial Runout Limit": "1.0 mm (0.039 in)",
+        "Aluminum Wheel Radial Runout Limit": "1.0 mm (0.039 in)"
       },
       "plain_summary": "Check steel and aluminum wheels for axial and radial runout using a dial gauge to prevent vibration and air leaks.",
       "warnings": [
@@ -2686,8 +2669,8 @@
         "STI"
       ],
       "specs": {
-        "inflation_pressure": "420 kPa (4.2 kg/cm2, 60 psi)",
-        "max_speed": "80 km/h (50 MPH)"
+        "Inflation Pressure": "420 kPa (4.2 kg/cm2, 60 psi)",
+        "Max Speed": "80 km/h (50 MPH)"
       },
       "plain_summary": "Temporary spare tire specifications. Maintain 60 psi inflation pressure and do not exceed 50 MPH.",
       "warnings": [
@@ -2714,13 +2697,13 @@
         "STI"
       ],
       "specs": {
-        "oil_capacity": "0.8 L (0.8 US qt, 0.7 Imp qt)",
-        "oil_type": "API Classification GL-5, SAE 75W-90",
-        "new_bearing_preload": "19.6 - 28.4 N (2.0 - 2.9 kgf, 4.4 - 6.4 lb)",
-        "used_bearing_preload": "8.34 - 16.67 N (0.85 - 1.7 kgf, 1.87 - 3.75 lb)",
-        "side_gear_backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)",
-        "crown_gear_backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)",
-        "crown_gear_runout_limit": "Less than 0.05 mm (0.0020 in)"
+        "Oil Capacity": "0.8 L (0.8 US qt, 0.7 Imp qt)",
+        "Oil Type": "API Classification GL-5, SAE 75W-90",
+        "New Bearing Preload": "19.6 - 28.4 N (2.0 - 2.9 kgf, 4.4 - 6.4 lb)",
+        "Used Bearing Preload": "8.34 - 16.67 N (0.85 - 1.7 kgf, 1.87 - 3.75 lb)",
+        "Side Gear Backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)",
+        "Crown Gear Backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)",
+        "Crown Gear Runout Limit": "Less than 0.05 mm (0.0020 in)"
       },
       "plain_summary": "Standard clearances, oil capacity, and bearing preload values for Subaru rear differentials.",
       "warnings": [
@@ -2746,7 +2729,7 @@
         "STI"
       ],
       "specs": {
-        "preload_drag": "19.6 - 28.4 N (2.0 - 2.9 kgf, 4.4 - 6.4 lb) at companion flange bolt hole"
+        "Preload Drag": "19.6 - 28.4 N (2.0 - 2.9 kgf, 4.4 - 6.4 lb) at companion flange bolt hole"
       },
       "plain_summary": "Measure turning resistance at the companion flange bolt hole using a spring balance for brand new bearings.",
       "warnings": [],
@@ -2769,7 +2752,7 @@
         "STI"
       ],
       "specs": {
-        "preload_drag": "8.34 - 16.67 N (0.85 - 1.7 kgf, 1.87 - 3.75 lb) at companion flange bolt hole"
+        "Preload Drag": "8.34 - 16.67 N (0.85 - 1.7 kgf, 1.87 - 3.75 lb) at companion flange bolt hole"
       },
       "plain_summary": "Measure turning resistance at the companion flange bolt hole using a spring balance for reused bearings.",
       "warnings": [],
@@ -2792,7 +2775,7 @@
         "STI"
       ],
       "specs": {
-        "side_gear_backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)"
+        "Side Gear Backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)"
       },
       "plain_summary": "Check side gear backlash using a dial gauge. Adjust using side gear thrust washers if out of spec.",
       "warnings": [],
@@ -2814,7 +2797,7 @@
         "STI"
       ],
       "specs": {
-        "crown_gear_backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)"
+        "Crown Gear Backlash": "0.10 - 0.20 mm (0.0039 - 0.0079 in)"
       },
       "plain_summary": "Measure backlash between crown gear and drive pinion using a dial gauge.",
       "warnings": [],
@@ -2837,7 +2820,7 @@
         "STI"
       ],
       "specs": {
-        "runout_limit": "Less than 0.05 mm (0.0020 in)"
+        "Runout Limit": "Less than 0.05 mm (0.0020 in)"
       },
       "plain_summary": "Check crown gear back surface runout with a dial gauge. Replace crown gear if it exceeds the limit.",
       "warnings": [],
@@ -2859,7 +2842,7 @@
         "STI"
       ],
       "specs": {
-        "turning_resistance_increase": "2.9 - 10.8 N (0.3 - 1.1 kgf, 0.7 - 2.4 lb)"
+        "Turning Resistance Increase": "2.9 - 10.8 N (0.3 - 1.1 kgf, 0.7 - 2.4 lb)"
       },
       "plain_summary": "Measure turning resistance increase with differential case installed compared to case-less check. Readjust shims if outside spec.",
       "warnings": [],
@@ -2882,13 +2865,13 @@
         "STI"
       ],
       "specs": {
-        "front_prop_shaft_at_turbo": "579 mm (22.79 in)",
-        "front_prop_shaft_at_nonturbo": "584 mm (22.99 in)",
-        "front_prop_shaft_mt_turbo": "638 mm (25.12 in)",
-        "front_prop_shaft_mt_nonturbo": "643 mm (25.32 in)",
-        "rear_prop_shaft_length": "713 mm (28.07 in) [Turbo] / 708 mm (27.87 in) [Non-turbo]",
-        "tube_outer_diameter_d1": "63.5 mm (2.500 in)",
-        "tube_outer_diameter_d2": "57.0 mm (2.244 in)"
+        "Front Prop Shaft at Turbo": "579 mm (22.79 in)",
+        "Front Prop Shaft at Nonturbo": "584 mm (22.99 in)",
+        "Front Prop Shaft Mt Turbo": "638 mm (25.12 in)",
+        "Front Prop Shaft Mt Nonturbo": "643 mm (25.32 in)",
+        "Rear Prop Shaft Length": "713 mm (28.07 in) [Turbo] / 708 mm (27.87 in) [Non-turbo]",
+        "Tube Outer Diameter D1": "63.5 mm (2.500 in)",
+        "Tube Outer Diameter D2": "57.0 mm (2.244 in)"
       },
       "plain_summary": "Joint-to-joint length and tube outer diameter specifications for front and rear propeller shafts across manual and automatic transmissions.",
       "warnings": [],
@@ -2913,8 +2896,8 @@
         "STI"
       ],
       "specs": {
-        "except_turbo_mt": "26 mm (1.02 in) [EBJ87+SFJ82]",
-        "turbo_mt": "28 mm (1.10 in) [B4M2218]"
+        "Except Turbo Mt": "26 mm (1.02 in) [EBJ87+SFJ82]",
+        "Turbo Mt": "28 mm (1.10 in) [B4M2218]"
       },
       "plain_summary": "Shaft diameter and joint type variations for front drive shaft assemblies.",
       "warnings": [],
@@ -2938,7 +2921,7 @@
         "STI"
       ],
       "specs": {
-        "runout_limit": "0.6 mm (0.024 in)"
+        "Runout Limit": "0.6 mm (0.024 in)"
       },
       "plain_summary": "Measure propeller shaft runout at the center of the front and rear tubes using a dial gauge. Limit is 0.6 mm.",
       "warnings": [],
@@ -2961,7 +2944,7 @@
         "STI"
       ],
       "specs": {
-        "axial_play_limit": "0.05 mm (0.0020 in)"
+        "Axial Play Limit": "0.05 mm (0.0020 in)"
       },
       "plain_summary": "Check wheel bearing axial play using a dial gauge. Replace the bearing if runout exceeds the 0.0020 in limit.",
       "warnings": [
@@ -2988,7 +2971,7 @@
         "STI"
       ],
       "specs": {
-        "axial_play_limit": "0.05 mm (0.0020 in)"
+        "Axial Play Limit": "0.05 mm (0.0020 in)"
       },
       "plain_summary": "Check rear wheel bearing axial play using a dial gauge. Replace if exceeding the 0.0020 in maximum limit.",
       "warnings": [
@@ -3015,12 +2998,12 @@
         "STI"
       ],
       "specs": {
-        "ebj_side_grease": "60 to 70 g (2.12 to 2.47 oz)",
-        "ebj_boot_inner": "20 to 30 g (0.71 to 1.06 oz)",
-        "sfj_outer_race": "100 to 110 g (3.53 to 3.88 oz)",
-        "sfj_boot_inner": "30 to 40 g (1.06 to 1.41 oz)",
-        "ebj_grease_type": "NTG2218 (Part No. 28093AA000)",
-        "sfj_grease_type": "SSG6003 (Part No. 28093TAOOO)"
+        "Ebj Side Grease": "60 to 70 g (2.12 to 2.47 oz)",
+        "Ebj Boot Inner": "20 to 30 g (0.71 to 1.06 oz)",
+        "Sfj Outer Race": "100 to 110 g (3.53 to 3.88 oz)",
+        "Sfj Boot Inner": "30 to 40 g (1.06 to 1.41 oz)",
+        "Ebj Grease Type": "NTG2218 (Part No. 28093AA000)",
+        "Sfj Grease Type": "SSG6003 (Part No. 28093TAOOO)"
       },
       "plain_summary": "Use exact specified grease types and fill weights when rebuilding front drive shaft joints and boots.",
       "warnings": [
@@ -3047,8 +3030,8 @@
         "STI"
       ],
       "specs": {
-        "front_gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
-        "rear_gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
+        "Front Gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
+        "Rear Gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
       },
       "plain_summary": "Use a thickness gauge to verify the gap between the ABS sensor pole piece and the tone wheel teeth.",
       "warnings": [
@@ -3073,8 +3056,8 @@
         "STI"
       ],
       "specs": {
-        "front_resistance": "1.25 +/- 0.25 kOhm",
-        "rear_resistance": "1.0 +/- 0.2 kOhm"
+        "Front Resistance": "1.25 +/- 0.25 kOhm",
+        "Rear Resistance": "1.0 +/- 0.2 kOhm"
       },
       "plain_summary": "Measure the resistance of the ABS sensors using a circuit tester to verify electrical integrity.",
       "warnings": [
@@ -3099,7 +3082,7 @@
         "STI"
       ],
       "specs": {
-        "terminal_resistance_range": "1.25 ± 0.25 kΩ"
+        "Terminal Resistance Range": "1.25 ± 0.25 kΩ"
       },
       "plain_summary": "Measure resistance across front ABS sensor terminals 1 and 2. Expected value is 1.25 kΩ with a tolerance of ±0.25 kΩ.",
       "warnings": [
@@ -3124,7 +3107,7 @@
         "STI"
       ],
       "specs": {
-        "standard_clearance": "0.3 - 0.8 mm (0.012 - 0.031 in)"
+        "Standard Clearance": "0.3 - 0.8 mm (0.012 - 0.031 in)"
       },
       "plain_summary": "Check the air gap between the front ABS sensor pole face and tone wheel teeth. Adjust using spacers if outside 0.3 - 0.8 mm.",
       "warnings": [],
@@ -3147,7 +3130,7 @@
         "STI"
       ],
       "specs": {
-        "standard_clearance": "0.7 - 1.2 mm (0.028 - 0.047 in)"
+        "Standard Clearance": "0.7 - 1.2 mm (0.028 - 0.047 in)"
       },
       "plain_summary": "Verify rear ABS sensor gap over the entire perimeter using a thickness gauge. Standard range is 0.7 to 1.2 mm.",
       "warnings": [
@@ -3172,9 +3155,9 @@
         "STI"
       ],
       "specs": {
-        "horizontal_position": "2.3 ± 0.2 V",
-        "inclined_forward": "3.9 ± 0.2 V",
-        "inclined_backward": "0.7 ± 0.2 V"
+        "Horizontal Position": "2.3 ± 0.2 V",
+        "Inclined Forward": "3.9 ± 0.2 V",
+        "Inclined Backward": "0.7 ± 0.2 V"
       },
       "plain_summary": "Test G sensor output voltage across terminals No. 2 (+) and No. 3 (-) at different inclinations. Replace sensor if out of specification.",
       "warnings": [
@@ -3199,8 +3182,8 @@
         "STI"
       ],
       "specs": {
-        "front_wheel_gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
-        "rear_wheel_gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
+        "Front Wheel Gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
+        "Rear Wheel Gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
       },
       "plain_summary": "Measure the gap between the tone wheel and the ABS sensor piece over the entire perimeter. Adjust using spacers (Part No. 26755AA000) if out of specification.",
       "warnings": [
@@ -3226,7 +3209,7 @@
         "STI"
       ],
       "specs": {
-        "max_runout": "0.05 mm (0.0020 in)"
+        "Max Runout": "0.05 mm (0.0020 in)"
       },
       "plain_summary": "Measure tone wheel runout. If runout exceeds 0.05 mm, replace the tone wheel.",
       "warnings": [
@@ -3243,32 +3226,6 @@
       "source_pdf": "5 - Chassis (Pages 226-250)"
     },
     {
-      "id": "spec-gd-abs-sensor-resistance-p226-p250",
-      "component": "ABS Sensor Resistance",
-      "section": "ABS (Diagnostics)",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "resistance": "1.0 to 1.5 kΩ"
-      },
-      "plain_summary": "Measure resistance across the ABS sensor terminals. Normal resistance should fall between 1.0 and 1.5 kΩ.",
-      "warnings": [
-        "Disconnect the sensor before measuring resistance."
-      ],
-      "search_terms": [
-        "ABS sensor",
-        "resistance",
-        "multimeter",
-        "ohms"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 226-250)"
-    },
-    {
       "id": "spec-gd-abs-sensor-gap-p276-p300",
       "component": "ABS Tone Wheel to Sensor Gap",
       "section": "ABS (Diagnostics)",
@@ -3278,8 +3235,8 @@
         "STI"
       ],
       "specs": {
-        "front_wheel_gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
-        "rear_wheel_gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
+        "Front Wheel Gap": "0.3 - 0.8 mm (0.012 - 0.031 in)",
+        "Rear Wheel Gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
       },
       "plain_summary": "Measure the gap between the tone wheel and ABS sensor piece over the entire perimeter. Adjust using spacers if needed.",
       "warnings": [
@@ -3295,7 +3252,7 @@
       "source_pdf": "5 - Chassis (Pages 276-300)"
     },
     {
-      "id": "spec-gd-tone-wheel-runout-p276-p300",
+      "id": "spec-gd-tone-wheel-runout-p301-p325",
       "component": "Tone Wheel Runout",
       "section": "ABS (Diagnostics)",
       "trims": [
@@ -3304,19 +3261,19 @@
         "STI"
       ],
       "specs": {
-        "max_runout": "0.05 mm (0.0020 in)"
+        "Max Runout": "0.05 mm (0.0020 in)"
       },
-      "plain_summary": "Check tone wheel runout. If runout exceeds 0.05 mm, replace the tone wheel.",
+      "plain_summary": "Check tone wheel runout. Replace tone wheel if runout exceeds 0.05 mm (0.0020 in).",
       "warnings": [
-        "Excessive runout causes abnormal ABS sensor signals and DTCs."
+        "Excessive runout causes erratic ABS signals and DTC 29."
       ],
       "search_terms": [
         "tone wheel runout",
-        "ABS tone wheel"
+        "ABS tone ring wobble"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 276-300)"
+      "source_pdf": "5 - Chassis (Pages 301-325)"
     },
     {
       "id": "spec-gd-abs-sensor-resistance-p276-p300",
@@ -3328,7 +3285,7 @@
         "STI"
       ],
       "specs": {
-        "resistance_range": "1 - 1.5 kΩ"
+        "Resistance Range": "1 - 1.5 kΩ"
       },
       "plain_summary": "Measure resistance across ABS sensor terminals. Normal resistance should be between 1 and 1.5 kΩ.",
       "warnings": [
@@ -3353,7 +3310,7 @@
         "STI"
       ],
       "specs": {
-        "front_sensor_gap": "0.3 - 0.8 mm (0.012 - 0.031 in)"
+        "Front Sensor Gap": "0.3 - 0.8 mm (0.012 - 0.031 in)"
       },
       "plain_summary": "Measure the gap between the front tone wheel and ABS sensor over the entire perimeter. Adjust using shims/spacers if out of spec.",
       "warnings": [
@@ -3377,7 +3334,7 @@
         "STI"
       ],
       "specs": {
-        "rear_sensor_gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
+        "Rear Sensor Gap": "0.7 - 1.2 mm (0.028 - 0.047 in)"
       },
       "plain_summary": "Measure the gap between the rear tone wheel and ABS sensor over the entire perimeter. Adjust using shims/spacers if out of spec.",
       "warnings": [
@@ -3392,55 +3349,35 @@
       "source_pdf": "5 - Chassis (Pages 301-325)"
     },
     {
-      "id": "spec-gd-tone-wheel-runout-p301-p325",
-      "component": "Tone Wheel Runout",
-      "section": "ABS (Diagnostics)",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "max_runout": "0.05 mm (0.0020 in)"
-      },
-      "plain_summary": "Check tone wheel runout. Replace tone wheel if runout exceeds 0.05 mm (0.0020 in).",
-      "warnings": [
-        "Excessive runout causes erratic ABS signals and DTC 29."
-      ],
-      "search_terms": [
-        "tone wheel runout",
-        "ABS tone ring wobble"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 301-325)"
-    },
-    {
-      "id": "spec-gd-front-brake-discs",
+      "id": "spec-gd-front-disc-rotor",
       "component": "Front Disc Rotor",
-      "section": "BR - General Description",
+      "section": "BR-18 / Front Disc Rotor - Inspection",
       "trims": [
         "2.5RS",
         "WRX",
         "STI"
       ],
       "specs": {
-        "non_turbo_standard_thickness": "24 mm (0.94 in)",
-        "non_turbo_service_limit_thickness": "22 mm (0.87 in)",
-        "disc_runout_limit": "0.075 mm (0.0030 in)"
+        "Runout Limit": "0.075 mm (0.0030 in)",
+        "Thickness Standard Non Turbo": "24.0 mm (0.945 in)",
+        "Thickness Service Limit Non Turbo": "22.0 mm (0.866 in)",
+        "Outer Diameter Non Turbo": "277 mm (10.91 in)",
+        "Thickness Standard Turbo": "24.0 mm (0.945 in)",
+        "Thickness Service Limit Turbo": "22.0 mm (0.866 in)",
+        "Outer Diameter Turbo": "294 mm (11.57 in)"
       },
-      "plain_summary": "Front brake disc rotor thickness limits and runout specifications.",
+      "plain_summary": "Check front rotor runout (limit 0.075 mm) and thickness (standard 24.0 mm, limit 22.0 mm). Replace if below limits.",
       "warnings": [
-        "Replace rotors if thickness is below service limit or runout exceeds specification."
+        "Set dial gauge and micrometer 5 mm (0.20 in) inward of rotor outer perimeter."
       ],
       "search_terms": [
-        "front rotor thickness",
-        "disc runout",
-        "brake limit"
+        "front disc rotor thickness",
+        "rotor runout",
+        "front rotor limits"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 351-375)"
+      "source_pdf": "5 - Chassis (Pages 376-400)"
     },
     {
       "id": "spec-gd-rear-disc-rotors",
@@ -3451,37 +3388,15 @@
         "STI"
       ],
       "specs": {
-        "turbo_standard_thickness": "10 mm (0.39 in)",
-        "turbo_service_limit_thickness": "8.5 mm (0.335 in)",
-        "disc_runout_limit": "0.07 mm (0.0028 in)"
+        "Turbo Standard Thickness": "10 mm (0.39 in)",
+        "Turbo Service Limit Thickness": "8.5 mm (0.335 in)",
+        "Disc Runout Limit": "0.07 mm (0.0028 in)"
       },
       "plain_summary": "Rear disc rotor service thickness and runout specs for turbo models.",
       "warnings": [],
       "search_terms": [
         "rear rotor thickness",
         "rear disc runout"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 351-375)"
-    },
-    {
-      "id": "spec-gd-brake-pedal-play",
-      "component": "Brake Pedal",
-      "section": "BR - General Description",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "free_play": "1 - 3 mm (0.04 - 0.12 in)"
-      },
-      "plain_summary": "Brake pedal free play specification measured with less than 10 N (1 kgf, 2 lb) of force.",
-      "warnings": [],
-      "search_terms": [
-        "brake pedal free play",
-        "pedal stroke"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -3497,7 +3412,7 @@
         "STI"
       ],
       "specs": {
-        "lever_stroke": "7 to 8 notches at 196 N (20 kgf, 44 lbs)"
+        "Lever Stroke": "7 to 8 notches at 196 N (20 kgf, 44 lbs)"
       },
       "plain_summary": "Parking brake lever pull-up stroke requirement.",
       "warnings": [],
@@ -3519,8 +3434,8 @@
         "STI"
       ],
       "specs": {
-        "standard_thickness": "17 mm (0.67 in)",
-        "wear_limit": "7.5 mm (0.295 in)"
+        "Standard Thickness": "17 mm (0.67 in)",
+        "Wear Limit": "7.5 mm (0.295 in)"
       },
       "plain_summary": "Front brake pads standard thickness is 17 mm; replace them if worn down to the 7.5 mm service limit or if the wear indicator squeaks.",
       "warnings": [
@@ -3536,37 +3451,6 @@
       "source_pdf": "5 - Chassis (Pages 376-400)"
     },
     {
-      "id": "spec-gd-front-disc-rotor",
-      "component": "Front Disc Rotor",
-      "section": "BR-18 / Front Disc Rotor - Inspection",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "runout_limit": "0.075 mm (0.0030 in)",
-        "thickness_standard_non_turbo": "24.0 mm (0.945 in)",
-        "thickness_service_limit_non_turbo": "22.0 mm (0.866 in)",
-        "outer_diameter_non_turbo": "277 mm (10.91 in)",
-        "thickness_standard_turbo": "24.0 mm (0.945 in)",
-        "thickness_service_limit_turbo": "22.0 mm (0.866 in)",
-        "outer_diameter_turbo": "294 mm (11.57 in)"
-      },
-      "plain_summary": "Check front rotor runout (limit 0.075 mm) and thickness (standard 24.0 mm, limit 22.0 mm). Replace if below limits.",
-      "warnings": [
-        "Set dial gauge and micrometer 5 mm (0.20 in) inward of rotor outer perimeter."
-      ],
-      "search_terms": [
-        "front disc rotor thickness",
-        "rotor runout",
-        "front rotor limits"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "5 - Chassis (Pages 376-400)"
-    },
-    {
       "id": "spec-gd-rear-brake-pad",
       "component": "Rear Brake Pad",
       "section": "BR-24 / Rear Brake Pad - Inspection",
@@ -3576,8 +3460,8 @@
         "STI"
       ],
       "specs": {
-        "standard_thickness": "14.0 mm (0.551 in)",
-        "wear_limit": "6.5 mm (0.256 in)"
+        "Standard Thickness": "14.0 mm (0.551 in)",
+        "Wear Limit": "6.5 mm (0.256 in)"
       },
       "plain_summary": "Rear brake pads standard thickness is 14 mm; replace when worn to the 6.5 mm limit.",
       "warnings": [
@@ -3601,9 +3485,9 @@
         "STI"
       ],
       "specs": {
-        "runout_limit": "0.07 mm (0.0028 in)",
-        "standard_thickness": "10 mm (0.39 in)",
-        "service_limit_thickness": "8.5 mm (0.335 in)"
+        "Runout Limit": "0.07 mm (0.0028 in)",
+        "Standard Thickness": "10 mm (0.39 in)",
+        "Service Limit Thickness": "8.5 mm (0.335 in)"
       },
       "plain_summary": "Rear disc rotor runout limit is 0.07 mm. Thickness standard is 10 mm with a service limit of 8.5 mm.",
       "warnings": [
@@ -3625,8 +3509,8 @@
         "2.5RS"
       ],
       "specs": {
-        "standard_lining_thickness": "4.1 mm (0.161 in)",
-        "service_limit_lining_thickness": "1.5 mm (0.059 in)"
+        "Standard Lining Thickness": "4.1 mm (0.161 in)",
+        "Service Limit Lining Thickness": "1.5 mm (0.059 in)"
       },
       "plain_summary": "Rear drum brake shoe lining standard thickness is 4.1 mm, with a service limit of 1.5 mm.",
       "warnings": [],
@@ -3647,8 +3531,8 @@
         "2.5RS"
       ],
       "specs": {
-        "standard_inner_diameter": "228 mm (9 in)",
-        "service_limit_inner_diameter": "230.6 mm (9.08 in)"
+        "Standard Inner Diameter": "228 mm (9 in)",
+        "Service Limit Inner Diameter": "230.6 mm (9.08 in)"
       },
       "plain_summary": "Rear brake drum inner diameter standard is 228 mm, with a service limit of 230.6 mm.",
       "warnings": [],
@@ -3671,7 +3555,7 @@
         "STI"
       ],
       "specs": {
-        "projected_length_l": "10.4 mm (0.41 in)"
+        "Projected Length L": "10.4 mm (0.41 in)"
       },
       "plain_summary": "Standard projected push rod length (L) for the brake booster is 10.4 mm.",
       "warnings": [
@@ -3696,8 +3580,8 @@
         "STI"
       ],
       "specs": {
-        "lhd_model": "144.6 mm (5.69 in)",
-        "rhd_model": "173.2 mm (6.83 in)"
+        "Lhd Model": "144.6 mm (5.69 in)",
+        "Rhd Model": "173.2 mm (6.83 in)"
       },
       "plain_summary": "Standard operating rod length from booster face to clevis center is 144.6 mm for LHD and 173.2 mm for RHD.",
       "warnings": [],
@@ -3721,7 +3605,7 @@
         "STI"
       ],
       "specs": {
-        "clearance_a": "0.3 mm (0.012 in)"
+        "Clearance a": "0.3 mm (0.012 in)"
       },
       "plain_summary": "Clearance between the threaded end of the stop light switch and the pedal stopper should be 0.3 mm.",
       "warnings": [
@@ -3746,7 +3630,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "0.11 mm (0.0043 in)"
+        "Service Limit": "0.11 mm (0.0043 in)"
       },
       "plain_summary": "Service limit for the clearance between each piston and the master cylinder inner diameter is 0.11 mm.",
       "warnings": [
@@ -3771,8 +3655,8 @@
         "STI"
       ],
       "specs": {
-        "without_abs": "90 mm (3.54 in) or more difference from released position",
-        "with_abs": "95 mm (3.74 in) or more difference from released position"
+        "Without Abs": "90 mm (3.54 in) or more difference from released position",
+        "With Abs": "95 mm (3.74 in) or more difference from released position"
       },
       "plain_summary": "Minimum pedal stroke distance measured under a 490 N load relative to the released position.",
       "warnings": [
@@ -3797,7 +3681,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "5.0 mm (0.197 in) or less"
+        "Service Limit": "5.0 mm (0.197 in) or less"
       },
       "plain_summary": "Lateral pedal pad deflection tested with a 10 N (1 kgf) force must not exceed 5.0 mm.",
       "warnings": [
@@ -3822,9 +3706,9 @@
         "STI"
       ],
       "specs": {
-        "pedal_position_l": "125.9 mm (4.96 in) (from bracket/switch ref)",
-        "pedal_height": "148 mm (5.83 in) (from mat/toe board)",
-        "free_play": "1 - 3 mm (0.04 - 0.12 in)"
+        "Pedal Position L": "125.9 mm (4.96 in) (from bracket/switch ref)",
+        "Pedal Height": "148 mm (5.83 in) (from mat/toe board)",
+        "Free Play": "1 - 3 mm (0.04 - 0.12 in)"
       },
       "plain_summary": "Standard brake pedal height from the toe board is 148 mm, with 1 to 3 mm of free play.",
       "warnings": [],
@@ -3847,10 +3731,10 @@
         "STI"
       ],
       "specs": {
-        "standard_thickness_mm": "3.2",
-        "service_limit_thickness_mm": "1.5",
-        "standard_disc_inner_diameter_mm": "170",
-        "service_limit_disc_inner_diameter_mm": "171"
+        "Standard Thickness (mm)": "3.2",
+        "Service Limit Thickness (mm)": "1.5",
+        "Standard Disc Inner Diameter (mm)": "170",
+        "Service Limit Disc Inner Diameter (mm)": "171"
       },
       "plain_summary": "Measure parking brake lining thickness and drum inner diameter. Replace shoes if lining is below 1.5 mm or drum exceeds 171 mm.",
       "warnings": [
@@ -3876,8 +3760,8 @@
         "STI"
       ],
       "specs": {
-        "lever_stroke_notches": "7 to 8 notches",
-        "operating_force_n": "196"
+        "Lever Stroke Notches": "7 to 8 notches",
+        "Operating Force N": "196"
       },
       "plain_summary": "When pulled with a force of 196 N (20 kgf, 44 lb), the parking brake lever should travel 7 to 8 notches.",
       "warnings": [],
@@ -3900,7 +3784,7 @@
         "STI"
       ],
       "specs": {
-        "steering_wheel_free_play_mm": "17"
+        "Steering Wheel Free Play (mm)": "17"
       },
       "plain_summary": "Standard steering wheel free play should not exceed 17 mm (0.67 in).",
       "warnings": [],
@@ -3923,9 +3807,9 @@
         "STI"
       ],
       "specs": {
-        "standard_free_play": "0 mm (0 in)",
-        "max_swinging_torque": "0.3 N·m (0.03 kgf-m, 0.2 ft-lb)",
-        "service_limit_folding_load": "7.3 N (0.74 kgf, 1.64 lb) or less"
+        "Standard Free Play": "0 mm (0 in)",
+        "Max Swinging Torque": "0.3 N·m (0.03 kgf-m, 0.2 ft-lb)",
+        "Service Limit Folding Load": "7.3 N (0.74 kgf, 1.64 lb) or less"
       },
       "plain_summary": "Check universal joint for zero free play, smooth swinging torque within 0.3 N·m, and folding load under 7.3 N.",
       "warnings": [],
@@ -3947,7 +3831,7 @@
         "STI"
       ],
       "specs": {
-        "standard_overall_length": "825.7 ± 1.5 mm (32.51 ± 0.059 in)"
+        "Standard Overall Length": "825.7 ± 1.5 mm (32.51 ± 0.059 in)"
       },
       "plain_summary": "Measure the overall length of the steering column. Replace the column assembly if out of specification.",
       "warnings": [],
@@ -3969,9 +3853,9 @@
         "STI"
       ],
       "specs": {
-        "right_turn_steering_limit": "0.19 mm (0.0075 in) or less",
-        "left_turn_steering_limit": "0.3 mm (0.012 in) or less",
-        "measurement_condition_p": "122.6 N (12.5 kgf, 27.6 lb)"
+        "Right Turn Steering Limit": "0.19 mm (0.0075 in) or less",
+        "Left Turn Steering Limit": "0.3 mm (0.012 in) or less",
+        "Measurement Condition P": "122.6 N (12.5 kgf, 27.6 lb)"
       },
       "plain_summary": "Measure radial play of the rack shaft; replace or adjust if it exceeds service limits.",
       "warnings": [],
@@ -3994,7 +3878,7 @@
         "STI"
       ],
       "specs": {
-        "service_limit": "340 N (35 kgf, 76 lb) or less"
+        "Service Limit": "340 N (35 kgf, 76 lb) or less"
       },
       "plain_summary": "Check rack sliding resistance to ensure smooth operation.",
       "warnings": [],
@@ -4017,8 +3901,8 @@
         "STI"
       ],
       "specs": {
-        "radial_direction_limit": "0.18 mm (0.0071 in) or less (Load P: 98 N)",
-        "axial_direction_limit": "0.5 mm (0.020 in) or less (Load P: 20-49 N)"
+        "Radial Direction Limit": "0.18 mm (0.0071 in) or less (Load P: 98 N)",
+        "Axial Direction Limit": "0.5 mm (0.020 in) or less (Load P: 20-49 N)"
       },
       "plain_summary": "Inspect input shaft radial and axial free play against factory service limits.",
       "warnings": [],
@@ -4042,7 +3926,7 @@
         "STI"
       ],
       "specs": {
-        "maximum_allowable_resistance": "Less than 12 N (1.2 kgf, 2.7 lb)"
+        "Maximum Allowable Resistance": "Less than 12 N (1.2 kgf, 2.7 lb)"
       },
       "plain_summary": "Measure gearbox turning resistance using specialized tool.",
       "warnings": [],
@@ -4065,7 +3949,7 @@
         "STI"
       ],
       "specs": {
-        "standard_front_toe": "IN 3 - OUT 1 mm (IN 0.12 - OUT 0.039 in)"
+        "Standard Front Toe": "IN 3 - OUT 1 mm (IN 0.12 - OUT 0.039 in)"
       },
       "plain_summary": "Adjust front wheel toe to standard specifications.",
       "warnings": [],
@@ -4088,10 +3972,10 @@
         "STI"
       ],
       "specs": {
-        "turbo_sedan_inner_wheel": "34°05' ± 1.5\"",
-        "turbo_sedan_outer_wheel": "29°35' ± 1.5\"",
-        "others_inner_wheel": "36°55' ± 1.5\"",
-        "others_outer_wheel": "31°35' ± 1.5\""
+        "Turbo Sedan Inner Wheel": "34°05' ± 1.5\"",
+        "Turbo Sedan Outer Wheel": "29°35' ± 1.5\"",
+        "Others Inner Wheel": "36°55' ± 1.5\"",
+        "Others Outer Wheel": "31°35' ± 1.5\""
       },
       "plain_summary": "Standard turning angles for inner and outer wheels depending on model.",
       "warnings": [],
@@ -4115,14 +3999,14 @@
         "STI"
       ],
       "specs": {
-        "pulley_shaft_radial_play": "0.4 mm (0.016 in) or less",
-        "pulley_shaft_axial_play_non_turbo": "0.4 mm (0.016 in) or less",
-        "pulley_shaft_axial_play_turbo": "0.8 mm (0.031 in) or less",
-        "pulley_ditch_deflection": "1.0 mm (0.039 in) or less",
-        "pulley_rotation_resistance_max_load": "9.22 N (0.94 kgf, 2.07 lb) or less",
-        "relief_pressure_non_turbo": "7,164 - 7,840 kPa (73 - 80 kgf/cm², 1,040 - 1,137 psi)",
-        "relief_pressure_turbo": "7,350 - 8,036 kPa (75 - 82 kgf/cm², 1,067 - 1,165 psi)",
-        "working_pressure_max": "981 kPa (10 kgf/cm², 142 psi) or less"
+        "Pulley Shaft Radial Play": "0.4 mm (0.016 in) or less",
+        "Pulley Shaft Axial Play Non Turbo": "0.4 mm (0.016 in) or less",
+        "Pulley Shaft Axial Play Turbo": "0.8 mm (0.031 in) or less",
+        "Pulley Ditch Deflection": "1.0 mm (0.039 in) or less",
+        "Pulley Rotation Resistance Max Load": "9.22 N (0.94 kgf, 2.07 lb) or less",
+        "Relief Pressure Non Turbo": "7,164 - 7,840 kPa (73 - 80 kgf/cm², 1,040 - 1,137 psi)",
+        "Relief Pressure Turbo": "7,350 - 8,036 kPa (75 - 82 kgf/cm², 1,067 - 1,165 psi)",
+        "Working Pressure Max": "981 kPa (10 kgf/cm², 142 psi) or less"
       },
       "plain_summary": "Check pulley shaft play, V-groove deflection, and internal rotation resistance against these tolerances. Measure hydraulic pressures using special tools.",
       "warnings": [
@@ -4147,9 +4031,9 @@
         "STI"
       ],
       "specs": {
-        "terminals_3_and_1": "Approx. 0.51 ohms",
-        "terminals_3_and_2": "Approx. 2.70 ohms",
-        "terminals_3_and_4": "Approx. 1.43 ohms"
+        "Terminals 3 and 1": "Approx. 0.51 ohms",
+        "Terminals 3 and 2": "Approx. 2.70 ohms",
+        "Terminals 3 and 4": "Approx. 1.43 ohms"
       },
       "plain_summary": "Check resistance values across the specified blower resistor terminals using a multimeter. Replace resistor if out of spec.",
       "warnings": [],
@@ -4172,7 +4056,7 @@
         "STI"
       ],
       "specs": {
-        "magnetic_clutch_clearance": "0.45 - 0.75 mm (0.0177 - 0.0295 in)"
+        "Magnetic Clutch Clearance": "0.45 - 0.75 mm (0.0177 - 0.0295 in)"
       },
       "plain_summary": "Check the clearance around the entire circumference between the compressor drive plate and pulley. Standard range is 0.45 to 0.75 mm.",
       "warnings": [],
@@ -4196,8 +4080,8 @@
         "STI"
       ],
       "specs": {
-        "axial_direction_play_a": "Less than 6 mm (0.24 in)",
-        "radial_direction_play_l": "Less than 17 mm (0.67 in)"
+        "Axial Direction Play a": "Less than 6 mm (0.24 in)",
+        "Radial Direction Play L": "Less than 17 mm (0.67 in)"
       },
       "plain_summary": "Check steering wheel play in axial and radial directions during inspection. Axial play must be under 6 mm, and radial play under 17 mm.",
       "warnings": [
@@ -4223,7 +4107,7 @@
         "STI"
       ],
       "specs": {
-        "overall_length_l": "825.7 ± 1.5 mm (32.5 ± 0.06 in)"
+        "Overall Length L": "825.7 ± 1.5 mm (32.5 ± 0.06 in)"
       },
       "plain_summary": "Measure the overall length of the steering column after a collision. It must be within 825.7 ± 1.5 mm.",
       "warnings": [
@@ -4239,32 +4123,6 @@
       "source_pdf": "6 - Body (Pages 26-50)"
     },
     {
-      "id": "spec-gd-battery-voltage-gravity-p051-p075",
-      "component": "Battery",
-      "section": "AB-8 / Airbag System (Diagnostics)",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "standard_voltage": "12V",
-        "specific_gravity": "Above 1.260"
-      },
-      "plain_summary": "Check battery standard voltage and electrolyte specific gravity before diagnosing airbag issues.",
-      "warnings": [
-        "Ensure ignition is OFF and wait at least 20 seconds after disconnecting battery ground before working on airbag systems."
-      ],
-      "search_terms": [
-        "battery voltage",
-        "specific gravity",
-        "airbag diagnostics"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "6 - Body (Pages 51-75)"
-    },
-    {
       "id": "spec-gd-lighting-wattage",
       "component": "Lighting System Bulbs",
       "section": "LI - Lighting System",
@@ -4274,17 +4132,17 @@
         "STI"
       ],
       "specs": {
-        "headlight_high_low": "12V-55W/65W (Halogen)",
-        "front_turn_signal": "12V-21W",
-        "side_marker_light": "12V-5W",
-        "parking_light": "12V-5W",
-        "front_fog_light": "12V-55W (Halogen)",
-        "tail_stop_light": "12V-21W/5W",
-        "backup_light": "12V-21W",
-        "license_plate_light": "12V-5W",
-        "room_light": "12V-8W",
-        "trunk_room_light": "12V-5W",
-        "glove_box_light": "12V-1.4W"
+        "Headlight High Low": "12V-55W/65W (Halogen)",
+        "Front Turn Signal": "12V-21W",
+        "Side Marker Light": "12V-5W",
+        "Parking Light": "12V-5W",
+        "Front Fog Light": "12V-55W (Halogen)",
+        "Tail Stop Light": "12V-21W/5W",
+        "Backup Light": "12V-21W",
+        "License Plate Light": "12V-5W",
+        "Room Light": "12V-8W",
+        "Trunk Room Light": "12V-5W",
+        "Glove Box Light": "12V-1.4W"
       },
       "plain_summary": "Standard bulb ratings and wattages for exterior and interior lighting components.",
       "warnings": [],
@@ -4308,10 +4166,10 @@
         "STI"
       ],
       "specs": {
-        "front_wiper_motor": "Input 12 V - 72 W or less",
-        "rear_wiper_motor": "Input 12 V - 42 W or less",
-        "front_washer_motor": "Input 12 V - 36 W or less",
-        "pump_type": "Centrifugal"
+        "Front Wiper Motor": "Input 12 V - 72 W or less",
+        "Rear Wiper Motor": "Input 12 V - 42 W or less",
+        "Front Washer Motor": "Input 12 V - 36 W or less",
+        "Pump Type": "Centrifugal"
       },
       "plain_summary": "Electrical and operational specifications for wiper and washer motors.",
       "warnings": [],
@@ -4335,9 +4193,9 @@
         "STI"
       ],
       "specs": {
-        "driver_switch_up": "Less than 1 ohm across terminals 13 & 2, 1 & 5",
-        "driver_switch_off": "Less than 1 ohm across terminals 1 & 5, 2 & 5",
-        "driver_switch_down": "Less than 1 ohm across terminals 13 & 1, 2 & 5"
+        "Driver Switch Up": "Less than 1 ohm across terminals 13 & 2, 1 & 5",
+        "Driver Switch Off": "Less than 1 ohm across terminals 1 & 5, 2 & 5",
+        "Driver Switch Down": "Less than 1 ohm across terminals 13 & 1, 2 & 5"
       },
       "plain_summary": "Check continuity across power window switch terminals to verify switch functionality in various positions.",
       "warnings": [
@@ -4363,7 +4221,7 @@
         "STI"
       ],
       "specs": {
-        "center_voltage": "Approx. 6 volts"
+        "Center Voltage": "Approx. 6 volts"
       },
       "plain_summary": "Measure voltage at the center of the defogger wire. 12V indicates an open between center and positive end; 0V indicates an open between center and ground.",
       "warnings": [
@@ -4389,7 +4247,7 @@
         "STI"
       ],
       "specs": {
-        "OFF position": "All terminals more than 1 MOhm",
+        "OFF Position": "All terminals more than 1 MOhm",
         "UP (Position 1)": "Terminals 4-6 and 2-1 less than 1 Ohm",
         "DOWN (Position 1)": "Terminals 6-2 and 4-1 less than 1 Ohm",
         "LEFT (Position 1)": "Terminals 4-8 and 2-1 less than 1 Ohm",
@@ -4423,8 +4281,8 @@
         "STI"
       ],
       "specs": {
-        "FULL position": "0.5 to 2.5 ohms",
-        "EMPTY position": "50 to 52 ohms"
+        "FULL Position": "0.5 to 2.5 ohms",
+        "EMPTY Position": "50 to 52 ohms"
       },
       "plain_summary": "Measure main fuel level sensor resistance between terminals 2 and 3 at FULL (0.5-2.5 ohms) and EMPTY (50-52 ohms).",
       "warnings": [],
@@ -4447,8 +4305,8 @@
         "STI"
       ],
       "specs": {
-        "FULL position": "0.5 to 2.5 ohms",
-        "EMPTY position": "42 to 44 ohms"
+        "FULL Position": "0.5 to 2.5 ohms",
+        "EMPTY Position": "42 to 44 ohms"
       },
       "plain_summary": "Measure fuel sub level sensor resistance between terminals 1 and 2 at FULL (0.5-2.5 ohms) and EMPTY (42-44 ohms).",
       "warnings": [],
@@ -4535,29 +4393,32 @@
       "source_pdf": "6 - Body (Pages 276-300)"
     },
     {
-      "id": "spec-gd-keyless-transmitter-battery",
+      "id": "spec-gd-keyless-transmitter-battery-p351-p375",
       "component": "Keyless Transmitter Battery",
-      "section": "Security and Locks - Keyless Entry System",
+      "section": "SL-51 / Security and Locks",
       "trims": [
         "2.5RS",
         "WRX",
         "STI"
       ],
       "specs": {
-        "minimum_voltage": "2.0 V"
+        "Battery Type": "CR2032 or equivalent",
+        "Minimum Voltage Threshold": "More than 2V",
+        "Discharge Drop Limit": "Voltage should not fall more than 1.8V in a 3 second period under test load"
       },
-      "plain_summary": "Keyless transmitter battery voltage must be greater than 2.0 V for normal operation.",
+      "plain_summary": "Measure transmitter battery voltage under load. If voltage drops rapidly or reads under 2V, replace the CR2032 battery.",
       "warnings": [
-        "Replace battery if voltage falls below 2V."
+        "Discharge static electricity by touching a steel building structure before handling the transmitter circuit board to avoid static damage."
       ],
       "search_terms": [
         "keyless transmitter",
-        "battery voltage",
-        "remote battery"
+        "remote battery",
+        "CR2032",
+        "key fob voltage"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
-      "source_pdf": "6 - Body (Pages 301-325)"
+      "source_pdf": "6 - Body (Pages 351-375)"
     },
     {
       "id": "spec-gd-integrated-module-power",
@@ -4569,7 +4430,7 @@
         "STI"
       ],
       "specs": {
-        "operational_voltage": "More than 10 V"
+        "Operational Voltage": "More than 10 V"
       },
       "plain_summary": "Integrated module and control module power circuits must supply greater than 10V.",
       "warnings": [],
@@ -4592,10 +4453,10 @@
         "STI"
       ],
       "specs": {
-        "LOCK position": "No continuity across tested active terminals",
-        "ACC position": "Continuity between No. 1 and No. 2 (less than 1 ohm)",
-        "ON position": "Continuity between No. 1 & 2, No. 1 & 4, No. 2 & 4 (less than 1 ohm)",
-        "ST position": "Continuity between No. 1 & 3, No. 1 & 4, No. 3 & 4 (less than 1 ohm)"
+        "LOCK Position": "No continuity across tested active terminals",
+        "ACC Position": "Continuity between No. 1 and No. 2 (less than 1 ohm)",
+        "ON Position": "Continuity between No. 1 & 2, No. 1 & 4, No. 2 & 4 (less than 1 ohm)",
+        "ST Position": "Continuity between No. 1 & 3, No. 1 & 4, No. 3 & 4 (less than 1 ohm)"
       },
       "plain_summary": "Check ignition switch electrical continuity across specified terminals for each key position. Replace switch if out of spec.",
       "warnings": [
@@ -4621,8 +4482,8 @@
         "STI"
       ],
       "specs": {
-        "Current flow state (Terminal 4 to B+ & Term 1 to Ground)": "Terminal 2 and 3: Less than 1 ohm",
-        "No flow state": "Open circuit / High resistance"
+        "Current Flow State (Terminal 4 to B+ & Term 1 to Ground)": "Terminal 2 and 3: Less than 1 ohm",
+        "No Flow State": "Open circuit / High resistance"
       },
       "plain_summary": "Apply battery power to terminal 4 and ground to terminal 1, then measure resistance between terminals 2 and 3. Replace relay if NG.",
       "warnings": [],
@@ -4645,8 +4506,8 @@
         "STI"
       ],
       "specs": {
-        "Current flow state (Terminal 4 to B+ & Term 1 to Ground)": "Terminal 2 and 6: Less than 1 ohm",
-        "No flow state": "More than 1 Mohm"
+        "Current Flow State (Terminal 4 to B+ & Term 1 to Ground)": "Terminal 2 and 6: Less than 1 ohm",
+        "No Flow State": "More than 1 Mohm"
       },
       "plain_summary": "Test interrupt relay continuity by applying 12V power and ground to activation pins and measuring resistance across switching terminals.",
       "warnings": [],
@@ -4654,34 +4515,6 @@
         "interrupt relay",
         "starter relay",
         "relay test"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "6 - Body (Pages 351-375)"
-    },
-    {
-      "id": "spec-gd-keyless-transmitter-battery-p351-p375",
-      "component": "Keyless Transmitter Battery",
-      "section": "SL-51 / Security and Locks",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "specs": {
-        "Battery type": "CR2032 or equivalent",
-        "Minimum voltage threshold": "More than 2V",
-        "Discharge drop limit": "Voltage should not fall more than 1.8V in a 3 second period under test load"
-      },
-      "plain_summary": "Measure transmitter battery voltage under load. If voltage drops rapidly or reads under 2V, replace the CR2032 battery.",
-      "warnings": [
-        "Discharge static electricity by touching a steel building structure before handling the transmitter circuit board to avoid static damage."
-      ],
-      "search_terms": [
-        "keyless transmitter",
-        "remote battery",
-        "CR2032",
-        "key fob voltage"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -4697,12 +4530,12 @@
         "STI"
       ],
       "specs": {
-        "front_hood_to_front_fender_na": "4.0 mm ± 1.0 (0.16 ± 0.04 in)",
-        "front_hood_to_front_fender_turbo": "3.7 mm ± 1.0 (0.15 ± 0.04 in)",
-        "front_fender_to_front_door": "4.6 mm ± 1.0 (0.18 ± 0.04 in)",
-        "front_door_to_rear_door": "5.0 mm (0.20 in)",
-        "rear_door_to_rear_quarter": "4.6 mm (0.18 in)",
-        "door_panel_to_side_sill": "5.9 mm (0.23 in)"
+        "Front Hood to Front Fender Na": "4.0 mm ± 1.0 (0.16 ± 0.04 in)",
+        "Front Hood to Front Fender Turbo": "3.7 mm ± 1.0 (0.15 ± 0.04 in)",
+        "Front Fender to Front Door": "4.6 mm ± 1.0 (0.18 ± 0.04 in)",
+        "Front Door to Rear Door": "5.0 mm (0.20 in)",
+        "Rear Door to Rear Quarter": "4.6 mm (0.18 in)",
+        "Door Panel to Side Sill": "5.9 mm (0.23 in)"
       },
       "plain_summary": "Factory clearance and gap specifications between exterior body panels for alignment checks.",
       "warnings": [],
@@ -4726,10 +4559,10 @@
         "STI"
       ],
       "specs": {
-        "terminals_4_and_1": "Approx. 5 ohms",
-        "terminals_4_and_2": "Approx. 5 ohms",
-        "terminals_4_and_5": "Approx. 55 ohms",
-        "terminals_3_and_6": "Approx. 39 ohms"
+        "Terminals 4 and 1": "Approx. 5 ohms",
+        "Terminals 4 and 2": "Approx. 5 ohms",
+        "Terminals 4 and 5": "Approx. 55 ohms",
+        "Terminals 3 and 6": "Approx. 39 ohms"
       },
       "plain_summary": "Check resistance values across specific actuator terminals to verify internal coil condition.",
       "warnings": [],
@@ -4753,8 +4586,8 @@
         "STI"
       ],
       "specs": {
-        "off_position_terminals_3_and_5": "More than 1 Mohm",
-        "on_position_terminals_3_and_5": "Less than 1 ohm"
+        "Off Position Terminals 3 and 5": "More than 1 Mohm",
+        "On Position Terminals 3 and 5": "Less than 1 ohm"
       },
       "plain_summary": "Check main switch continuity in OFF and ON positions.",
       "warnings": [],
@@ -4777,10 +4610,10 @@
         "STI"
       ],
       "specs": {
-        "on_cancel_terminals_1_and_2": "Less than 1 ohm",
-        "on_cancel_terminals_1_and_3": "Less than 1 ohm",
-        "set_coast_terminals_1_and_3": "Less than 1 ohm",
-        "resume_accel_terminals_1_and_2": "Less than 1 ohm"
+        "On Cancel Terminals 1 and 2": "Less than 1 ohm",
+        "On Cancel Terminals 1 and 3": "Less than 1 ohm",
+        "Set Coast Terminals 1 and 3": "Less than 1 ohm",
+        "Resume Accel Terminals 1 and 2": "Less than 1 ohm"
       },
       "plain_summary": "Verify command switch resistance values for different steering wheel switch positions.",
       "warnings": [
@@ -4805,8 +4638,8 @@
         "STI"
       ],
       "specs": {
-        "released_terminals_1_and_2": "Less than 1 ohm",
-        "depressed_terminals_1_and_2": "More than 1 Mohm"
+        "Released Terminals 1 and 2": "Less than 1 ohm",
+        "Depressed Terminals 1 and 2": "More than 1 Mohm"
       },
       "plain_summary": "Verify clutch switch continuity when pedal is released vs depressed.",
       "warnings": [],
@@ -4829,9 +4662,9 @@
         "STI"
       ],
       "specs": {
-        "position_p": "Less than 1 ohm",
-        "position_n_terminals_7_and_12": "Less than 1 ohm",
-        "position_except_p_and_n": "More than 1 Mohm"
+        "Position P": "Less than 1 ohm",
+        "Position N Terminals 7 and 12": "Less than 1 ohm",
+        "Position Except P and N": "More than 1 Mohm"
       },
       "plain_summary": "Check automatic transmission inhibitor switch continuity across selector lever positions.",
       "warnings": [],
@@ -4854,7 +4687,7 @@
         "STI"
       ],
       "specs": {
-        "throttle_cam_clearance": "0 - 1 mm (0 - 0.04 in)"
+        "Throttle Cam Clearance": "0 - 1 mm (0 - 0.04 in)"
       },
       "plain_summary": "Check that the throttle cam-to-lever clearance for the cruise control cable is within 0 to 1 mm. Adjust using the adjust nut if necessary.",
       "warnings": [
@@ -4879,8 +4712,8 @@
         "STI"
       ],
       "specs": {
-        "standard_voltage": "12 V or more",
-        "specific_gravity": "Above 1.260"
+        "Standard Voltage": "12 V or more",
+        "Specific Gravity": "Above 1.260"
       },
       "plain_summary": "Verify battery voltage is at least 12V and electrolyte specific gravity is above 1.260 before diagnosing electrical systems.",
       "warnings": [],
@@ -4903,9 +4736,9 @@
         "STI"
       ],
       "specs": {
-        "max_lateral_runout_mm": 0.07,
-        "max_lateral_runout_in": 0.0028,
-        "dial_indicator_radius_mm": 10.0
+        "Max Lateral Runout (mm)": 0.07,
+        "Max Lateral Runout (in)": 0.0028,
+        "Dial Indicator Radius (mm)": 10.0
       },
       "plain_summary": "Check rotor lateral runout near the outer edge with a dial indicator (typically under 0.07 mm / 0.0028 in) and verify rotor thickness is above the stamped minimum discard spec before fitting new pads.",
       "warnings": [
@@ -4933,19 +4766,16 @@
         "STI"
       ],
       "specs": {
-        "recommended_viscosity_street": "75W-90 GL-5",
-        "fill_level_reference": "Bottom edge of filler/check port on level ground",
-        "rear_diff_approx_capacity_l": {
-          "min": 0.8,
-          "max": 1.2
-        }
+        "Recommended Viscosity Street": "75W-90 GL-5",
+        "Fill Level Reference": "Bottom edge of filler/check port on level ground",
+        "Rear Diff Approx Capacity L": "0.8 – 1.2"
       },
       "plain_summary": "Use the specified GL-5 gear oil viscosity for the gearbox and differentials, fill on level ground up to the filler/check hole lip, and verify your specific transmission/diff variant (5MT, 6MT, AT, open or LSD) before topping up.",
       "warnings": [
         "Do not confuse automatic transmission fluid (ATF) with manual gear oil, and verify LSD additive compatibility if running a clutch-type limited slip differential."
       ],
       "search_terms": [
-        "75w90",
+        "75W-90",
         "gl5",
         "gear oil",
         "differential fluid",
@@ -4966,9 +4796,9 @@
         "STI"
       ],
       "specs": {
-        "min_pad_lining_thickness_mm": 1.5,
-        "min_pad_lining_thickness_in": 0.06,
-        "bleed_sequence_note": "Typically start from the wheel farthest from the master cylinder and work toward the closest"
+        "Min Pad Lining Thickness (mm)": 1.5,
+        "Min Pad Lining Thickness (in)": 0.06,
+        "Bleed Sequence Note": "Typically start from the wheel farthest from the master cylinder and work toward the closest"
       },
       "plain_summary": "Replace brake pads before friction material drops near 1.5 mm (0.06 in) or backing plate wear indicators start squealing, and bleed air completely until pedal feel is firm.",
       "warnings": [
@@ -4995,18 +4825,8 @@
         "STI"
       ],
       "specs": {
-        "pre_alignment_checks": [
-          "Tire pressure",
-          "Wheel runout",
-          "Wheel bearing play",
-          "Ball joint/tie rod play",
-          "Ride height"
-        ],
-        "adjust_order": [
-          "Camber",
-          "Caster",
-          "Toe"
-        ]
+        "Pre Alignment Checks": "Tire pressure; Wheel runout; Wheel bearing play; Ball joint/tie rod play; Ride height",
+        "Adjust Order": "Camber; Caster; Toe"
       },
       "plain_summary": "Always verify tire pressure, ride height, and suspension/bearing play before measuring alignment; set camber and caster before adjusting toe, and bleed power steering air with the front wheels off the ground.",
       "warnings": [
@@ -5034,12 +4854,9 @@
         "STI"
       ],
       "specs": {
-        "resting_battery_approx_v": 12.6,
-        "charging_voltage_target_approx_v": {
-          "min": 13.5,
-          "max": 14.8
-        },
-        "min_cranking_voltage_approx_v": 9.6
+        "Resting Battery (Approx. V)": 12.6,
+        "Charging Voltage Target (Approx. V)": "13.5 – 14.8",
+        "Min Cranking Voltage (Approx. V)": 9.6
       },
       "plain_summary": "A healthy resting battery sits around 12.6 V, stays above ~9.6 V while cranking, and charges roughly between 13.5 V and 14.8 V with the engine running depending on load and temperature.",
       "warnings": [
@@ -5067,8 +4884,8 @@
         "STI"
       ],
       "specs": {
-        "airflow_direction_rule": "Match arrow printed on filter frame to blower airflow direction",
-        "trim_removal_rule": "Use plastic pry tools at clip locations rather than metal screwdrivers"
+        "Airflow Direction Rule": "Match arrow printed on filter frame to blower airflow direction",
+        "Trim Removal Rule": "Use plastic pry tools at clip locations rather than metal screwdrivers"
       },
       "plain_summary": "A clogged cabin filter cuts heater/A/C airflow and can fog windows or cause musty odors; use plastic trim tools and replace broken plastic push-clips so door cards and dash trim don't buzz or rattle.",
       "warnings": [
@@ -5096,8 +4913,8 @@
         "STI"
       ],
       "specs": {
-        "srs_battery_disconnect_wait_sec": 60,
-        "bulb_glass_rule": "Hold bulbs by base/plastic housing rather than glass envelope"
+        "Srs Battery Disconnect Wait (sec)": 60,
+        "Bulb Glass Rule": "Hold bulbs by base/plastic housing rather than glass envelope"
       },
       "plain_summary": "Always disconnect the negative battery cable and wait at least 60 seconds (or per section timing) before touching SRS airbag connectors or steering wheel/clockspring hardware, and inspect washer hoses/jets for kinks or clogs.",
       "warnings": [
@@ -5126,12 +4943,8 @@
         "STI"
       ],
       "specs": {
-        "post_assembly_check": [
-          "Engine idling leak inspection",
-          "Fuel pressure/system integrity check",
-          "Hose routing clearance check"
-        ],
-        "hose_condition_rule": "Replace cracked, swollen, hardened, or loose vapor/fuel hoses immediately"
+        "Post Assembly Check": "Engine idling leak inspection; Fuel pressure/system integrity check; Hose routing clearance check",
+        "Hose Condition Rule": "Replace cracked, swollen, hardened, or loose vapor/fuel hoses immediately"
       },
       "plain_summary": "After any fuel or EVAP work, verify quick-connect retainers or hose clamps are locked, keep hoses clear of hot exhaust or moving pulleys, and inspect for seepage with ignition on / engine running.",
       "warnings": [
@@ -5158,16 +4971,8 @@
         "STI"
       ],
       "specs": {
-        "boot_check_items": [
-          "Cracks or pinholes",
-          "Split folds",
-          "Loose or missing boot bands",
-          "Grease sling on hub/arm"
-        ],
-        "bearing_check_items": [
-          "Radial and axial play with wheel lifted",
-          "Smooth rotation without roughness or grumble"
-        ]
+        "Boot Check Items": "Cracks or pinholes; Split folds; Loose or missing boot bands; Grease sling on hub/arm",
+        "Bearing Check Items": "Radial and axial play with wheel lifted; Smooth rotation without roughness or grumble"
       },
       "plain_summary": "Inspect CV boots and clamps regularly—a torn boot lets grease sling out and grit in, wearing the joint fast; check hubs for play and noise with the wheel off the ground.",
       "warnings": [
@@ -5194,8 +4999,8 @@
         "STI"
       ],
       "specs": {
-        "transponder_key_care": "Avoid dropping key fobs/transponders or exposing to moisture/extreme heat",
-        "window_run_channel_care": "Keep glass runs clean and free of gritty debris before lubing tracks"
+        "Transponder Key Care": "Avoid dropping key fobs/transponders or exposing to moisture/extreme heat",
+        "Window Run Channel Care": "Keep glass runs clean and free of gritty debris before lubing tracks"
       },
       "plain_summary": "Keep immobilizer transponder keys and keyless fobs dry and intact so starting and remote lock/unlock stay dependable; clear grit from window runs and lock linkages before applying clean lubricant.",
       "warnings": [
@@ -5223,8 +5028,8 @@
         "STI"
       ],
       "specs": {
-        "float_arm_check": "Verify smooth float travel without snagging on tank baffles, hoses, or wiring",
-        "post_install_check": "Check quick-connects/clamps and inspect for leaks with ignition ON and engine running"
+        "Float Arm Check": "Verify smooth float travel without snagging on tank baffles, hoses, or wiring",
+        "Post Install Check": "Check quick-connects/clamps and inspect for leaks with ignition ON and engine running"
       },
       "plain_summary": "When servicing a fuel pump or level sender, verify the float arm moves freely through its full arc without hitting the tank wall or pump harness, and check for any fuel seepage after reassembly.",
       "warnings": [
@@ -5251,16 +5056,8 @@
         "STI"
       ],
       "specs": {
-        "mount_inspection_items": [
-          "Torn or separated rubber",
-          "Collapsed/saggy cushions",
-          "Oil/fluid soaking on rubber"
-        ],
-        "ground_check_items": [
-          "Clean bare-metal contact ring",
-          "Frayed/green-corroded braided strap",
-          "Tight fastener seating"
-        ]
+        "Mount Inspection Items": "Torn or separated rubber; Collapsed/saggy cushions; Oil/fluid soaking on rubber",
+        "Ground Check Items": "Clean bare-metal contact ring; Frayed/green-corroded braided strap; Tight fastener seating"
       },
       "plain_summary": "Inspect engine, pitch-stop, and transmission mounts for torn rubber, sag, or oil soak that lets the powertrain rock under load, and verify ground straps have clean metal contact and intact strands.",
       "warnings": [
@@ -5287,12 +5084,8 @@
         "STI"
       ],
       "specs": {
-        "released_wheel_check": "Rear wheels rotate without shoe drag when parking brake lever is fully released",
-        "sensor_inspection_items": [
-          "Clean magnetic tip/air gap",
-          "Undamaged tone/encoder ring teeth",
-          "Intact wire insulation"
-        ]
+        "Released Wheel Check": "Rear wheels rotate without shoe drag when parking brake lever is fully released",
+        "Sensor Inspection Items": "Clean magnetic tip/air gap; Undamaged tone/encoder ring teeth; Intact wire insulation"
       },
       "plain_summary": "After setting the parking brake, check that rear wheels turn freely when released and hold firmly when pulled; for ABS faults, inspect sensor tips, tone rings, and wiring before replacing expensive modules.",
       "warnings": [
@@ -5319,13 +5112,9 @@
         "STI"
       ],
       "specs": {
-        "disarm_wait_sec": 60,
-        "clockspring_rule": "Align neutral/center mark and verify equal turns left and right before securing steering wheel",
-        "horn_check_items": [
-          "Horn fuse and relay",
-          "Steering pad/switch contact",
-          "Horn ground and wiring"
-        ]
+        "Disarm Wait (sec)": 60,
+        "Clockspring Rule": "Align neutral/center mark and verify equal turns left and right before securing steering wheel",
+        "Horn Check Items": "Horn fuse and relay; Steering pad/switch contact; Horn ground and wiring"
       },
       "plain_summary": "Always center the clockspring before bolting the steering wheel down, verify horn and steering-wheel switch operation once reconnected, and confirm no SRS fault light stays illuminated.",
       "warnings": [
@@ -5352,16 +5141,8 @@
         "STI"
       ],
       "specs": {
-        "bleed_check_items": [
-          "Heater set to warm/full heat",
-          "Top off radiator & overflow reservoir to proper mark",
-          "Watch for steady air purge and firm upper/lower hose warmth"
-        ],
-        "hose_check_items": [
-          "Soft/swollen/spongy rubber",
-          "Cracking or dry rot near hose ends",
-          "Weeping around clamps or tank seams"
-        ]
+        "Bleed Check Items": "Heater set to warm/full heat; Top off radiator & overflow reservoir to proper mark; Watch for steady air purge and firm upper/lower hose warmth",
+        "Hose Check Items": "Soft/swollen/spongy rubber; Cracking or dry rot near hose ends; Weeping around clamps or tank seams"
       },
       "plain_summary": "Trapped air in the cooling system can cause gauge spikes or cold cabin heat even with coolant in the tank—bleed air thoroughly, check hoses for softness or swelling, and inspect the radiator cap seal.",
       "warnings": [
@@ -5388,16 +5169,8 @@
         "STI"
       ],
       "specs": {
-        "plug_check_items": [
-          "Correct gap for application/heat range",
-          "Intact ceramic insulator free of cracks/tracking",
-          "Clean electrode tip without heavy fouling"
-        ],
-        "sensor_check_items": [
-          "Clean magnetic/optical sensor tip",
-          "Undamaged trigger/reluctor teeth",
-          "Locked electrical connector latch"
-        ]
+        "Plug Check Items": "Correct gap for application/heat range; Intact ceramic insulator free of cracks/tracking; Clean electrode tip without heavy fouling",
+        "Sensor Check Items": "Clean magnetic/optical sensor tip; Undamaged trigger/reluctor teeth; Locked electrical connector latch"
       },
       "plain_summary": "Inspect spark plug tips and ceramic insulators for cracks or carbon/oil fouling, verify coil boots seat snugly onto the plug terminals, and check sensor connectors and trigger surfaces for debris or oil.",
       "warnings": [
@@ -5423,15 +5196,8 @@
         "STI"
       ],
       "specs": {
-        "wastegate_check_items": [
-          "Smooth flapper rotation without binding",
-          "Secure clevis/clip retention",
-          "Intact actuator diaphragm/rod"
-        ],
-        "boost_line_check_items": [
-          "Tight vacuum/boost nipples and zip/spring clips",
-          "No cracked, split, or oil-softened silicone/rubber hoses"
-        ]
+        "Wastegate Check Items": "Smooth flapper rotation without binding; Secure clevis/clip retention; Intact actuator diaphragm/rod",
+        "Boost Line Check Items": "Tight vacuum/boost nipples and zip/spring clips; No cracked, split, or oil-softened silicone/rubber hoses"
       },
       "plain_summary": "Inspect small boost control solenoid and wastegate lines for cracks or popped ends—a split or disconnected boost line can cause overboost or sluggish boost build depending on where the leak sits.",
       "warnings": [
@@ -5459,15 +5225,8 @@
         "STI"
       ],
       "specs": {
-        "leak_check_items": [
-          "Black carbon/soot trails around flanges or gaskets",
-          "Audible ticking/puffing at cold start",
-          "Cracked welds or rusted flex/pipe sections"
-        ],
-        "clearance_check_items": [
-          "Safe gap from floorpan, rear diff, axles, and fuel/brake lines",
-          "Sagging or cracked rubber exhaust hangers"
-        ]
+        "Leak Check Items": "Black carbon/soot trails around flanges or gaskets; Audible ticking/puffing at cold start; Cracked welds or rusted flex/pipe sections",
+        "Clearance Check Items": "Safe gap from floorpan, rear diff, axles, and fuel/brake lines; Sagging or cracked rubber exhaust hangers"
       },
       "plain_summary": "Inspect exhaust flanges for black soot streaks that reveal leaks, check rubber hangers for stretching or cracks, and verify clearance between the exhaust system, drivetrain, and chassis.",
       "warnings": [
@@ -5494,12 +5253,8 @@
         "STI"
       ],
       "specs": {
-        "dipstick_rule": "Check on level ground after engine rests so oil drains back into pan; verify both sides of dipstick",
-        "pcv_check_items": [
-          "Free plunger movement/rattle when shaken",
-          "Clear port passage without sludge/coking",
-          "Intact hoses and clamps"
-        ]
+        "Dipstick Rule": "Check on level ground after engine rests so oil drains back into pan; verify both sides of dipstick",
+        "Pcv Check Items": "Free plunger movement/rattle when shaken; Clear port passage without sludge/coking; Intact hoses and clamps"
       },
       "plain_summary": "Check oil level regularly on level ground, inspect around the oil pan, filter housing, cooler lines, and valve/cam areas for fresh oil tracks, and test PCV valve movement during routine maintenance.",
       "warnings": [
@@ -5526,15 +5281,9 @@
         "STI"
       ],
       "specs": {
-        "rotation_check": "Rotate crankshaft clockwise 2 full turns and re-verify cam/crank alignment marks",
-        "pulley_check_items": [
-          "Smooth/quiet bearing spin without roughness or wobble",
-          "Clean belt teeth and flanges without oil or glazing"
-        ],
-        "seal_check_items": [
-          "Lip oriented inward toward oil",
-          "Flush/square seating without lip curl"
-        ]
+        "Rotation Check": "Rotate crankshaft clockwise 2 full turns and re-verify cam/crank alignment marks",
+        "Pulley Check Items": "Smooth/quiet bearing spin without roughness or wobble; Clean belt teeth and flanges without oil or glazing",
+        "Seal Check Items": "Lip oriented inward toward oil; Flush/square seating without lip curl"
       },
       "plain_summary": "Spin idler and tensioner pulleys by hand to check for rough bearings or play, keep oil and coolant off timing belt teeth, and verify timing marks line back up after two full crank rotations.",
       "warnings": [
@@ -5561,12 +5310,8 @@
         "STI"
       ],
       "specs": {
-        "tire_matching_rule": "Keep all four tires matched in size, model, tread depth, and inflation pressure on AWD vehicles",
-        "vent_check_items": [
-          "Clear un-kinked breather tube",
-          "Clean seal lips and mating surfaces",
-          "Proper gear oil level on level ground"
-        ]
+        "Tire Matching Rule": "Keep all four tires matched in size, model, tread depth, and inflation pressure on AWD vehicles",
+        "Vent Check Items": "Clear un-kinked breather tube; Clean seal lips and mating surfaces; Proper gear oil level on level ground"
       },
       "plain_summary": "Mismatched tire diameters or uneven pressures on an AWD car force continuous speed differences across center and axle differentials, increasing heat and driveline bind—especially during tight low-speed turns or rallycross/autocross runs.",
       "warnings": [
@@ -5593,15 +5338,8 @@
         "STI"
       ],
       "specs": {
-        "bleed_check_items": [
-          "Engine off initially, then idling with front wheels lifted or supported",
-          "Turn lock-to-lock smoothly without holding full lock against stops for long periods",
-          "Check reservoir for foaming/bubbles and top off"
-        ],
-        "linkage_check_items": [
-          "Split or torn steering rack bellows/boots",
-          "Excessive inner/outer tie-rod play with wheel at 3-and-9 o'clock"
-        ]
+        "Bleed Check Items": "Engine off initially, then idling with front wheels lifted or supported; Turn lock-to-lock smoothly without holding full lock against stops for long periods; Check reservoir for foaming/bubbles and top off",
+        "Linkage Check Items": "Split or torn steering rack bellows/boots; Excessive inner/outer tie-rod play with wheel at 3-and-9 o'clock"
       },
       "plain_summary": "Foamy or aerated fluid in the reservoir means air is still trapped or being sucked in at a low fluid level or loose return/suction clamp; torn rack bellows let dirt and moisture reach the rack seal and inner tie rod.",
       "warnings": [
@@ -5628,15 +5366,8 @@
         "STI"
       ],
       "specs": {
-        "sweep_check_items": [
-          "Full sweep without hitting A-pillar or cowl",
-          "Clean park rest at bottom of glass",
-          "Streak-free rubber edge without tearing/hardening"
-        ],
-        "washer_check_items": [
-          "Clear fluid spray hitting upper/center windshield sweep zone",
-          "Unplugged nozzle orifices and intact check valves"
-        ]
+        "Sweep Check Items": "Full sweep without hitting A-pillar or cowl; Clean park rest at bottom of glass; Streak-free rubber edge without tearing/hardening",
+        "Washer Check Items": "Clear fluid spray hitting upper/center windshield sweep zone; Unplugged nozzle orifices and intact check valves"
       },
       "plain_summary": "Check wiper blade rubber edges for splits or hardening, verify full sweep and clean park return on wet glass, and clear clogged washer jets with fine wire or compressed air from the tip side.",
       "warnings": [
@@ -5662,15 +5393,8 @@
         "STI"
       ],
       "specs": {
-        "condenser_check_items": [
-          "Straight unobstructed cooling fins",
-          "Clean front face free of bugs/debris",
-          "Working condenser/radiator fan operation"
-        ],
-        "drain_and_blower_check_items": [
-          "Clear un-plugged evaporator condensate drain tube",
-          "Balanced quiet blower wheel free of leaves/debris"
-        ]
+        "Condenser Check Items": "Straight unobstructed cooling fins; Clean front face free of bugs/debris; Working condenser/radiator fan operation",
+        "Drain and Blower Check Items": "Clear un-plugged evaporator condensate drain tube; Balanced quiet blower wheel free of leaves/debris"
       },
       "plain_summary": "A clogged evaporator drain tube can cause water sloshing or damp carpet on the passenger side after running A/C, while bent condenser fins or a dead fan hurts cooling efficiency and raises head pressure.",
       "warnings": [
@@ -5697,15 +5421,8 @@
         "STI"
       ],
       "specs": {
-        "beam_and_seal_items": [
-          "Level vehicle with normal load/tire pressure",
-          "Clean lens without heavy hazing or moisture fogging",
-          "Intact rear dust caps and gasket seals"
-        ],
-        "cluster_check_items": [
-          "Key-on bulb check for critical warning indicators",
-          "Smooth needle sweep without sticking or pegging"
-        ]
+        "Beam and Seal Items": "Level vehicle with normal load/tire pressure; Clean lens without heavy hazing or moisture fogging; Intact rear dust caps and gasket seals",
+        "Cluster Check Items": "Key-on bulb check for critical warning indicators; Smooth needle sweep without sticking or pegging"
       },
       "plain_summary": "Check that rear dust caps and bulb gaskets seal tightly against moisture and road spray, verify dash warning lamps illuminate briefly during key-on bulb check as applicable, and aim headlights so beams light the road without blinding oncoming drivers.",
       "warnings": [
@@ -5732,15 +5449,8 @@
         "STI"
       ],
       "specs": {
-        "door_check_items": [
-          "Even body gaps around perimeter",
-          "Flush surface alignment with adjacent fenders/quarters",
-          "Positive check-strap hold without popping/clicking"
-        ],
-        "underbody_check_items": [
-          "Secure splash guards and wheelhouse liners",
-          "Clean pinch welds and frame/rocker areas free of dents or trapped debris"
-        ]
+        "Door Check Items": "Even body gaps around perimeter; Flush surface alignment with adjacent fenders/quarters; Positive check-strap hold without popping/clicking",
+        "Underbody Check Items": "Secure splash guards and wheelhouse liners; Clean pinch welds and frame/rocker areas free of dents or trapped debris"
       },
       "plain_summary": "Check door gaps and flushness along neighboring panels, inspect check-strap pins and detents for wear or popping, and ensure lower splash shields and wheel liners are tucked cleanly away from tires and exhaust heat.",
       "warnings": [
@@ -5767,15 +5477,8 @@
         "STI"
       ],
       "specs": {
-        "charging_check_items": [
-          "Battery resting voltage and running charging voltage check",
-          "Voltage drop across positive/ground cables under load",
-          "Clean tight B+ and sensing/exciter plugs"
-        ],
-        "belt_and_ground_items": [
-          "Proper accessory belt tension and alignment without fraying/glazing",
-          "Clean bare-metal battery-to-chassis and engine-to-body ground points"
-        ]
+        "Charging Check Items": "Battery resting voltage and running charging voltage check; Voltage drop across positive/ground cables under load; Clean tight B+ and sensing/exciter plugs",
+        "Belt and Ground Items": "Proper accessory belt tension and alignment without fraying/glazing; Clean bare-metal battery-to-chassis and engine-to-body ground points"
       },
       "plain_summary": "When diagnosing a weak charge or slow crank, check clean contact and voltage drop across battery terminals, starter/alternator B+ leads, and main engine/chassis grounds before swapping major parts.",
       "warnings": [
@@ -5802,15 +5505,8 @@
         "STI"
       ],
       "specs": {
-        "throttle_check_items": [
-          "Clean carbon-free throttle plate edge and bore",
-          "Smooth return to closed stop without sticking/binding",
-          "Clean IAC/air bypass passages"
-        ],
-        "vacuum_check_items": [
-          "No cracked, split, collapsed, or popped-off vacuum lines",
-          "Correct routing diagram match without swapped ports"
-        ]
+        "Throttle Check Items": "Clean carbon-free throttle plate edge and bore; Smooth return to closed stop without sticking/binding; Clean IAC/air bypass passages",
+        "Vacuum Check Items": "No cracked, split, collapsed, or popped-off vacuum lines; Correct routing diagram match without swapped ports"
       },
       "plain_summary": "Carbon buildup around the throttle blade or idle air passage can cause rough, low, or sticking idle, while a cracked or disconnected vacuum line leans out mixture and raises or hunts idle speed.",
       "warnings": [
@@ -5837,15 +5533,8 @@
         "STI"
       ],
       "specs": {
-        "head_check_items": [
-          "Straightedge and feeler gauge check across length/diagonal/width",
-          "Clean oil/coolant-free bolt holes",
-          "Proper head gasket orientation/top markings"
-        ],
-        "valvetrain_check_items": [
-          "Cold valve clearance/lash check with feeler gauges",
-          "Smooth cam lobe and bucket/shim/lifter condition without scoring or pitting"
-        ]
+        "Head Check Items": "Straightedge and feeler gauge check across length/diagonal/width; Clean oil/coolant-free bolt holes; Proper head gasket orientation/top markings",
+        "Valvetrain Check Items": "Cold valve clearance/lash check with feeler gauges; Smooth cam lobe and bucket/shim/lifter condition without scoring or pitting"
       },
       "plain_summary": "Measure valve clearances with the engine cold, inspect cam lobes and buckets/shims for wear or scoring, and confirm combustion gases or coolant pressure spikes are ruled out when investigating cooling anomalies.",
       "warnings": [
@@ -5873,15 +5562,8 @@
         "STI"
       ],
       "specs": {
-        "ring_check_items": [
-          "Proper ring end-gap measurement in cylinder bore",
-          "Staggered ring gaps so gaps do not align on one side",
-          "Clean oil control ring drain slots/expanders"
-        ],
-        "rotating_assembly_check_items": [
-          "Smooth crank/rod rotation without binding",
-          "Clean bearing shells and oil galleries free of debris or shavings"
-        ]
+        "Ring Check Items": "Proper ring end-gap measurement in cylinder bore; Staggered ring gaps so gaps do not align on one side; Clean oil control ring drain slots/expanders",
+        "Rotating Assembly Check Items": "Smooth crank/rod rotation without binding; Clean bearing shells and oil galleries free of debris or shavings"
       },
       "plain_summary": "Verify ring gaps and stagger before installing pistons, keep oil galleries and bearing journals spotless during assembly, and confirm smooth rotation after every torque pass.",
       "warnings": [
@@ -5908,15 +5590,8 @@
         "STI"
       ],
       "specs": {
-        "friction_check_items": [
-          "Clean smooth flywheel and pressure plate faces free of heat blueing/hot spots, scoring, or cracks",
-          "Proper clutch disc spline slide on transmission input shaft",
-          "Centered disc before bolting pressure plate"
-        ],
-        "release_and_pedal_check_items": [
-          "Smooth quiet release bearing rotation without roughness/grit",
-          "Proper pedal free-play and firm hydraulic engagement without sponginess"
-        ]
+        "Friction Check Items": "Clean smooth flywheel and pressure plate faces free of heat blueing/hot spots, scoring, or cracks; Proper clutch disc spline slide on transmission input shaft; Centered disc before bolting pressure plate",
+        "Release and Pedal Check Items": "Smooth quiet release bearing rotation without roughness/grit; Proper pedal free-play and firm hydraulic engagement without sponginess"
       },
       "plain_summary": "Inspect the flywheel face for glazing, heat cracks, or warpage, verify the clutch disc slides smoothly on input shaft splines without binding, and confirm the release bearing spins smoothly before closing up the bellhousing.",
       "warnings": [
@@ -5943,15 +5618,8 @@
         "STI"
       ],
       "specs": {
-        "restraint_check_items": [
-          "Smooth full pull-out and crisp rewind without webbing fraying or cuts",
-          "Positive latch engagement and clean button release",
-          "Emergency locking retractor lockup on sharp tug"
-        ],
-        "security_check_items": [
-          "Key fob transmitter battery voltage and button response",
-          "Intact door/trunk/hood pin switches and security indicator behavior"
-        ]
+        "Restraint Check Items": "Smooth full pull-out and crisp rewind without webbing fraying or cuts; Positive latch engagement and clean button release; Emergency locking retractor lockup on sharp tug",
+        "Security Check Items": "Key fob transmitter battery voltage and button response; Intact door/trunk/hood pin switches and security indicator behavior"
       },
       "plain_summary": "Pull seat belt webbing briskly to verify locking action, check buckles and retractors for smooth operation, and confirm fob battery strength and door/hood switch contact when diagnosing remote lock or alarm quirks.",
       "warnings": [
@@ -5978,15 +5646,8 @@
         "STI"
       ],
       "specs": {
-        "condenser_check_items": [
-          "Unobstructed cooling fins",
-          "Clean front face free of debris/bugs",
-          "Proper condenser/radiator fan operation"
-        ],
-        "drain_and_blower_check_items": [
-          "Clear un-plugged evaporator drain tube",
-          "Balanced quiet blower cage without leaves or squeaks"
-        ]
+        "Condenser Check Items": "Unobstructed cooling fins; Clean front face free of debris/bugs; Proper condenser/radiator fan operation",
+        "Drain and Blower Check Items": "Clear un-plugged evaporator drain tube; Balanced quiet blower cage without leaves or squeaks"
       },
       "plain_summary": "A blocked evaporator drain tube can leave damp carpet or sloshing sounds on the passenger side after A/C use, while bent condenser fins or a stalled fan reduces cooling performance.",
       "warnings": [
@@ -6013,15 +5674,8 @@
         "STI"
       ],
       "specs": {
-        "drain_check_items": [
-          "Clear front and rear drain ports free of leaves/debris",
-          "Smooth water drainage out of lower drain outlets without backing up into tray"
-        ],
-        "glass_and_track_check_items": [
-          "Glass panel flush/level with surrounding roof skin",
-          "Smooth tilt and slide travel without binding, popping, or crooked tracking",
-          "Clean guide rails and intact perimeter weatherstrip"
-        ]
+        "Drain Check Items": "Clear front and rear drain ports free of leaves/debris; Smooth water drainage out of lower drain outlets without backing up into tray",
+        "Glass and Track Check Items": "Glass panel flush/level with surrounding roof skin; Smooth tilt and slide travel without binding, popping, or crooked tracking; Clean guide rails and intact perimeter weatherstrip"
       },
       "plain_summary": "Clogged sunroof drain tubes are a common cause of damp headliners, A-pillar drips, or wet carpets after rain—keep the tray drain holes clear and check that the glass sits evenly in its opening.",
       "warnings": [
@@ -6047,14 +5701,8 @@
         "STI"
       ],
       "specs": {
-        "heater_check_items": [
-          "Both heater hoses warm when engine reaches operating temp on full heat",
-          "Airflow shifts cleanly between face, bi-level, floor, and defrost vents"
-        ],
-        "filter_and_duct_items": [
-          "Clean cabin air filter without heavy leaf/dust loading",
-          "Unobstructed windshield defroster slots and footwell ducts"
-        ]
+        "Heater Check Items": "Both heater hoses warm when engine reaches operating temp on full heat; Airflow shifts cleanly between face, bi-level, floor, and defrost vents",
+        "Filter and Duct Items": "Clean cabin air filter without heavy leaf/dust loading; Unobstructed windshield defroster slots and footwell ducts"
       },
       "plain_summary": "When diagnosing weak cabin heat, compare inlet and outlet heater hose warmth once at operating temperature—a hot inlet and noticeably cooler outlet often points to a partially plugged heater core or restricted flow, while both hoses cold points to low coolant, thermostat/circulation issues, or trapped air.",
       "warnings": [
@@ -6081,15 +5729,8 @@
         "STI"
       ],
       "specs": {
-        "window_check_items": [
-          "Smooth up/down travel without binding, tilting, or cable slack/fraying",
-          "Clean rubber run channels free of grit or hardened buildup",
-          "Full seal contact along top/rear window frame without wind gap"
-        ],
-        "lock_and_mirror_check_items": [
-          "Crisp lock/unlock actuation without sticking or bouncing",
-          "Full mirror glass tilt across up/down/left/right directions"
-        ]
+        "Window Check Items": "Smooth up/down travel without binding, tilting, or cable slack/fraying; Clean rubber run channels free of grit or hardened buildup; Full seal contact along top/rear window frame without wind gap",
+        "Lock and Mirror Check Items": "Crisp lock/unlock actuation without sticking or bouncing; Full mirror glass tilt across up/down/left/right directions"
       },
       "plain_summary": "Check window run channels for grit or rubber drag before assuming a window motor is dead, inspect regulator cables for fraying or kinks, and confirm lock rods and latches move freely without binding.",
       "warnings": [
@@ -6116,15 +5757,8 @@
         "STI"
       ],
       "specs": {
-        "electrical_check_items": [
-          "Uniform solenoid coil resistance across all injectors",
-          "Clean locking connector pins without corrosion or bent terminals"
-        ],
-        "mechanical_check_items": [
-          "Dry injector pintles/caps with key-on prime and no dripping",
-          "No fuel weeping at under-intake rubber hose unions, especially in cold ambient temps",
-          "Proper fuel pressure hold-down test after engine shutdown"
-        ]
+        "Electrical Check Items": "Uniform solenoid coil resistance across all injectors; Clean locking connector pins without corrosion or bent terminals",
+        "Mechanical Check Items": "Dry injector pintles/caps with key-on prime and no dripping; No fuel weeping at under-intake rubber hose unions, especially in cold ambient temps; Proper fuel pressure hold-down test after engine shutdown"
       },
       "plain_summary": "Cycle key to RUN without cranking to pressurize the fuel system and inspect all rail connections, injector boss seals, and rubber jumper lines for dampness or weeping before installing intercoolers or running the engine.",
       "warnings": [
@@ -6151,14 +5785,8 @@
         "STI"
       ],
       "specs": {
-        "sensor_check_items": [
-          "Clean sensor face and intact magnetic/toothed ring without cracks or rust lift",
-          "Secure sensor harness routing away from rotating axles and struts"
-        ],
-        "booster_and_pedal_check_items": [
-          "Working one-way booster check valve and leak-free vacuum line",
-          "Firm pedal feel without gradual sinking under steady foot pressure"
-        ]
+        "Sensor Check Items": "Clean sensor face and intact magnetic/toothed ring without cracks or rust lift; Secure sensor harness routing away from rotating axles and struts",
+        "Booster and Pedal Check Items": "Working one-way booster check valve and leak-free vacuum line; Firm pedal feel without gradual sinking under steady foot pressure"
       },
       "plain_summary": "A cracked or rust-swollen wheel-speed tone ring can cause erratic ABS activation at low speeds right before stopping, while a hard pedal often points to lost booster vacuum assist and a gradually sinking pedal points to hydraulic fluid bypass or a leak.",
       "warnings": [
@@ -6185,15 +5813,8 @@
         "STI"
       ],
       "specs": {
-        "rotor_and_pad_items": [
-          "Clean hub mounting face free of rust scale or burrs before seating rotor",
-          "Even pad wear across inner and outer pads without cracked/delaminated friction material",
-          "No heavy scoring, deep grooving, or blue heat-checking on rotor faces"
-        ],
-        "parking_brake_check_items": [
-          "Equal rear wheel locking force when handbrake is pulled",
-          "Free wheel rotation with handbrake released"
-        ]
+        "Rotor and Pad Items": "Clean hub mounting face free of rust scale or burrs before seating rotor; Even pad wear across inner and outer pads without cracked/delaminated friction material; No heavy scoring, deep grooving, or blue heat-checking on rotor faces",
+        "Parking Brake Check Items": "Equal rear wheel locking force when handbrake is pulled; Free wheel rotation with handbrake released"
       },
       "plain_summary": "Clean rust off the wheel hub mating face so a new rotor sits completely flat without lateral runout, verify slide pins move freely in their bores, and confirm both rear wheels spin freely when the parking brake is released.",
       "warnings": [
@@ -6220,14 +5841,8 @@
         "STI"
       ],
       "specs": {
-        "carrier_and_joint_items": [
-          "Intact center bearing rubber cushion without tears, cracking, or severe sag",
-          "Smooth universal joint pivot without notchiness, binding, or axial play",
-          "Undamaged transmission output slip yoke splines and clean sealing sleeve"
-        ],
-        "runout_check_items": [
-          "Shaft tube straightness without denting, thrown balance weights, or heavy rust scale"
-        ]
+        "Carrier and Joint Items": "Intact center bearing rubber cushion without tears, cracking, or severe sag; Smooth universal joint pivot without notchiness, binding, or axial play; Undamaged transmission output slip yoke splines and clean sealing sleeve",
+        "Runout Check Items": "Shaft tube straightness without denting, thrown balance weights, or heavy rust scale"
       },
       "plain_summary": "Inspect the rubber center carrier surround for tearing or separation that allows the center joint to whip under hard acceleration, verify U-joints pivot smoothly without stiff spots or play, and ensure factory weld-on balance weights are intact.",
       "warnings": [
@@ -6254,15 +5869,8 @@
         "STI"
       ],
       "specs": {
-        "cruise_check_items": [
-          "Light cable slack without throttle pull at closed stop",
-          "Smooth actuator cable pull without kinks or fraying",
-          "Prompt cruise disengagement on brake or clutch pedal press"
-        ],
-        "horn_and_column_check_items": [
-          "Audible relay click and clear horn output on steering-wheel press",
-          "Smooth steering-column tilt/lever movement without binding"
-        ]
+        "Cruise Check Items": "Light cable slack without throttle pull at closed stop; Smooth actuator cable pull without kinks or fraying; Prompt cruise disengagement on brake or clutch pedal press",
+        "Horn and Column Check Items": "Audible relay click and clear horn output on steering-wheel press; Smooth steering-column tilt/lever movement without binding"
       },
       "plain_summary": "Check that brake and clutch pedal cancel switches open/close cleanly at the right pedal travel and that the cruise cable has slight free-play without binding, while verifying horn relay operation and ground integrity.",
       "warnings": [
@@ -6289,15 +5897,8 @@
         "STI"
       ],
       "specs": {
-        "speaker_check_items": [
-          "Nominal 4-ohm voice coil resistance without open circuit or scraping voice coil",
-          "Uniform polarity/phasing across all channels to prevent hollow bass cancellation",
-          "Intact moisture shields protecting rear speaker cones from rainwater in doors"
-        ],
-        "antenna_and_feed_items": [
-          "Clean tight antenna coaxial plug and solid chassis ground shield",
-          "B+ constant battery voltage for clock/station presets and switched ACC 12V key-on feed"
-        ]
+        "Speaker Check Items": "Nominal 4-ohm voice coil resistance without open circuit or scraping voice coil; Uniform polarity/phasing across all channels to prevent hollow bass cancellation; Intact moisture shields protecting rear speaker cones from rainwater in doors",
+        "Antenna and Feed Items": "Clean tight antenna coaxial plug and solid chassis ground shield; B+ constant battery voltage for clock/station presets and switched ACC 12V key-on feed"
       },
       "plain_summary": "Check speaker cones for torn surrounds or rubbing voice coils when sound is scratchy, verify both constant battery (+12V memory) and accessory (+12V switched) feeds are present at the harness, and ensure the antenna ground braid is clean for static-free reception.",
       "warnings": [
@@ -6324,15 +5925,8 @@
         "STI"
       ],
       "specs": {
-        "defogger_check_items": [
-          "Continuous unbroken heating grid lines without scratches or breaks",
-          "Firmly attached solder/braid terminal tabs on both glass sides",
-          "Working defogger relay/timer and indicator lamp"
-        ],
-        "closure_and_wiper_check_items": [
-          "Even perimeter weatherstrip seal without water intrusion or exhaust odor entry",
-          "Clean rear wiper blade sweep and unobstructed rear washer jet"
-        ]
+        "Defogger Check Items": "Continuous unbroken heating grid lines without scratches or breaks; Firmly attached solder/braid terminal tabs on both glass sides; Working defogger relay/timer and indicator lamp",
+        "Closure and Wiper Check Items": "Even perimeter weatherstrip seal without water intrusion or exhaust odor entry; Clean rear wiper blade sweep and unobstructed rear washer jet"
       },
       "plain_summary": "Inspect rear glass heating lines closely for breaks from scraping or window tint/decal removal, check that terminal tabs sit solidly on the glass pads, and verify the trunk/liftgate weatherstrip seals evenly around the opening.",
       "warnings": [
@@ -6358,15 +5952,8 @@
         "STI"
       ],
       "specs": {
-        "routing_and_seal_items": [
-          "Intact convoluted loom/tape without exposed copper conductors or sharp metal rub marks",
-          "Seated rubber weather seals on exposed engine-bay connectors",
-          "Full firewall grommet seating without gaps or water entry"
-        ],
-        "fuse_and_relay_check_items": [
-          "Intact fusible element and clean blades without arcing/melting",
-          "Positive switch continuity and coil operation when energized"
-        ]
+        "Routing and Seal Items": "Intact convoluted loom/tape without exposed copper conductors or sharp metal rub marks; Seated rubber weather seals on exposed engine-bay connectors; Full firewall grommet seating without gaps or water entry",
+        "Fuse and Relay Check Items": "Intact fusible element and clean blades without arcing/melting; Positive switch continuity and coil operation when energized"
       },
       "plain_summary": "Inspect harnesses near steering shafts, transmission housings, and hood/trunk hinges for rubbed insulation, verify weatherpack seals are seated on exterior plugs, and confirm suspect relays switch cleanly without high contact resistance.",
       "warnings": [
@@ -6393,15 +5980,8 @@
         "STI"
       ],
       "specs": {
-        "strap_check_items": [
-          "Intact braided or solid strap without green corrosion, frayed strands, or heat embrittlement",
-          "Clean metal-to-metal contact free of paint or rust under both ends",
-          "Adequate slack so engine pitch/roll under torque does not snap the strap"
-        ],
-        "electrical_check_items": [
-          "Low voltage drop between battery negative post and engine block/strut tower under cranking or high electrical load",
-          "Clean routing of signal/audio leads away from high-current alternator/starter/ignition paths"
-        ]
+        "Strap Check Items": "Intact braided or solid strap without green corrosion, frayed strands, or heat embrittlement; Clean metal-to-metal contact free of paint or rust under both ends; Adequate slack so engine pitch/roll under torque does not snap the strap",
+        "Electrical Check Items": "Low voltage drop between battery negative post and engine block/strut tower under cranking or high electrical load; Clean routing of signal/audio leads away from high-current alternator/starter/ignition paths"
       },
       "plain_summary": "Check ground integrity under load using a voltage-drop test between the negative battery post and engine/body metal rather than relying on a visual glance alone—hidden corrosion or paint under a lug can pass a continuity beep yet drop voltage under heavy load.",
       "warnings": [
@@ -6427,14 +6007,8 @@
         "STI"
       ],
       "specs": {
-        "srs_check_items": [
-          "SRS warning lamp illuminates at ignition ON and extinguishes after bulb-check sequence",
-          "Intact yellow SRS connectors with locking tabs and shorting clips engaged properly"
-        ],
-        "clockspring_and_seat_items": [
-          "Quiet steering rotation without rustling/clicking from spiral cable",
-          "Secure under-seat harness routing free of seat rail pinch points during fore/aft adjustment"
-        ]
+        "Srs Check Items": "SRS warning lamp illuminates at ignition ON and extinguishes after bulb-check sequence; Intact yellow SRS connectors with locking tabs and shorting clips engaged properly",
+        "Clockspring and Seat Items": "Quiet steering rotation without rustling/clicking from spiral cable; Secure under-seat harness routing free of seat rail pinch points during fore/aft adjustment"
       },
       "plain_summary": "Verify that the SRS light performs its normal ignition self-check without staying illuminated or flashing fault codes, and inspect under-seat harnesses and sensor connectors whenever seats are slid or removed.",
       "warnings": [
@@ -6461,14 +6035,8 @@
         "STI"
       ],
       "specs": {
-        "immobilizer_check_items": [
-          "Intact key transponder chip and clean ignition keyway coil ring without cracks or loose plugs",
-          "Proper security indicator behavior during key insertion and ignition ON"
-        ],
-        "keyless_and_switch_check_items": [
-          "Fresh fob coin battery and crisp lock/unlock receiver response",
-          "Clean ground path and smooth plunger travel on door, hood, and trunk switches"
-        ]
+        "Immobilizer Check Items": "Intact key transponder chip and clean ignition keyway coil ring without cracks or loose plugs; Proper security indicator behavior during key insertion and ignition ON",
+        "Keyless and Switch Check Items": "Fresh fob coin battery and crisp lock/unlock receiver response; Clean ground path and smooth plunger travel on door, hood, and trunk switches"
       },
       "plain_summary": "When diagnosing key or keyless quirks, test a known-good spare key/fob if available, verify fob battery voltage, and check door/hood pin switches for sticking plungers or poor ground contact.",
       "warnings": [
@@ -6495,15 +6063,8 @@
         "STI"
       ],
       "specs": {
-        "meter_check_items": [
-          "Smooth stepper motor needle travel without sticking or shudder across tach and speedometer",
-          "Uniform illumination across gauges, LCD odometer display, and warning indicators",
-          "Clean flexible printed circuit board traces free of cracks or heat scorch"
-        ],
-        "vss_signal_items": [
-          "Clean square-wave pulse signal output while turning front axle/hub",
-          "Intact 3-pin connector without green corrosion or oil contamination"
-        ]
+        "Meter Check Items": "Smooth stepper motor needle travel without sticking or shudder across tach and speedometer; Uniform illumination across gauges, LCD odometer display, and warning indicators; Clean flexible printed circuit board traces free of cracks or heat scorch",
+        "Vss Signal Items": "Clean square-wave pulse signal output while turning front axle/hub; Intact 3-pin connector without green corrosion or oil contamination"
       },
       "plain_summary": "Verify that needles return to rest cleanly and sweep without sticking, check for crisp odometer LCD contrast, and test the VSS output pulses and harness connector pins if the speedometer reads zero or drops out.",
       "warnings": [
@@ -6530,15 +6091,8 @@
         "STI"
       ],
       "specs": {
-        "tire_and_valve_items": [
-          "Cold tire inflation pressure set per door-jamb placard before driving",
-          "Leak-free valve core, rubber grommet, and rim bead seat checked with soapy solution",
-          "Intact valve stem caps sealing out grit and moisture"
-        ],
-        "tpms_system_items": [
-          "Registered sensor IDs and healthy transmitter battery signal",
-          "Even tire rolling diameter and tread wear across axles"
-        ]
+        "Tire and Valve Items": "Cold tire inflation pressure set per door-jamb placard before driving; Leak-free valve core, rubber grommet, and rim bead seat checked with soapy solution; Intact valve stem caps sealing out grit and moisture",
+        "Tpms System Items": "Registered sensor IDs and healthy transmitter battery signal; Even tire rolling diameter and tread wear across axles"
       },
       "plain_summary": "Check tire pressures cold (before driving or after sitting several hours) because ambient temperature swings and driving heat raise pressure—a ~10°F drop in cold weather can lower tire pressure by roughly 1 psi and trigger a low-pressure warning.",
       "warnings": [
@@ -6564,14 +6118,8 @@
         "STI"
       ],
       "specs": {
-        "transmitter_check_items": [
-          "Fresh button-cell battery installed in proper polarity with clean metal contact tabs",
-          "Responsive lock/unlock/panic button switches without torn rubber pads"
-        ],
-        "system_response_items": [
-          "Consistent lock/unlock actuation and hazard/dome confirmation signals",
-          "Proper door/trunk/hood ajar switch signaling so keyless/alarm arming behaves as expected"
-        ]
+        "Transmitter Check Items": "Fresh button-cell battery installed in proper polarity with clean metal contact tabs; Responsive lock/unlock/panic button switches without torn rubber pads",
+        "System Response Items": "Consistent lock/unlock actuation and hazard/dome confirmation signals; Proper door/trunk/hood ajar switch signaling so keyless/alarm arming behaves as expected"
       },
       "plain_summary": "Start with a fresh coin battery and clean internal contacts on the remote fob, check that all door/trunk/hood switches register closed cleanly, and confirm power/ground at the keyless module before replacing modules.",
       "warnings": [
@@ -6598,14 +6146,8 @@
         "STI"
       ],
       "specs": {
-        "ect_check_items": [
-          "NTC thermistor resistance decreases smoothly as coolant warms (approx. 2.0k to 3.0k ohms at 68 deg F / 20 deg C down to 200 to 400 ohms at operating temp)",
-          "Clean 2-pin or 3-pin connector without coolant seepage or pin corrosion"
-        ],
-        "oil_and_knock_check_items": [
-          "Oil pressure warning switch grounds dash lamp below approx. 2.1 psi (0.15 bar) and opens cleanly once pressure builds",
-          "Knock sensor casing without cracks, bulging potting resin, or oily grime bridging the boss"
-        ]
+        "Ect Check Items": "NTC thermistor resistance decreases smoothly as coolant warms (approx. 2.0k to 3.0k ohms at 68 deg F / 20 deg C down to 200 to 400 ohms at operating temp); Clean 2-pin or 3-pin connector without coolant seepage or pin corrosion",
+        "Oil and Knock Check Items": "Oil pressure warning switch grounds dash lamp below approx. 2.1 psi (0.15 bar) and opens cleanly once pressure builds; Knock sensor casing without cracks, bulging potting resin, or oily grime bridging the boss"
       },
       "plain_summary": "Test ECT sensor resistance across hot and cold water baths to rule out sensor flat spots causing cold-start flooding or hot-start stalls, and inspect the knock sensor's plastic body for heat cracks or melted potting material that triggers false knock retard.",
       "warnings": [
@@ -6631,15 +6173,8 @@
         "STI"
       ],
       "specs": {
-        "starting_circuit_items": [
-          "Healthy battery resting voltage and clean cable terminals without high resistance",
-          "Solid 12V starter solenoid S-terminal signal when key is turned to START with interlock engaged",
-          "Clean solenoid contacts and pinion engagement without grinding or free-spinning"
-        ],
-        "interlock_and_switch_items": [
-          "Closed switch continuity when clutch pedal is depressed or selector is in Park/Neutral",
-          "Smooth ignition switch rotation across LOCK, ACC, ON, and START positions without sticking"
-        ]
+        "Starting Circuit Items": "Healthy battery resting voltage and clean cable terminals without high resistance; Solid 12V starter solenoid S-terminal signal when key is turned to START with interlock engaged; Clean solenoid contacts and pinion engagement without grinding or free-spinning",
+        "Interlock and Switch Items": "Closed switch continuity when clutch pedal is depressed or selector is in Park/Neutral; Smooth ignition switch rotation across LOCK, ACC, ON, and START positions without sticking"
       },
       "plain_summary": "Check whether 12V reaches the starter solenoid signal wire during cranking while holding the clutch/brake interlock: if 12V arrives at the solenoid signal pin but the starter does not crank, inspect heavy B+/ground cables, solenoid contacts, or starter motor; if 12V is missing at the solenoid signal pin, check fuses, starter relay, ignition switch, and clutch/neutral interlock switch.",
       "warnings": [
@@ -6666,15 +6201,8 @@
         "STI"
       ],
       "specs": {
-        "pump_and_sender_items": [
-          "Key-on fuel pump prime sound and steady fuel rail pressure under load without pressure bleed-down",
-          "Smooth resistance sweep across the fuel level sender potentiometer from empty to full without dead spots",
-          "Intact fuel pump strainer sock free of sediment or varnish"
-        ],
-        "evap_check_items": [
-          "Unobstructed vapor lines and intact charcoal canister/valve seals",
-          "Properly sealing fuel cap gasket without cracked filler neck metal"
-        ]
+        "Pump and Sender Items": "Key-on fuel pump prime sound and steady fuel rail pressure under load without pressure bleed-down; Smooth resistance sweep across the fuel level sender potentiometer from empty to full without dead spots; Intact fuel pump strainer sock free of sediment or varnish",
+        "Evap Check Items": "Unobstructed vapor lines and intact charcoal canister/valve seals; Properly sealing fuel cap gasket without cracked filler neck metal"
       },
       "plain_summary": "Verify fuel pressure hold after shutdown to check for a leaking pump check valve or injector, check sender resistance across float travel if the gauge jumps or sticks, and inspect filler neck seams and vapor lines for corrosion or leaks.",
       "warnings": [
@@ -6701,15 +6229,8 @@
         "STI"
       ],
       "specs": {
-        "mount_check_items": [
-          "Intact elastomer rubber without tears, separation from metal plates, or severe sag",
-          "Dry rubber surfaces free of power steering, engine oil, or gear oil soaking",
-          "Snug pitch-stop bushings without ovaled bolt eyes or play"
-        ],
-        "alignment_and_clearance_items": [
-          "Adequate clearance between intake/intercooler/downpipe/radiator hoses and chassis under torque twist",
-          "Centered driveline and shifter linkage alignment"
-        ]
+        "Mount Check Items": "Intact elastomer rubber without tears, separation from metal plates, or severe sag; Dry rubber surfaces free of power steering, engine oil, or gear oil soaking; Snug pitch-stop bushings without ovaled bolt eyes or play",
+        "Alignment and Clearance Items": "Adequate clearance between intake/intercooler/downpipe/radiator hoses and chassis under torque twist; Centered driveline and shifter linkage alignment"
       },
       "plain_summary": "Inspect motor and transmission mounts with a flashlight and pry bar for torn rubber, separated bonding plates, or collapsed height that lowers the engine/transmission into crossmembers, hoses, or steering/exhaust components.",
       "warnings": [
@@ -6736,15 +6257,8 @@
         "STI"
       ],
       "specs": {
-        "fan_and_relay_items": [
-          "Both radiator fans spin freely without blade drag, wobble, or bearing scrape",
-          "Fans engage with A/C ON or as coolant temperature reaches factory fan threshold",
-          "Intact fan relays, fuses, and thermal switch/ECU fan control circuits"
-        ],
-        "reservoir_and_hose_items": [
-          "Coolant level between MIN and MAX on overflow/expansion tank with intact overflow tube",
-          "Supple hoses free of swelling, mushy soft spots, cracking, or white/pink coolant crusting"
-        ]
+        "Fan and Relay Items": "Both radiator fans spin freely without blade drag, wobble, or bearing scrape; Fans engage with A/C ON or as coolant temperature reaches factory fan threshold; Intact fan relays, fuses, and thermal switch/ECU fan control circuits",
+        "Reservoir and Hose Items": "Coolant level between MIN and MAX on overflow/expansion tank with intact overflow tube; Supple hoses free of swelling, mushy soft spots, cracking, or white/pink coolant crusting"
       },
       "plain_summary": "Spin fan blades by hand with the engine cold and off to check for stiffness or binding, verify fan engagement when turning A/C on, and inspect hose ends and radiator tank seams for dried coolant residue or weeping.",
       "warnings": [
@@ -6771,15 +6285,8 @@
         "STI"
       ],
       "specs": {
-        "latch_and_cable_items": [
-          "Smooth cabin release lever pull with crisp spring return of latch pawl and secondary catch",
-          "Unfrayed inner cable coated/lubricated cleanly inside intact outer sheath",
-          "Positive secondary hook engagement holding hood safely if primary latch releases"
-        ],
-        "fitment_check_items": [
-          "Flush hood-to-fender and hood-to-cowl alignment without rubbing headlight/grille trim",
-          "Clean bumper stopper adjustment preventing hood flutter at speed"
-        ]
+        "Latch and Cable Items": "Smooth cabin release lever pull with crisp spring return of latch pawl and secondary catch; Unfrayed inner cable coated/lubricated cleanly inside intact outer sheath; Positive secondary hook engagement holding hood safely if primary latch releases",
+        "Fitment Check Items": "Flush hood-to-fender and hood-to-cowl alignment without rubbing headlight/grille trim; Clean bumper stopper adjustment preventing hood flutter at speed"
       },
       "plain_summary": "Verify that the cabin release handle returns all the way home after pulling so the latch pawl re-engages fully when the hood is closed, and adjust rubber hood stops so the hood sits firm without rattling.",
       "warnings": [
@@ -6805,15 +6312,8 @@
         "STI"
       ],
       "specs": {
-        "rail_and_fpr_items": [
-          "Steady fuel rail pressure with expected vacuum/boost-referenced pressure shift when reference line is disconnected/applied",
-          "Minimal pressure drop after engine shutoff indicating intact check valve and non-leaking injectors",
-          "Dry fuel rails, fittings, and hoses with zero fuel weeping"
-        ],
-        "injector_check_items": [
-          "Properly seated injector clips/retainers and undamaged O-rings",
-          "Clean electrical connectors without oil/fuel contamination or loose pins"
-        ]
+        "Rail and Fpr Items": "Steady fuel rail pressure with expected vacuum/boost-referenced pressure shift when reference line is disconnected/applied; Minimal pressure drop after engine shutoff indicating intact check valve and non-leaking injectors; Dry fuel rails, fittings, and hoses with zero fuel weeping",
+        "Injector Check Items": "Properly seated injector clips/retainers and undamaged O-rings; Clean electrical connectors without oil/fuel contamination or loose pins"
       },
       "plain_summary": "Check fuel rail pressure and post-shutdown hold when diagnosing hard hot starts or fuel pressure drops, and verify the regulator's vacuum reference port is not wet with fuel (which can indicate a ruptured regulator diaphragm).",
       "warnings": [
@@ -6839,15 +6339,8 @@
         "STI"
       ],
       "specs": {
-        "tgv_and_intake_items": [
-          "Smooth butterfly plate rotation without binding or sticking shaft seals",
-          "Clean electrical connectors on TGV position sensors/actuators without oil contamination",
-          "Airtight manifold-to-head and vacuum-port seals"
-        ],
-        "vacuum_and_boost_items": [
-          "Cracking-free silicone/rubber vacuum lines and properly oriented one-way check valves",
-          "Unobstructed boost solenoid ports and intact wastegate/compressor signal lines"
-        ]
+        "Tgv and Intake Items": "Smooth butterfly plate rotation without binding or sticking shaft seals; Clean electrical connectors on TGV position sensors/actuators without oil contamination; Airtight manifold-to-head and vacuum-port seals",
+        "Vacuum and Boost Items": "Cracking-free silicone/rubber vacuum lines and properly oriented one-way check valves; Unobstructed boost solenoid ports and intact wastegate/compressor signal lines"
       },
       "plain_summary": "Inspect small under-hood vacuum hoses for hardened/cracked ends or loose barbs whenever chasing high idle, lean trim codes, or inconsistent boost, and confirm check valves pass flow in the factory arrow direction only.",
       "warnings": [
@@ -6874,15 +6367,8 @@
         "STI"
       ],
       "specs": {
-        "egr_and_sai_items": [
-          "Smooth EGR pintle travel returning fully closed at idle without carbon hanging it open",
-          "One-way check valve sealing against hot exhaust backpressure into air injection passages",
-          "Intact air hoses and connectors without moisture/condensate damage"
-        ],
-        "evap_purge_items": [
-          "Purge solenoid closed with no intake vacuum leak when de-energized",
-          "Clean vapor ports and unobstructed canister vent path"
-        ]
+        "Egr and Sai Items": "Smooth EGR pintle travel returning fully closed at idle without carbon hanging it open; One-way check valve sealing against hot exhaust backpressure into air injection passages; Intact air hoses and connectors without moisture/condensate damage",
+        "Evap Purge Items": "Purge solenoid closed with no intake vacuum leak when de-energized; Clean vapor ports and unobstructed canister vent path"
       },
       "plain_summary": "Check that an EGR valve seats completely closed so exhaust gas does not dilute intake charge at idle, verify air-injection check valves hold against reverse exhaust flow, and confirm the EVAP purge valve does not leak manifold vacuum when commanded closed.",
       "warnings": [
@@ -6909,14 +6395,8 @@
         "STI"
       ],
       "specs": {
-        "pcv_check_items": [
-          "Free-moving internal plunger/check ball rattling cleanly when shaken without carbon stickiness",
-          "One-way flow control restricting reverse backfire flow while venting crankcase vapors under vacuum"
-        ],
-        "breather_and_hose_items": [
-          "Supple, uncracked breather and PCV hoses free of oil sludge blockages or collapsed walls",
-          "Clean intake manifold and turbo inlet ports free of excessive liquid oil pooling"
-        ]
+        "Pcv Check Items": "Free-moving internal plunger/check ball rattling cleanly when shaken without carbon stickiness; One-way flow control restricting reverse backfire flow while venting crankcase vapors under vacuum",
+        "Breather and Hose Items": "Supple, uncracked breather and PCV hoses free of oil sludge blockages or collapsed walls; Clean intake manifold and turbo inlet ports free of excessive liquid oil pooling"
       },
       "plain_summary": "Shake a removed PCV valve to confirm its internal check valve moves freely without sludge binding, and inspect breather hoses for oil-softened splits or clogs whenever oil shows up in the intake or idle turns rough.",
       "warnings": [
@@ -6941,33 +6421,18 @@
         "SOHC Turbo"
       ],
       "specs": {
-        "rotor_tip_clearance_std_mm": {
-          "min": 0.04,
-          "max": 0.14
-        },
-        "rotor_tip_clearance_limit_mm": 0.18,
-        "outer_rotor_to_case_std_mm": {
-          "min": 0.1,
-          "max": 0.175
-        },
-        "outer_rotor_to_case_limit_mm": 0.2,
-        "rotor_side_clearance_std_mm": {
-          "min": 0.02,
-          "max": 0.07
-        },
-        "rotor_side_clearance_limit_mm": 0.12,
-        "relief_valve_operating_kpa": {
-          "non_turbo": 490,
-          "turbo": 588
-        },
-        "relief_valve_operating_psi": {
-          "non_turbo": 71,
-          "turbo": 85
-        },
-        "bypass_valve_opening_kpa": 157,
-        "bypass_valve_opening_psi": 23,
-        "relief_spring_free_length_mm": 71.8,
-        "relief_spring_installed_length_mm": 54.7
+        "Rotor Tip Clearance (Std, mm)": "0.04 – 0.14",
+        "Rotor Tip Clearance Limit (mm)": 0.18,
+        "Outer Rotor to Case (Std, mm)": "0.1 – 0.175",
+        "Outer Rotor to Case Limit (mm)": 0.2,
+        "Rotor Side Clearance (Std, mm)": "0.02 – 0.07",
+        "Rotor Side Clearance Limit (mm)": 0.12,
+        "Relief Valve Operating (kPa)": "Non Turbo: 490 | Turbo: 588",
+        "Relief Valve Operating (psi)": "Non Turbo: 71 | Turbo: 85",
+        "Bypass Valve Opening (kPa)": 157,
+        "Bypass Valve Opening (psi)": 23,
+        "Relief Spring Free Length (mm)": 71.8,
+        "Relief Spring Installed Length (mm)": 54.7
       },
       "plain_summary": "When inspecting an oil pump on the bench, check rotor tip clearance (limit 0.18 mm), outer rotor-to-case clearance (limit 0.20 mm), and side clearance (limit 0.12 mm); relief pressure is roughly 71 psi on non-turbo and 85 psi on turbo.",
       "warnings": [
@@ -6995,22 +6460,13 @@
         "SOHC Turbo"
       ],
       "specs": {
-        "cap_standard_pressure_kpa": {
-          "min": 93,
-          "max": 123
-        },
-        "cap_standard_pressure_psi": {
-          "min": 14,
-          "max": 18
-        },
-        "cap_service_limit_kpa": 83,
-        "cap_service_limit_psi": 12,
-        "cap_hold_time_sec": {
-          "min": 5,
-          "max": 6
-        },
-        "system_pressure_test_kpa": 157,
-        "system_pressure_test_psi": 23
+        "Cap Standard Pressure (kPa)": "93 – 123",
+        "Cap Standard Pressure (psi)": "14 – 18",
+        "Cap Service Limit (kPa)": 83,
+        "Cap Service Limit (psi)": 12,
+        "Cap Hold Time (sec)": "5 – 6",
+        "System Pressure Test (kPa)": 157,
+        "System Pressure Test (psi)": 23
       },
       "plain_summary": "A good radiator cap opens around 14-18 psi (93-123 kPa) and should hold at least 12 psi (83 kPa) for 5-6 seconds on a pressure tester; cooling system leak tests are checked at 23 psi (157 kPa) cold.",
       "warnings": [
@@ -7035,28 +6491,16 @@
         "SOHC"
       ],
       "specs": {
-        "test_force_n": 98,
-        "test_force_kgf": 10,
-        "test_force_lbf": 22,
-        "front_belt_new_mm": {
-          "min": 7.0,
-          "max": 9.0
-        },
-        "front_belt_used_mm": {
-          "min": 9.0,
-          "max": 11.0
-        },
-        "ac_belt_new_mm": {
-          "min": 7.5,
-          "max": 8.5
-        },
-        "ac_belt_used_mm": {
-          "min": 9.0,
-          "max": 10.0
-        },
-        "front_lock_bolt_nm": 25.0,
-        "front_slider_bolt_nm": 8.0,
-        "rear_ac_lock_nut_nm": 22.6
+        "Test Force N": 98,
+        "Test Force Kgf": 10,
+        "Test Force Lbf": 22,
+        "Front Belt New (mm)": "7.0 – 9.0",
+        "Front Belt Used (mm)": "9.0 – 11.0",
+        "Ac Belt New (mm)": "7.5 – 8.5",
+        "Ac Belt Used (mm)": "9.0 – 10.0",
+        "Front Lock Bolt Nm": 25.0,
+        "Front Slider Bolt Nm": 8.0,
+        "Rear Ac Lock Nut Nm": 22.6
       },
       "plain_summary": "With 22 lbs (98 N) of push force, target roughly 7-9 mm deflection on a new front belt (9-11 mm used) and 7.5-8.5 mm on a new A/C belt (9-10 mm used)—keep oil and water off the belt and pulleys.",
       "warnings": [
@@ -7082,18 +6526,12 @@
         "SOHC"
       ],
       "specs": {
-        "crank_to_cam_z1_teeth": 44,
-        "cam_to_cam_z2_teeth": 40.5,
-        "tensioner_rod_extension_mm": {
-          "min": 5.2,
-          "max": 6.2
-        },
-        "tensioner_rod_extension_in": {
-          "min": 0.205,
-          "max": 0.244
-        },
-        "min_belt_bend_radius_mm": 60,
-        "min_belt_bend_radius_in": 2.36
+        "Crank to Cam Z1 Teeth": 44,
+        "Cam to Cam Z2 Teeth": 40.5,
+        "Tensioner Rod Extension (mm)": "5.2 – 6.2",
+        "Tensioner Rod Extension (in)": "0.205 – 0.244",
+        "Min Belt Bend Radius (mm)": 60,
+        "Min Belt Bend Radius (in)": 2.36
       },
       "plain_summary": "Line up the crank sprocket mark with the block notch and set both cam sprocket alignment marks to the top positions while matching the belt marks; never kink or bend the belt tighter than a 60 mm (2.36 in) radius.",
       "warnings": [
@@ -7119,31 +6557,16 @@
         "SOHC"
       ],
       "specs": {
-        "cam_lobe_height_intake_std_mm": {
-          "min": 39.485,
-          "max": 39.585
-        },
-        "cam_lobe_height_intake_limit_mm": 39.385,
-        "cam_lobe_height_exhaust_std_mm": {
-          "min": 39.257,
-          "max": 39.357
-        },
-        "cam_lobe_height_exhaust_limit_mm": 39.157,
-        "cam_journal_oil_clearance_std_mm": {
-          "min": 0.055,
-          "max": 0.09
-        },
-        "cam_journal_oil_clearance_limit_mm": 0.1,
-        "cam_thrust_clearance_std_mm": {
-          "min": 0.03,
-          "max": 0.09
-        },
-        "cam_thrust_clearance_limit_mm": 0.1,
-        "rocker_arm_to_shaft_clearance_std_mm": {
-          "min": 0.02,
-          "max": 0.054
-        },
-        "rocker_arm_to_shaft_clearance_limit_mm": 0.1
+        "Cam Lobe Height Intake (Std, mm)": "39.485 – 39.585",
+        "Cam Lobe Height Intake Limit (mm)": 39.385,
+        "Cam Lobe Height Exhaust (Std, mm)": "39.257 – 39.357",
+        "Cam Lobe Height Exhaust Limit (mm)": 39.157,
+        "Cam Journal Oil Clearance (Std, mm)": "0.055 – 0.09",
+        "Cam Journal Oil Clearance Limit (mm)": 0.1,
+        "Cam Thrust Clearance (Std, mm)": "0.03 – 0.09",
+        "Cam Thrust Clearance Limit (mm)": 0.1,
+        "Rocker Arm to Shaft Clearance (Std, mm)": "0.02 – 0.054",
+        "Rocker Arm to Shaft Clearance Limit (mm)": 0.1
       },
       "plain_summary": "When measuring valvetrain wear on an SOHC head, check cam lobe heights against wear limits (39.385 mm intake / 39.157 mm exhaust), cam journal oil clearance (0.10 mm max), and rocker arm-to-shaft clearance (0.10 mm max).",
       "warnings": [
@@ -7168,18 +6591,18 @@
         "SOHC"
       ],
       "specs": {
-        "head_warpage_limit_mm": 0.05,
-        "head_warpage_limit_in": 0.002,
-        "head_grinding_limit_mm": 0.1,
-        "head_grinding_limit_in": 0.004,
-        "head_standard_height_mm": 97.5,
-        "head_standard_height_in": 3.839,
-        "block_warpage_limit_mm": 0.05,
-        "block_warpage_limit_in": 0.002,
-        "block_grinding_limit_mm": 0.1,
-        "block_grinding_limit_in": 0.004,
-        "block_standard_height_mm": 201.0,
-        "block_standard_height_in": 7.91
+        "Head Warpage Limit (mm)": 0.05,
+        "Head Warpage Limit (in)": 0.002,
+        "Head Grinding Limit (mm)": 0.1,
+        "Head Grinding Limit (in)": 0.004,
+        "Head Standard Height (mm)": 97.5,
+        "Head Standard Height (in)": 3.839,
+        "Block Warpage Limit (mm)": 0.05,
+        "Block Warpage Limit (in)": 0.002,
+        "Block Grinding Limit (mm)": 0.1,
+        "Block Grinding Limit (in)": 0.004,
+        "Block Standard Height (mm)": 201.0,
+        "Block Standard Height (in)": 7.91
       },
       "plain_summary": "Check both cylinder head and block deck surfaces with a straightedge and feeler gauge: warpage over 0.05 mm (0.0020 in) needs surfacing, with a combined/stated machining limit of 0.1 mm (0.004 in).",
       "warnings": [
@@ -7205,37 +6628,16 @@
         "SOHC"
       ],
       "specs": {
-        "valve_guide_id_mm": {
-          "min": 6.0,
-          "max": 6.012
-        },
-        "intake_stem_od_mm": {
-          "min": 5.95,
-          "max": 5.965
-        },
-        "exhaust_stem_od_mm": {
-          "min": 5.945,
-          "max": 5.96
-        },
-        "intake_stem_to_guide_std_mm": {
-          "min": 0.035,
-          "max": 0.062
-        },
-        "exhaust_stem_to_guide_std_mm": {
-          "min": 0.04,
-          "max": 0.067
-        },
-        "stem_to_guide_limit_mm": 0.15,
-        "intake_guide_protrusion_mm": {
-          "min": 20.0,
-          "max": 20.5
-        },
-        "exhaust_guide_protrusion_mm": {
-          "min": 16.5,
-          "max": 17.0
-        },
-        "spring_free_length_mm": 54.3,
-        "spring_squareness_limit_deg": 2.5
+        "Valve Guide Id (mm)": "6.0 – 6.012",
+        "Intake Stem Od (mm)": "5.95 – 5.965",
+        "Exhaust Stem Od (mm)": "5.945 – 5.96",
+        "Intake Stem to Guide (Std, mm)": "0.035 – 0.062",
+        "Exhaust Stem to Guide (Std, mm)": "0.04 – 0.067",
+        "Stem to Guide Limit (mm)": 0.15,
+        "Intake Guide Protrusion (mm)": "20.0 – 20.5",
+        "Exhaust Guide Protrusion (mm)": "16.5 – 17.0",
+        "Spring Free Length (mm)": 54.3,
+        "Spring Squareness Limit (deg)": 2.5
       },
       "plain_summary": "When rebuilding an SOHC head, check valve stem-to-guide clearance against the 0.15 mm wear limit, set close-coiled spring ends facing the head seat, and tell intake (black rubber) and exhaust (brown rubber) valve seals apart by color.",
       "warnings": [
@@ -7262,48 +6664,21 @@
         "SOHC"
       ],
       "specs": {
-        "bore_std_a_mm": {
-          "min": 99.505,
-          "max": 99.515
-        },
-        "bore_std_b_mm": {
-          "min": 99.495,
-          "max": 99.505
-        },
-        "bore_max_overbore_mm": 0.5,
-        "piston_to_wall_std_mm": {
-          "min": 0.01,
-          "max": 0.03
-        },
-        "piston_to_wall_limit_mm": 0.05,
-        "top_ring_gap_std_mm": {
-          "min": 0.2,
-          "max": 0.35
-        },
-        "second_ring_gap_std_mm": {
-          "min": 0.35,
-          "max": 0.5
-        },
-        "oil_rail_gap_std_mm": {
-          "min": 0.2,
-          "max": 0.7
-        },
-        "rod_bearing_oil_clearance_std_mm": {
-          "min": 0.02,
-          "max": 0.046
-        },
-        "rod_bearing_oil_clearance_limit_mm": 0.05,
-        "main_bearing_oil_clearance_std_mm": {
-          "min": 0.01,
-          "max": 0.03
-        },
-        "main_bearing_oil_clearance_limit_mm": 0.04,
-        "crank_thrust_clearance_std_mm": {
-          "min": 0.03,
-          "max": 0.115
-        },
-        "crank_thrust_clearance_limit_mm": 0.25,
-        "crank_max_grind_undersize_mm": 0.25
+        "Bore Std a (mm)": "99.505 – 99.515",
+        "Bore Std B (mm)": "99.495 – 99.505",
+        "Bore Max Overbore (mm)": 0.5,
+        "Piston to Wall (Std, mm)": "0.01 – 0.03",
+        "Piston to Wall Limit (mm)": 0.05,
+        "Top Ring Gap (Std, mm)": "0.2 – 0.35",
+        "Second Ring Gap (Std, mm)": "0.35 – 0.5",
+        "Oil Rail Gap (Std, mm)": "0.2 – 0.7",
+        "Rod Bearing Oil Clearance (Std, mm)": "0.02 – 0.046",
+        "Rod Bearing Oil Clearance Limit (mm)": 0.05,
+        "Main Bearing Oil Clearance (Std, mm)": "0.01 – 0.03",
+        "Main Bearing Oil Clearance Limit (mm)": 0.04,
+        "Crank Thrust Clearance (Std, mm)": "0.03 – 0.115",
+        "Crank Thrust Clearance Limit (mm)": 0.25,
+        "Crank Max Grind Undersize (mm)": 0.25
       },
       "plain_summary": "For SOHC bottom-end rebuilds, check piston-to-wall clearance (0.010-0.030 mm standard, 0.050 mm limit), ring end gaps, rod bearing oil clearance (0.05 mm max), and main bearing oil clearance (0.040 mm max).",
       "warnings": [
@@ -7332,24 +6707,18 @@
         "SOHC Turbo"
       ],
       "specs": {
-        "main_fan_trigger_non_turbo_c": 95,
-        "main_fan_trigger_non_turbo_f": 203,
-        "main_fan_trigger_turbo_c": 96,
-        "main_fan_trigger_turbo_f": 205,
-        "sub_fan_ac_on_below_c": 95,
-        "sub_fan_ac_on_below_f": 203,
-        "sub_fan_ac_off_above_c": 100,
-        "sub_fan_ac_off_above_f": 212,
-        "fan_motor_wattage_w": {
-          "non_turbo": 70,
-          "turbo": 120
-        },
-        "water_pump_impeller_to_case_std_mm": {
-          "min": 0.5,
-          "max": 0.7
-        },
-        "water_pump_impeller_to_case_limit_mm": 1.0,
-        "water_pump_thrust_runout_limit_mm": 0.5
+        "Main Fan Trigger Non Turbo C": 95,
+        "Main Fan Trigger Non Turbo F": 203,
+        "Main Fan Trigger Turbo C": 96,
+        "Main Fan Trigger Turbo F": 205,
+        "Sub Fan Ac on Below C": 95,
+        "Sub Fan Ac on Below F": 203,
+        "Sub Fan Ac Off Above C": 100,
+        "Sub Fan Ac Off Above F": 212,
+        "Fan Motor Wattage W": "Non Turbo: 70 | Turbo: 120",
+        "Water Pump Impeller to Case (Std, mm)": "0.5 – 0.7",
+        "Water Pump Impeller to Case Limit (mm)": 1.0,
+        "Water Pump Thrust Runout Limit (mm)": 0.5
       },
       "plain_summary": "Radiator fans kick on around 203°F (95°C) non-turbo or 205°F (96°C) turbo (and with A/C on at low speeds), while water pump impeller-to-case clearance has a 1.0 mm wear limit.",
       "warnings": [
@@ -7375,23 +6744,11 @@
         "SOHC"
       ],
       "specs": {
-        "delivery_hose_overlap_mm": {
-          "min": 20,
-          "max": 25
-        },
-        "delivery_hose_overlap_in": {
-          "min": 0.79,
-          "max": 0.98
-        },
-        "return_hose_length_l_mm": {
-          "nominal": 22.5,
-          "tolerance_mm": 2.5
-        },
-        "evap_hose_length_l_mm": {
-          "nominal": 17.5,
-          "tolerance_mm": 2.5
-        },
-        "quick_connector_audible_clicks": 2
+        "Delivery Hose Overlap (mm)": "20 – 25",
+        "Delivery Hose Overlap (in)": "0.79 – 0.98",
+        "Return Hose Length L (mm)": "22.5 ± 2.5",
+        "Evap Hose Length L (mm)": "17.5 ± 2.5",
+        "Quick Connector Audible Clicks": 2
       },
       "plain_summary": "Push quick-connectors on until you hear two distinct clicks and tug to verify lock-up; seat fuel delivery hoses 20-25 mm onto pipes and return/EVAP hoses to their specified engagement lengths.",
       "warnings": [
@@ -7418,16 +6775,13 @@
         "SOHC Turbo"
       ],
       "specs": {
-        "thermostat_valve_opening_start_c": 78,
-        "thermostat_valve_opening_start_f": 172,
-        "thermostat_full_open_c": 91,
-        "thermostat_full_open_f": 196,
-        "thermostat_min_lift_mm": 8.0,
-        "coolant_total_capacity_approx_l": {
-          "min": 6.3,
-          "max": 6.8
-        },
-        "reservoir_full_to_low_margin_mm": 20
+        "Thermostat Valve Opening Start C": 78,
+        "Thermostat Valve Opening Start F": 172,
+        "Thermostat Full Open C": 91,
+        "Thermostat Full Open F": 196,
+        "Thermostat Min Lift (mm)": 8.0,
+        "Coolant Total Capacity (Approx. L)": "6.3 – 6.8",
+        "Reservoir Full to Low Margin (mm)": 20
       },
       "plain_summary": "The thermostat starts opening around 172°F (78°C) and reaches full lift (at least 8.0 mm) around 196°F (91°C); refill and bleed air pockets carefully so heat works and temperatures stay steady.",
       "warnings": [
@@ -7452,20 +6806,11 @@
         "SOHC"
       ],
       "specs": {
-        "valve_guide_bore_mm": {
-          "min": 6.0,
-          "max": 6.012
-        },
-        "intake_guide_protrusion_mm": {
-          "min": 20.0,
-          "max": 20.5
-        },
-        "exhaust_guide_protrusion_mm": {
-          "min": 16.5,
-          "max": 17.0
-        },
-        "valve_spring_free_length_mm": 54.3,
-        "valve_spring_max_tilt_deg": 2.5
+        "Valve Guide Bore (mm)": "6.0 – 6.012",
+        "Intake Guide Protrusion (mm)": "20.0 – 20.5",
+        "Exhaust Guide Protrusion (mm)": "16.5 – 17.0",
+        "Valve Spring Free Length (mm)": 54.3,
+        "Valve Spring Max Tilt (deg)": 2.5
       },
       "plain_summary": "Keep intake valve guide protrusion at 20.0-20.5 mm and exhaust at 16.5-17.0 mm, check spring squareness within 2.5 degrees, and verify clean seating before reassembly.",
       "warnings": [
@@ -7489,27 +6834,11 @@
         "SOHC"
       ],
       "specs": {
-        "intake_mm": {
-          "nominal": 0.2,
-          "tolerance_mm": 0.02
-        },
-        "intake_in": {
-          "nominal": 0.0079,
-          "tolerance_in": 0.0008
-        },
-        "exhaust_mm": {
-          "nominal": 0.25,
-          "tolerance_mm": 0.02
-        },
-        "exhaust_in": {
-          "nominal": 0.0098,
-          "tolerance_in": 0.0008
-        },
-        "rocker_lock_nut_torque": {
-          "nm": 10.0,
-          "kgf_m": 1.0,
-          "ft_lbs": 7.2
-        }
+        "Intake (mm)": "0.2 ± 0.02",
+        "Intake (in)": "0.0079 ± 0.0008",
+        "Exhaust (mm)": "0.25 ± 0.02",
+        "Exhaust (in)": "0.0098 ± 0.0008",
+        "Rocker Lock Nut Torque": "7.2 ft-lbs (10.0 Nm)"
       },
       "plain_summary": "Check and adjust valve lash only when the engine is cold: 0.20 mm (0.0079 in) intake and 0.25 mm (0.0098 in) exhaust, with the rocker lock nuts torqued to 10 Nm (7.2 ft-lbs).",
       "warnings": [
@@ -7535,20 +6864,14 @@
         "SOHC"
       ],
       "specs": {
-        "standard_kpa": {
-          "min": 1079,
-          "max": 1275
-        },
-        "standard_psi": {
-          "min": 156,
-          "max": 185
-        },
-        "service_limit_kpa": 1020,
-        "service_limit_psi": 148,
-        "max_cylinder_variation_kpa": 49,
-        "max_cylinder_variation_psi": 7,
-        "max_gauge_thread_length_mm": 18.0,
-        "max_gauge_thread_length_in": 0.71
+        "Standard (kPa)": "1079 – 1275",
+        "Standard (psi)": "156 – 185",
+        "Service Limit (kPa)": 1020,
+        "Service Limit (psi)": 148,
+        "Max Cylinder Variation (kPa)": 49,
+        "Max Cylinder Variation (psi)": 7,
+        "Max Gauge Thread Length (mm)": 18.0,
+        "Max Gauge Thread Length (in)": 0.71
       },
       "plain_summary": "Healthy SOHC compression is roughly 156-185 psi (up to ~185 psi at 350 rpm), with a 148 psi minimum limit and no more than 7 psi difference between cylinders.",
       "warnings": [
@@ -7575,15 +6898,11 @@
         "SOHC Turbo"
       ],
       "specs": {
-        "at_800_rpm_min_kpa": 98,
-        "at_800_rpm_min_psi": 14,
-        "at_5000_rpm_min_kpa": 294,
-        "at_5000_rpm_min_psi": 43,
-        "oil_pressure_switch_torque": {
-          "nm": 25.0,
-          "kgf_m": 2.5,
-          "ft_lbs": 18.1
-        }
+        "At 800 RPM Min (kPa)": 98,
+        "At 800 RPM Min (psi)": 14,
+        "At 5000 RPM Min (kPa)": 294,
+        "At 5000 RPM Min (psi)": 43,
+        "Oil Pressure Switch Torque": "18.1 ft-lbs (25.0 Nm)"
       },
       "plain_summary": "With warm oil around 176°F (80°C), expect at least 14 psi (98 kPa) near idle (800 rpm) and at least 43 psi (294 kPa) at 5,000 rpm.",
       "warnings": [
@@ -7608,22 +6927,10 @@
         "SOHC"
       ],
       "specs": {
-        "regulator_vacuum_disconnected_kpa": {
-          "min": 284,
-          "max": 314
-        },
-        "regulator_vacuum_disconnected_psi": {
-          "min": 41,
-          "max": 46
-        },
-        "regulator_vacuum_connected_kpa": {
-          "min": 206,
-          "max": 235
-        },
-        "regulator_vacuum_connected_psi": {
-          "min": 30,
-          "max": 34
-        }
+        "Regulator Vacuum Disconnected (kPa)": "284 – 314",
+        "Regulator Vacuum Disconnected (psi)": "41 – 46",
+        "Regulator Vacuum Connected (kPa)": "206 – 235",
+        "Regulator Vacuum Connected (psi)": "30 – 34"
       },
       "plain_summary": "Expect 41-46 psi with the fuel pressure regulator vacuum hose disconnected, and 30-34 psi with the vacuum hose connected at idle (slightly higher at high altitude).",
       "warnings": [
@@ -7648,28 +6955,11 @@
         "SOHC"
       ],
       "specs": {
-        "idle_mt_no_load_rpm": {
-          "nominal": 650,
-          "tolerance_rpm": 100
-        },
-        "idle_at_no_load_rpm": {
-          "nominal": 700,
-          "tolerance_rpm": 100
-        },
-        "idle_ac_on_rpm": {
-          "nominal": 850,
-          "tolerance_rpm": 100
-        },
-        "ignition_timing_mt_btdc_deg": {
-          "nominal": 10,
-          "tolerance_deg": 8,
-          "at_rpm": 650
-        },
-        "ignition_timing_at_btdc_deg": {
-          "nominal": 15,
-          "tolerance_deg": 8,
-          "at_rpm": 700
-        }
+        "Idle Mt No Load (RPM)": "650 ± 100",
+        "Idle at No Load (RPM)": "700 ± 100",
+        "Idle Ac on (RPM)": "850 ± 100",
+        "Ignition Timing Mt Btdc (deg)": "10 ± 8 @ 650 RPM",
+        "Ignition Timing at Btdc (deg)": "15 ± 8 @ 700 RPM"
       },
       "plain_summary": "Warm no-load idle sits around 650 rpm (MT) or 700 rpm (AT), rising to ~850 rpm with A/C on; firing order is 1-3-2-4.",
       "warnings": [
@@ -7696,9 +6986,9 @@
         "SOHC"
       ],
       "specs": {
-        "max_normal_vacuum_kpa": -60.0,
-        "max_normal_vacuum_mmhg": -450,
-        "max_normal_vacuum_inhg": -17.72
+        "Max Normal Vacuum (kPa)": -60.0,
+        "Max Normal Vacuum Mmhg": -450,
+        "Max Normal Vacuum Inhg": -17.72
       },
       "plain_summary": "A healthy warm idle should pull stronger vacuum than -17.72 inHg (-450 mmHg / -60 kPa) with a steady needle.",
       "warnings": [
