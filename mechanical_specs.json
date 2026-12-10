@@ -758,7 +758,7 @@
     },
     {
       "id": "spec-gd-valve-clearance-p126-p150",
-      "component": "Valve Clearance (Cold Engine)",
+      "component": "Valve Clearance (Cold Engine) (DOHC / WRX & STI)",
       "section": "ME(DOHC TURBO)-28 - Valve Clearance",
       "trims": [
         "WRX",
@@ -3381,7 +3381,7 @@
     },
     {
       "id": "spec-gd-rear-disc-rotors",
-      "component": "Rear Disc Rotor",
+      "component": "Rear Disc Rotor (DOHC / WRX & STI)",
       "section": "BR - General Description",
       "trims": [
         "WRX",
@@ -3477,7 +3477,7 @@
     },
     {
       "id": "spec-gd-rear-disc-rotor",
-      "component": "Rear Disc Rotor",
+      "component": "Rear Disc Rotor (DOHC / WRX & STI)",
       "section": "BR-26 / Rear Disc Rotor - Inspection",
       "trims": [
         "2.5RS",
@@ -6417,8 +6417,7 @@
       "component": "Oil Pump Rotor Clearances & Relief Valve Spring (at 80°C / 176°F)",
       "section": "LU(SOHC)-2, LU(SOHC)-15, LU(SOHC)-16",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "specs": {
         "Rotor Tip Clearance (Std, mm)": "0.04 – 0.14",
@@ -6456,8 +6455,7 @@
       "component": "Radiator Cap Test & Cooling System Pressure Check",
       "section": "CO(SOHC)-2, CO(SOHC)-44, CO(SOHC)-45",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "specs": {
         "Cap Standard Pressure (kPa)": "93 – 123",
@@ -6488,7 +6486,7 @@
       "component": "Accessory V-Belt Deflection (at 98 N / 10 kgf / 22 lbf Force)",
       "section": "ME(SOHC)-43, ME(SOHC)-44",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Test Force N": 98,
@@ -6523,7 +6521,7 @@
       "component": "SOHC Timing Belt Alignment Marks & Bend Radius",
       "section": "ME(SOHC)-47, ME(SOHC)-49, ME(SOHC)-51",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Crank to Cam Z1 Teeth": 44,
@@ -6554,7 +6552,7 @@
       "component": "SOHC Camshaft Journals, Cam Lobes & Rocker Shaft Clearances",
       "section": "ME(SOHC)-2, ME(SOHC)-56, ME(SOHC)-60",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Cam Lobe Height Intake (Std, mm)": "39.485 – 39.585",
@@ -6588,7 +6586,7 @@
       "component": "Cylinder Head & Block Deck Warpage and Machining Limits",
       "section": "ME(SOHC)-3, ME(SOHC)-65, ME(SOHC)-81",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Head Warpage Limit (mm)": 0.05,
@@ -6625,7 +6623,7 @@
       "component": "Valve Guides, Valve Stems & Valve Springs (at 20°C / 68°F)",
       "section": "ME(SOHC)-3, ME(SOHC)-64, ME(SOHC)-66, ME(SOHC)-67, ME(SOHC)-68",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Valve Guide Id (mm)": "6.0 – 6.012",
@@ -6661,7 +6659,7 @@
       "component": "Pistons, Piston Rings, Connecting Rods & Crankshaft Clearances",
       "section": "ME(SOHC)-3, ME(SOHC)-4, ME(SOHC)-5, ME(SOHC)-74, ME(SOHC)-82, ME(SOHC)-85, ME(SOHC)-86, ME(SOHC)-87, ME(SOHC)-88",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Bore Std a (mm)": "99.505 – 99.515",
@@ -6703,8 +6701,7 @@
       "component": "Radiator Fan Triggers, Motor Wattages & Water Pump Specs",
       "section": "CO(SOHC)-2, CO(SOHC)-11, CO(SOHC)-13, CO(SOHC)-19, CO(SOHC)-21, CO(SOHC)-34",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "specs": {
         "Main Fan Trigger Non Turbo C": 95,
@@ -6741,7 +6738,7 @@
       "component": "Fuel Delivery, Return & Evaporation Hose Engagement Lengths",
       "section": "FU(SOHC)-69, FU(SOHC)-70",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Delivery Hose Overlap (mm)": "20 – 25",
@@ -6771,8 +6768,7 @@
       "component": "Thermostat Opening Temps & Cooling System Capacity Reference",
       "section": "CO(SOHC)-2, CO(SOHC)-36, CO(SOHC)-46",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "specs": {
         "Thermostat Valve Opening Start C": 78,
@@ -6803,7 +6799,7 @@
       "component": "SOHC Valve Spring Load & Valve Guide Installed Height Reference",
       "section": "ME(SOHC)-3, ME(SOHC)-64, ME(SOHC)-67",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Valve Guide Bore (mm)": "6.0 – 6.012",
@@ -6828,10 +6824,10 @@
     },
     {
       "id": "spec-sohc-valve-clearance",
-      "component": "Valve Clearance (Cold Engine)",
+      "component": "Valve Clearance (Cold Engine) (SOHC / 2.5RS)",
       "section": "ME(SOHC)-2, ME(SOHC)-29, ME(SOHC)-30, ME(SOHC)-31",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Intake (mm)": "0.2 ± 0.02",
@@ -6861,7 +6857,7 @@
       "component": "Cylinder Compression Test (at 200-350 rpm, Wide-Open Throttle)",
       "section": "ME(SOHC)-2, ME(SOHC)-23",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Standard (kPa)": "1079 – 1275",
@@ -6894,8 +6890,7 @@
       "component": "Engine Oil Pressure (at 80°C / 176°F Oil Temp)",
       "section": "ME(SOHC)-27, LU(SOHC)-2",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "specs": {
         "At 800 RPM Min (kPa)": 98,
@@ -6924,7 +6919,7 @@
       "component": "Fuel System Pressure",
       "section": "ME(SOHC)-28",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Regulator Vacuum Disconnected (kPa)": "284 – 314",
@@ -6952,7 +6947,7 @@
       "component": "Idle Speed & Base Ignition Timing",
       "section": "ME(SOHC)-2, ME(SOHC)-24, ME(SOHC)-25",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Idle Mt No Load (RPM)": "650 ± 100",
@@ -6983,7 +6978,7 @@
       "component": "Intake Manifold Vacuum at Idle (A/C Off)",
       "section": "ME(SOHC)-26",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "specs": {
         "Max Normal Vacuum (kPa)": -60.0,

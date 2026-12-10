@@ -2,7 +2,7 @@
   "platform": "Subaru Impreza GD (2002-2007)",
   "engine_family": "GD Platform / SOHC",
   "category": "torque_specs",
-  "record_count": 589,
+  "record_count": 582,
   "torque_specs": [
     {
       "id": "torq-gd-engine-oil-drain-plug",
@@ -34,7 +34,7 @@
     },
     {
       "id": "torq-gd-spark-plug-p051-p075",
-      "component": "Spark Plug",
+      "component": "Spark Plug (DOHC / WRX & STI)",
       "section": "Periodic Maintenance Services",
       "trims": [
         "2.5RS",
@@ -527,7 +527,8 @@
       "section": "FU(DOHC TURBO)-32",
       "trims": [
         "WRX",
-        "STI"
+        "STI",
+        "2.5RS"
       ],
       "value": {
         "nm": 24.0,
@@ -669,7 +670,8 @@
       "section": "FU(DOHC TURBO)-29",
       "trims": [
         "WRX",
-        "STI"
+        "STI",
+        "2.5RS"
       ],
       "value": {
         "nm": 18.0,
@@ -1707,7 +1709,8 @@
       "section": "ME(DOHC TURBO)-39 - Engine Assembly",
       "trims": [
         "WRX",
-        "STI"
+        "STI",
+        "2.5RS"
       ],
       "value": {
         "nm": 50.0,
@@ -1730,7 +1733,8 @@
       "section": "ME(DOHC TURBO)-39 - Engine Assembly",
       "trims": [
         "WRX",
-        "STI"
+        "STI",
+        "2.5RS"
       ],
       "value": {
         "nm": 58.0,
@@ -1813,29 +1817,6 @@
       "search_terms": [
         "torque converter",
         "drive plate bolts"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "3 - DOHC Engine (Pages 126-150)"
-    },
-    {
-      "id": "torq-gd-trans-to-engine-lower",
-      "component": "Transmission to Engine Lower Nuts",
-      "section": "ME(DOHC TURBO)-41 - Engine Assembly",
-      "trims": [
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 50.0,
-        "kgf_m": 5.1,
-        "ft_lbs": 36.9
-      },
-      "plain_summary": "Tighten the lower transmission-to-engine nuts to 50 N·m (36.9 ft-lbs).",
-      "warnings": [],
-      "search_terms": [
-        "transmission nuts",
-        "bellhousing lower nuts"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
       "engine_family": "GD Platform",
@@ -1985,7 +1966,7 @@
     },
     {
       "id": "torq-gd-crankshaft-pulley-bolt",
-      "component": "Crankshaft Pulley Bolt",
+      "component": "Crankshaft Pulley Bolt (DOHC / WRX & STI)",
       "section": "ME(DOHC TURBO)-46 - Crankshaft Pulley",
       "trims": [
         "WRX",
@@ -2860,7 +2841,7 @@
     },
     {
       "id": "torq-gd-spark-plug",
-      "component": "Spark Plug",
+      "component": "Spark Plug (DOHC / WRX & STI)",
       "section": "Ignition",
       "trims": [
         "WRX",
@@ -3820,56 +3801,6 @@
       "search_terms": [
         "rear crossmember",
         "crossmember T2",
-        "torque spec"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 76-100)"
-    },
-    {
-      "id": "torq-gd-pitching-stopper-t1-p076-p100",
-      "component": "Pitching stopper bolt (T1)",
-      "section": "Transfer Duty Solenoid and Valve Body - Installation",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 50.0,
-        "kgf_m": 5.1,
-        "ft_lbs": 37.0
-      },
-      "plain_summary": "Tighten pitching stopper T1 bolt to 50 N·m (37 ft-lb).",
-      "warnings": [],
-      "search_terms": [
-        "pitching stopper",
-        "dogbone mount",
-        "torque spec"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "GD Platform",
-      "source_pdf": "4 - Transmission (Pages 76-100)"
-    },
-    {
-      "id": "torq-gd-pitching-stopper-t2-p076-p100",
-      "component": "Pitching stopper bolt (T2)",
-      "section": "Transfer Duty Solenoid and Valve Body - Installation",
-      "trims": [
-        "2.5RS",
-        "WRX",
-        "STI"
-      ],
-      "value": {
-        "nm": 58.0,
-        "kgf_m": 5.9,
-        "ft_lbs": 43.0
-      },
-      "plain_summary": "Tighten pitching stopper T2 bolt to 58 N·m (43 ft-lb).",
-      "warnings": [],
-      "search_terms": [
-        "pitching stopper",
-        "dogbone mount",
         "torque spec"
       ],
       "platform": "Subaru Impreza GD (2002-2007)",
@@ -15128,39 +15059,11 @@
       "source_pdf": "GD Impreza Service Manual - PCV Valve, Crankcase Breather Hoses & Oil Vapor System"
     },
     {
-      "id": "torq-sohc-fuel-pump-nuts",
-      "component": "Fuel Pump Assembly Mounting Nuts",
-      "section": "FU(SOHC)-61",
-      "trims": [
-        "SOHC"
-      ],
-      "value": {
-        "nm": 4.4,
-        "kgf_m": 0.45,
-        "ft_lbs": 3.3
-      },
-      "plain_summary": "Tighten the fuel pump mounting nuts lightly in alphabetical order with a fresh gasket and a clean sealing surface—overtightening or debris can cause fuel leaks or cabin fuel smell.",
-      "warnings": [
-        "Always use a new fuel pump gasket and ensure the sealing surface is clean and free of fuel or debris.",
-        "Tighten nuts in alphabetical sequence and keep battery/sparks well clear of fuel."
-      ],
-      "search_terms": [
-        "fuel pump",
-        "fuel pump nuts",
-        "fuel smell",
-        "gas smell",
-        "fuel level sensor"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
-    },
-    {
       "id": "torq-sohc-fuel-tank-bands-and-drain",
       "component": "Fuel Tank Strap Bolts & Fuel Drain Plug",
       "section": "FU(SOHC)-50, FU(SOHC)-53",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 33.0,
@@ -15191,7 +15094,7 @@
       "component": "Crank/Cam Position Sensors, IAC Valve & TPS Fasteners",
       "section": "FU(SOHC)-6, FU(SOHC)-7, FU(SOHC)-29, FU(SOHC)-31, FU(SOHC)-36",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 6.4,
@@ -15227,7 +15130,7 @@
       "component": "Exhaust Flanges, Catalytic Converter & Muffler Bolts/Nuts",
       "section": "EX(SOHC)-6, EX(SOHC)-7, EX(SOHC)-9, EX(SOHC)-11, EC(SOHC)-3",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 30.0,
@@ -15265,7 +15168,7 @@
       "component": "Radiator Brackets, Reservoir Tank & Fan Shroud Fasteners",
       "section": "CO(SOHC)-41, CO(SOHC)-42, CO(SOHC)-47, CO(SOHC)-48, CO(SOHC)-50",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 12.0,
@@ -15302,8 +15205,7 @@
       "component": "Oil Pump Mounting Bolts & Pump Cover Screws",
       "section": "LU(SOHC)-14, LU(SOHC)-15",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "value": {
         "nm": 6.4,
@@ -15336,7 +15238,7 @@
       "component": "EVAP Canister, Purge Valve, Pressure Valve & Drain/Vent Valves",
       "section": "EC(SOHC)-5, EC(SOHC)-6, EC(SOHC)-10, EC(SOHC)-12, EC(SOHC)-13, EC(SOHC)-15, EC(SOHC)-16",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 23.0,
@@ -15376,7 +15278,7 @@
       "component": "Engine Mounts, Front Cushion Rubber & Pitching Stopper",
       "section": "ME(SOHC)-14, ME(SOHC)-37, ME(SOHC)-38, ME(SOHC)-39, ME(SOHC)-41",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 85.0,
@@ -15415,7 +15317,7 @@
       "component": "Engine-to-Transmission Bolts/Nuts & Flywheel/Drive Plate Bolts",
       "section": "ME(SOHC)-37, ME(SOHC)-38, ME(SOHC)-39, ME(SOHC)-78",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 72.0,
@@ -15451,7 +15353,7 @@
       "component": "Air Cleaner Case, Air Intake Duct & Resonator Chamber",
       "section": "IN(SOHC)-3, IN(SOHC)-8",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 33.0,
@@ -15486,7 +15388,7 @@
       "component": "Fuel Injectors, Injector Pipes & Fuel Line Fasteners",
       "section": "FU(SOHC)-5, FU(SOHC)-11, FU(SOHC)-24, FU(SOHC)-25, FU(SOHC)-41, FU(SOHC)-42",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 19.0,
@@ -15520,7 +15422,7 @@
       "component": "Intake Air Temp/Pressure Sensor, Atmos Sensor, Air Assist Valve & PCV",
       "section": "FU(SOHC)-5, FU(SOHC)-34, FU(SOHC)-35, FU(SOHC)-37",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 6.4,
@@ -15555,7 +15457,7 @@
       "component": "Connecting Rod Cap Nuts & Crankcase Halves Bolts",
       "section": "ME(SOHC)-13, ME(SOHC)-74, ME(SOHC)-81",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 47.0,
@@ -15590,7 +15492,7 @@
       "component": "Fuel Filter Clamps, Fuel Damper Valve & Fuel Filler Pipe Bolts",
       "section": "FU(SOHC)-11, FU(SOHC)-12, FU(SOHC)-65, FU(SOHC)-67",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 7.5,
@@ -15622,7 +15524,7 @@
       "component": "Fuel Sub-Level Sensor, Fuel Cut Valve & Fuel Filler Neck Screws",
       "section": "FU(SOHC)-12, FU(SOHC)-64, FU(SOHC)-66",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 4.4,
@@ -15655,7 +15557,7 @@
       "component": "Intake Manifold Brackets, Purge Valve & Ground Terminal",
       "section": "FU(SOHC)-5, FU(SOHC)-25, FU(SOHC)-26",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 19.0,
@@ -15690,7 +15592,7 @@
       "component": "Fuel Tank Sensor, Vent Valve & Tank Protector Fasteners",
       "section": "FU(SOHC)-9, FU(SOHC)-62, FU(SOHC)-64",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 4.4,
@@ -15721,7 +15623,7 @@
       "component": "Engine Control Module (ECM) Bracket Nuts",
       "section": "FU(SOHC)-47",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 5.0,
@@ -15749,8 +15651,7 @@
       "component": "Engine Oil Pan Bolts, Baffle Plate & Oil Drain Plug",
       "section": "LU(SOHC)-11, LU(SOHC)-12",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "value": {
         "nm": 44.0,
@@ -15784,8 +15685,7 @@
       "component": "Water Bypass Pipe, Radiator Drain Plug & Engine Block Drain Cocks",
       "section": "CO(SOHC)-27, CO(SOHC)-31, CO(SOHC)-33, CO(SOHC)-39",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "value": {
         "nm": 12.0,
@@ -15818,7 +15718,7 @@
       "component": "Camshaft Oil Seals, Rear Oil Seal Housing & Rocker Cover Fasteners",
       "section": "ME(SOHC)-49, ME(SOHC)-56, ME(SOHC)-77",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 10.0,
@@ -15852,7 +15752,7 @@
       "component": "Exhaust Manifold Nuts, Studs & Exhaust Heat Shields",
       "section": "EX(SOHC)-6, EX(SOHC)-7, EX(SOHC)-11",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 30.0,
@@ -15882,7 +15782,7 @@
       "component": "Throttle Body Mounting Bolts",
       "section": "FU(SOHC)-14",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 22.0,
@@ -15910,7 +15810,7 @@
       "component": "Intake Manifold-to-Cylinder Head Bolts",
       "section": "FU(SOHC)-17",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 25.0,
@@ -15933,63 +15833,11 @@
       "source_pdf": "2 - SOHC Engine.pdf"
     },
     {
-      "id": "torq-sohc-ect-sensor",
-      "component": "Engine Coolant Temperature Sensor",
-      "section": "FU(SOHC)-27",
-      "trims": [
-        "SOHC"
-      ],
-      "value": {
-        "nm": 18.0,
-        "kgf_m": 1.8,
-        "ft_lbs": 13.3
-      },
-      "plain_summary": "Torque cleanly into place; a faulty or poorly connected coolant temp sensor can throw off fuel trim, starting, and fan operation.",
-      "warnings": [
-        "Disconnect the negative battery cable before unplugging sensor connectors."
-      ],
-      "search_terms": [
-        "coolant temp sensor",
-        "ect",
-        "overheating",
-        "cooling fan"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
-    },
-    {
-      "id": "torq-sohc-knock-sensor",
-      "component": "Knock Sensor",
-      "section": "FU(SOHC)-30",
-      "trims": [
-        "SOHC"
-      ],
-      "value": {
-        "nm": 24.0,
-        "kgf_m": 2.4,
-        "ft_lbs": 17.4
-      },
-      "plain_summary": "Torque to spec and position the wire lead at a 60-degree angle toward the rear of the engine so the harness isn't stressed or pinched.",
-      "warnings": [
-        "Orient the knock sensor cord extraction at a 60-degree angle relative to the rear of the engine."
-      ],
-      "search_terms": [
-        "knock sensor",
-        "pinging",
-        "detonation",
-        "timing"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
-    },
-    {
       "id": "torq-sohc-o2-sensors",
       "component": "Front (A/F) and Rear Oxygen Sensors",
       "section": "FU(SOHC)-43, FU(SOHC)-45",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 21.0,
@@ -16013,38 +15861,11 @@
       "source_pdf": "2 - SOHC Engine.pdf"
     },
     {
-      "id": "torq-sohc-oil-drain-plug",
-      "component": "Engine Oil Drain Plug",
-      "section": "LU(SOHC)-11",
-      "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
-      ],
-      "value": {
-        "nm": 44.0,
-        "kgf_m": 4.5,
-        "ft_lbs": 33.0
-      },
-      "plain_summary": "Replace the crush/drain gasket each oil change and torque to 44 Nm (33 ft-lbs) so you don't strip pan threads or leak oil.",
-      "warnings": [
-        "Replace the drain plug gasket during oil replacement."
-      ],
-      "search_terms": [
-        "oil drain plug",
-        "oil change",
-        "drain plug torque",
-        "oil leak"
-      ],
-      "platform": "Subaru Impreza GD (2002-2007)",
-      "engine_family": "SOHC",
-      "source_pdf": "2 - SOHC Engine.pdf"
-    },
-    {
       "id": "torq-sohc-crank-pulley-bolt",
-      "component": "Crankshaft Pulley Bolt",
+      "component": "Crankshaft Pulley Bolt (SOHC / 2.5RS)",
       "section": "ME(SOHC)-45",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 177.0,
@@ -16076,7 +15897,7 @@
       "component": "Camshaft Sprockets (No. 1 & No. 2)",
       "section": "ME(SOHC)-49, ME(SOHC)-52",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 78.0,
@@ -16103,7 +15924,7 @@
       "component": "Timing Belt Tensioner Adjuster & Idler Pulleys",
       "section": "ME(SOHC)-49, ME(SOHC)-50",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 25.0,
@@ -16140,7 +15961,7 @@
       "component": "Water Pump & Thermostat Cover Bolts",
       "section": "CO(SOHC)-30, CO(SOHC)-35",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 12.0,
@@ -16171,7 +15992,7 @@
       "component": "Cylinder Head Bolts (Multi-Stage Torque + Angle Sequence)",
       "section": "ME(SOHC)-61, ME(SOHC)-79",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "value": {
         "nm": 69.0,

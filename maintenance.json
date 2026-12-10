@@ -192,7 +192,7 @@
       "task": "Preventing Fuel Tank Water Condensation & Cold-Weather Fuel Care",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "When storing a car or driving in freezing weather, keep the tank topped up (or drained if stored long-term), refill before the tank runs near empty, and drain water/condensation from the fuel filter and tank when needed.",
       "warnings": [
@@ -215,7 +215,7 @@
       "task": "Fuel Filter Inspection & EVAP/Fuel Hose Condition Check",
       "section": "FU(SOHC)-26, FU(SOHC)-65, FU(SOHC)-70, EC(SOHC)-5, EC(SOHC)-6",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Check the fuel filter for dirt or trapped water, replace it when clogged or at its service interval, and inspect fuel/EVAP hoses and clamps for cracks, wear, or loose fittings.",
       "warnings": [

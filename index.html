@@ -775,7 +775,7 @@
           </button>
           <div class="card-header">
             <div class="card-title">${title}</div>
-            <div class="card-type">${item._type}</div>
+            <div class="card-type">${({torque:'Torque',specs:'Clearance',ts:'Diagnostic',maint:'Maintenance'}[item._type] || item._type)}</div>
           </div>
           ${mainMetricHtml}
           ${specsHtml}

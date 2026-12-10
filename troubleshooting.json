@@ -4669,7 +4669,7 @@
     },
     {
       "id": "ts-gd-diff-oil-leakage",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Oil Leak / Seal Seepage",
       "symptom": "Rear Differential: Oil Leakage",
       "section": "General Diagnostic Table",
       "trims": [
@@ -4698,7 +4698,7 @@
     },
     {
       "id": "ts-gd-diff-seizure",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Gear Whine / Tooth Contact & Backlash (DOHC / WRX & STI)",
       "symptom": "Rear Differential: Seizure",
       "section": "General Diagnostic Table",
       "trims": [
@@ -4723,7 +4723,7 @@
     },
     {
       "id": "ts-gd-diff-internal-damage",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Gear Whine / Tooth Contact & Backlash (DOHC / WRX & STI)",
       "symptom": "Rear Differential: Internal Damage",
       "section": "General Diagnostic Table",
       "trims": [
@@ -4750,7 +4750,7 @@
     },
     {
       "id": "ts-gd-diff-noise-starting-shifting",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Gear Whine / Tooth Contact & Backlash (DOHC / WRX & STI)",
       "symptom": "Rear Differential: Noise When Starting or Shifting",
       "section": "General Diagnostic Table",
       "trims": [
@@ -4777,7 +4777,7 @@
     },
     {
       "id": "ts-gd-diff-noise-cornering",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Seizure / Binding (DOHC / WRX & STI)",
       "symptom": "Rear Differential: Noise When Cornering",
       "section": "General Diagnostic Table",
       "trims": [
@@ -4803,7 +4803,7 @@
     },
     {
       "id": "ts-gd-diff-gear-noises",
-      "component": "Rear Differential",
+      "component": "Rear Differential — Seizure / Binding (DOHC / WRX & STI)",
       "symptom": "Rear Differential: Gear Noises",
       "section": "General Diagnostic Table",
       "trims": [
@@ -9162,7 +9162,7 @@
       "symptom": "Gasoline smell inside the cabin",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "A fuel smell inside the car usually points to a loose/cracked vapor or vent hose, a leaking fuel saucer/access seal, a cracked fuel separator, or a faulty fuel pump modulator/circuit.",
       "possible_causes": [
@@ -9190,7 +9190,7 @@
       "symptom": "Fuel gauge reads wrong or loud fuel pump noise/vibration",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If the fuel gauge acts up, check the fuel level sensor (main/sub) or fuel gauge/meter itself; loud pump noise or vibration often points to a worn or strained fuel pump.",
       "possible_causes": [
@@ -9213,7 +9213,7 @@
       "symptom": "Engine running too cold (over-cooling) or visible coolant leaks",
       "section": "CO(SOHC)-52",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If the engine won't warm up properly, suspect a thermostat stuck open or extreme cold weather; for coolant leaks, trace hoses, radiator, water pump, thermostat housing, or head gaskets.",
       "overcooling_causes": [
@@ -9242,7 +9242,7 @@
       "symptom": "Insufficient fuel supply to injectors / fuel starvation under load",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If the engine starves for fuel, check power/ground connections and relay/circuit operation first, then check fuel pump output, a clogged fuel filter or tank, pinched/clogged fuel or breather lines, air in the fuel system, or a bad pressure regulator diaphragm.",
       "possible_causes": [
@@ -9270,7 +9270,7 @@
       "symptom": "Fuel leak or fuel spraying/blowing out",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Active fuel leaks come from loose line fittings, cracked fuel lines/hoses/tank, tank weld or drain gasket issues, or blocked breather/vent lines.",
       "possible_causes": [
@@ -9298,7 +9298,7 @@
       "symptom": "Dieseling (engine keeps running after shutoff) or exhaust backfire/afterburn",
       "section": "ME(SOHC)-93",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If the engine sputters or runs on after turning the key off, or pops/backfires in the exhaust, check engine controls, valve timing, valve clearances, ignition/plug/head sealing, intake/PCV hoses, and oil pressure.",
       "possible_causes": [
@@ -9325,7 +9325,7 @@
       "symptom": "Engine knocking or excessive fuel consumption (bad MPG)",
       "section": "ME(SOHC)-93, ME(SOHC)-94",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Knocking ties back to timing, valve clearance, or cooling/engine faults; poor fuel economy often points to engine control issues, a dirty air filter, timing or valve/compression wear, over-cooling, or a misadjusted throttle cable.",
       "knocking_causes": [
@@ -9357,7 +9357,7 @@
       "symptom": "Fuel system troubleshooting quick check (no fuel, lean/starving, leak, gas smell, gauge or pump noise)",
       "section": "FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Use this quick checklist for fuel issues: check pump power/ground/relay and filter/lines for low fuel flow, check hoses/fittings/tank seals for leaks or cabin gas odor, and check level sensor/gauge or pump wear for gauge or noise complaints.",
       "quick_checks": [
@@ -9381,7 +9381,7 @@
       "symptom": "Car won't start (either won't crank or cranks without firing)",
       "section": "ME(SOHC)-89, ME(SOHC)-90",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If the starter won't turn, check battery voltage/terminals and starter/switch connections first; if it cranks fine but won't start, check fuel pump/relay/fuel supply, engine controls/spark, and timing belt integrity.",
       "quick_checks": [
@@ -9405,8 +9405,7 @@
       "symptom": "Radiator main or sub fan not turning on when hot or with A/C on",
       "section": "CO(SOHC)-11, CO(SOHC)-13, CO(SOHC)-19, CO(SOHC)-21",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "plain_summary": "If a cooling fan doesn't spin when coolant gets hot or with A/C running at low speed, check the fan motor power/ground, test the motor directly with battery power/ground, and check the fan fuse, fan relay, harness wiring, and connector contacts.",
       "check_order": [
@@ -9433,8 +9432,7 @@
       "symptom": "Engine overheating (high coolant temp gauge or boil-over)",
       "section": "CO(SOHC)-52",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "plain_summary": "Overheating on an SOHC comes down to low coolant, trapped air, a stuck-closed thermostat, radiator/fan/water-pump issues, or combustion/head-gasket/ignition/timing problems.",
       "possible_causes": [
@@ -9465,8 +9463,7 @@
       "symptom": "Excessive oil consumption or low oil pressure / oil light on",
       "section": "LU(SOHC)-17, ME(SOHC)-93",
       "trims": [
-        "SOHC Non-Turbo",
-        "SOHC Turbo"
+        "2.5RS"
       ],
       "plain_summary": "Excessive oil burning points to worn piston rings/cylinders, worn valve guides/seals, or external leaks; low oil pressure points to low oil level, thin/wrong viscosity oil, oil pump wear, relief valve issues, or worn bearings.",
       "oil_consumption_causes": [
@@ -9496,7 +9493,7 @@
       "symptom": "Rough idle, hunting RPM, or engine stalling at idle / stop lights",
       "section": "ME(SOHC)-24, ME(SOHC)-26, ME(SOHC)-93, FU(SOHC)-71",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Rough or stalling idle on an SOHC commonly traces back to intake/vacuum leaks, dirty/sticking IAC or throttle body issues, spark/ignition faults, fuel pressure/delivery drops, or off-spec valve clearances.",
       "possible_causes": [
@@ -9523,7 +9520,7 @@
       "symptom": "Rough idle or engine stalling",
       "section": "ME(SOHC)-91",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Most often tied to air leaks, fuel delivery, or engine control/timing issues—start with quick visual checks for loose or cracked intake/vacuum/PCV hoses and check for a check-engine light.",
       "common_causes_high_priority": [
@@ -9554,7 +9551,7 @@
       "symptom": "Low power, hesitation, or sluggish acceleration",
       "section": "ME(SOHC)-92",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Check intake piping, PCV/vacuum hoses, and engine control diagnostics first, then look at airflow restriction, fuel delivery, or ignition/valve timing.",
       "common_causes_high_priority": [
@@ -9583,7 +9580,7 @@
       "symptom": "Engine will not crank / starter does not turn",
       "section": "ME(SOHC)-89",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Start with the easiest power checks first: battery charge, clean/tight battery terminals, and starter connections before blaming a dead starter.",
       "likely_causes": {
@@ -9619,7 +9616,7 @@
       "symptom": "Engine cranks normally but will not start (no initial combustion)",
       "section": "ME(SOHC)-89",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "If it spins fine but won't fire, focus on fuel delivery, spark/engine control, and timing belt integrity.",
       "likely_causes": {
@@ -9654,7 +9651,7 @@
       "symptom": "Starts briefly then stalls right away",
       "section": "ME(SOHC)-90",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "When it catches for a second and dies, check engine controls, intake air leaks (duct, PCV, vacuum, intake/throttle gaskets), fuel supply, and timing.",
       "likely_causes": {
@@ -9691,7 +9688,7 @@
       "symptom": "Engine surging / uneven power",
       "section": "ME(SOHC)-92",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Surging points strongly to vacuum/intake leaks, dirty airflow or fuel delivery issues, or timing/engine control problems.",
       "likely_causes": {
@@ -9729,7 +9726,7 @@
       "symptom": "Engine does not return to idle (hangs or stays high)",
       "section": "ME(SOHC)-93",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Check for a sticky/damaged throttle plate, misadjusted throttle cable, vacuum hose leak, or throttle/idle control fault.",
       "likely_causes": {
@@ -9759,7 +9756,7 @@
       "symptom": "Excessive engine oil consumption (burning oil)",
       "section": "ME(SOHC)-93",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "High oil usage can come from internal wear (valve guides/stems, piston rings) as well as external leaks or PCV/breather issues.",
       "likely_causes": {
@@ -9791,7 +9788,7 @@
       "symptom": "Engine overheating",
       "section": "CO(SOHC)-52",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Check coolant level and leaks first, then verify thermostat operation, radiator fan relays/motors/ECT sensor, water pump, and belt condition.",
       "possible_causes": [
@@ -9820,7 +9817,7 @@
       "symptom": "Unusual engine noises (clicking, knocking, hissing, squealing)",
       "section": "ME(SOHC)-95",
       "trims": [
-        "SOHC"
+        "2.5RS"
       ],
       "plain_summary": "Match the sound to what you hear: ticking/clicking at valve speed often points to valve clearance or valvetrain wear, heavy knocks point to bearings/bottom end or detonation, and hisses point to vacuum/intake leaks or exhaust leaks.",
       "noise_guide": [
