@@ -1,8 +1,11 @@
 [{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.awdynamite.gdquickref",
-        "sha256_cert_fingerprints": ["1B:B5:B1:A9:DA:10:59:CC:AA:1D:05:35:4F:F3:13:AF:2B:9E:6B:2D:2E:9D:38:DB:49:D9:57:0B:4E:3C:42:D3"]
-      }
-    }]
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.awdynamite.gdquickref",
+    "sha256_cert_fingerprints": [
+      "A8:FD:41:04:73:21:03:4F:31:68:97:FB:31:00:80:50:D5:71:21:78:76:27:3B:38:83:42:C4:4F:70:22:1E:2F",
+      "1B:B5:B1:A9:DA:10:59:CC:AA:1D:05:35:4F:F3:13:AF:2B:9E:6B:2D:2E:9D:38:DB:49:D9:57:0B:4E:3C:42:D3"
+    ]
+  }
+}]
