@@ -369,6 +369,37 @@
       cursor: pointer;
       margin-top: 8px;
     }
+.search-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    #search {
+      padding-right: 44px; /* makes room for the X button */
+    }
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: none;
+      color: #9aa0a6;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .search-clear:active {
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+    }
+    .search-clear[hidden] {
+      display: none;
+    }
   </style>
 </head>
 <body>
@@ -384,7 +415,8 @@
 
     <div class="search-wrapper">
       <span class="search-icon">🔍</span>
-      <input type="text" id="search" placeholder="Search bolt, clearance, P0300, 75W-90..." oninput="triggerSearch()">
+      <input type="text" id="search" placeholder="Search bolt, clearance, P0300, 75W-90..." oninput="triggerSearch(); toggleClearBtn();">
+      <button type="button" id="search-clear" class="search-clear" aria-label="Clear search" onclick="clearSearch()" hidden>&times;</button>
     </div>
 
     <div class="chip-scroll" style="margin-bottom: 6px;">
@@ -591,6 +623,7 @@
 
     function resetFilters() {
       document.getElementById('search').value = '';
+toggleClearBtn();
       currentCategory = 'all';
       currentTrim = 'all';
       document.querySelectorAll('[data-cat]').forEach(c => c.classList.toggle('active', c.dataset.cat === 'all'));
@@ -798,6 +831,21 @@
       });
     }
     window.addEventListener('DOMContentLoaded', initApp);
-  </script>
+function toggleClearBtn() {
+      const input = document.getElementById('search');
+      const btn = document.getElementById('search-clear');
+      if (btn && input) {
+        btn.hidden = input.value.length === 0;
+      }
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search');
+      input.value = '';
+      toggleClearBtn();
+      triggerSearch();
+      input.focus();
+    }  
+</script>
 </body>
 </html>
