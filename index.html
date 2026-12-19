@@ -437,6 +437,32 @@
       word-break: normal;
       overflow-wrap: break-word;
     }
+/* Expandable card detail view */
+    .card {
+      cursor: pointer;
+    }
+    .card-details {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .card.expanded .card-details {
+      display: flex;
+    }
+    .expand-hint {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-align: right;
+      user-select: none;
+      margin-top: 2px;
+    }
+    .card.expanded .expand-hint {
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -796,7 +822,7 @@ toggleClearBtn();
       }
     }
 
-    function renderCard(item) {
+   function renderCard(item) {
       const isPinned = pinnedIds.has(item.id);
       const trimsHtml = (item.trims || ['All']).map(t => `<span class="trim-tag">${t}</span>`).join('');
 
@@ -839,8 +865,8 @@ toggleClearBtn();
       const title = item.component || item.symptom || item.item || item.system || 'Specification';
 
       return `
-        <div class="card">
-          <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="togglePin('${item.id}')" title="Pin Spec">
+        <div class="card" onclick="toggleCard(this)">
+          <button class="pin-btn ${isPinned ? 'pinned' : ''}" onclick="event.stopPropagation(); togglePin('${item.id}')" title="Pin Spec">
             ${isPinned ? '★' : '☆'}
           </button>
           <div class="card-header">
@@ -848,13 +874,16 @@ toggleClearBtn();
             <div class="card-type">${({torque:'Torque',specs:'Clearance',ts:'Diagnostic',maint:'Maintenance'}[item._type] || item._type)}</div>
           </div>
           ${mainMetricHtml}
-          ${specsHtml}
-          ${item.plain_summary ? `<div class="summary-text">${item.plain_summary}</div>` : ''}
-          ${causesHtml}
-          ${warningsHtml}
-          <div class="card-meta">
-            <span>${item.section || 'GD Chassis'}</span>
-            <div class="trims-list">${trimsHtml}</div>
+          <div class="expand-hint">Details ▾</div>
+          <div class="card-details">
+            ${specsHtml}
+            ${item.plain_summary ? `<div class="summary-text">${item.plain_summary}</div>` : ''}
+            ${causesHtml}
+            ${warningsHtml}
+            <div class="card-meta">
+              <span>${item.section || 'GD Chassis'}</span>
+              <div class="trims-list">${trimsHtml}</div>
+            </div>
           </div>
         </div>
       `;
@@ -882,7 +911,14 @@ function toggleClearBtn() {
       toggleClearBtn();
       triggerSearch();
       input.focus();
-    }  
+    } 
+ function toggleCard(cardEl) {
+      const isExpanded = cardEl.classList.toggle('expanded');
+      const hint = cardEl.querySelector('.expand-hint');
+      if (hint) {
+        hint.textContent = isExpanded ? 'Hide Details ▴' : 'Details ▾';
+      }
+    }
 </script>
 </body>
 </html>
