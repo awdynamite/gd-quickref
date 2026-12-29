@@ -61,6 +61,60 @@
     render();
   }
 
+  // Look up a spec record from masterDatabase (loaded by index.html)
+  function findSpecById(specId) {
+    if (typeof masterDatabase === 'undefined' || !Array.isArray(masterDatabase)) {
+      return null;
+    }
+    return masterDatabase.find((item) => item.id === specId) || null;
+  }
+
+  // Build compact inline HTML using the app's existing card classes
+  function buildInlineSpecHtml(item) {
+    const isImperial = typeof useImperial !== 'undefined' ? useImperial : true;
+    const title = item.component || item.symptom || item.item || item.system || 'Specification';
+
+    let mainMetricHtml = '';
+    if (item._type === 'torque' && item.value) {
+      const primary = isImperial ? `${item.value.ft_lbs} ft-lbs` : `${item.value.nm} Nm`;
+      const secondary = isImperial ? `(${item.value.nm} Nm)` : `(${item.value.ft_lbs} ft-lbs)`;
+      mainMetricHtml = `
+        <div class="torque-pill">
+          <span>${primary}</span>
+          <span class="torque-secondary">${secondary}</span>
+        </div>`;
+    } else if (item.interval) {
+      mainMetricHtml = `<div class="interval-pill">⏱️ ${item.interval}</div>`;
+    }
+
+    let specsHtml = '';
+    if (item.specs && typeof item.specs === 'object' && Object.keys(item.specs).length > 0) {
+      specsHtml = `<div class="specs-grid">` +
+        Object.entries(item.specs).map(([k, v]) => `
+          <div class="spec-key">${k.replace(/_/g, ' ')}:</div>
+          <div class="spec-val">${v}</div>
+        `).join('') + `</div>`;
+    }
+
+    let warningsHtml = '';
+    if (Array.isArray(item.warnings) && item.warnings.length > 0) {
+      warningsHtml = item.warnings.map((w) => `<div class="warning-box">⚠️ ${w}</div>`).join('');
+    }
+
+    return `
+      <div class="card" style="cursor: default; margin-top: 4px; background: var(--bg-dark);">
+        <div class="card-header" style="padding-right: 0;">
+          <div class="card-title">${title}</div>
+          <div class="card-type">${({torque:'Torque',specs:'Clearance',ts:'Diagnostic',maint:'Maintenance'}[item._type] || item._type)}</div>
+        </div>
+        ${mainMetricHtml}
+        ${specsHtml}
+        ${item.plain_summary ? `<div class="summary-text">${item.plain_summary}</div>` : ''}
+        ${warningsHtml}
+      </div>
+    `;
+  }
+
   function render() {
     const node = treeData.nodes[currentId];
     if (!node) return;
@@ -120,16 +174,31 @@
       card.appendChild(ul);
     }
 
-    // Optional hook for jumping straight to a torque spec in the Specs tab
-    if (node.related_spec_id && typeof window.openSpecById === 'function') {
-      const specBtn = document.createElement('button');
-      specBtn.className = 'ns-link-btn';
-      specBtn.textContent = 'View Torque Spec →';
-      specBtn.addEventListener('click', () => {
-        switchView('specs');
-        window.openSpecById(node.related_spec_id);
-      });
-      card.appendChild(specBtn);
+    // Inline expandable torque/reference spec drawer
+    if (node.related_spec_id) {
+      const specItem = findSpecById(node.related_spec_id);
+      if (specItem) {
+        const specBtn = document.createElement('button');
+        specBtn.className = 'ns-link-btn';
+        specBtn.textContent = 'View Torque Spec ▾';
+
+        const drawer = document.createElement('div');
+        drawer.hidden = true;
+        drawer.innerHTML = buildInlineSpecHtml(specItem);
+
+        specBtn.addEventListener('click', () => {
+          const willOpen = drawer.hidden;
+          drawer.hidden = !willOpen;
+          specBtn.textContent = willOpen ? 'Hide Torque Spec ▴' : 'View Torque Spec ▾';
+          if (willOpen) {
+            // Re-render inner HTML so unit toggle changes (FT-LBS / NM) stay synced
+            drawer.innerHTML = buildInlineSpecHtml(specItem);
+          }
+        });
+
+        card.appendChild(specBtn);
+        card.appendChild(drawer);
+      }
     }
 
     card.querySelector('[data-action="back"]')?.addEventListener('click', goBack);
