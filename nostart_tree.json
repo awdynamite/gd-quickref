@@ -33,7 +33,19 @@
       "test_note": "Listen for a single loud click (starter solenoid) vs. dead silence vs. normal cranking.",
       "options": [
         { "label": "No — Silence or single click", "next_id": "step-03-starter-signal" },
+        { "label": "Rapid clicking or cranks very slowly", "next_id": "res-weak-battery-load" },
         { "label": "Yes — Cranks normally, won't fire", "next_id": "step-04-fuel-prime" }
+      ]
+    },
+    "res-weak-battery-load": {
+      "id": "res-weak-battery-load",
+      "type": "result",
+      "title": "Weak Battery or Poor Cable Connection (Voltage Drop Under Load)",
+      "checks": [
+        "Rapid clicking = solenoid engaging then voltage collapsing. Battery is discharged, failing, or a cable connection is resistive.",
+        "Measure voltage AT the battery posts while cranking: below ~9.6V = battery cannot deliver. Charge and load-test; replace if it fails.",
+        "If post voltage holds but cranking is still slow, measure voltage drop across each cable/ground while cranking — more than ~0.5V drop on any single cable or ground strap means clean/replace that connection.",
+        "Clean and tighten both posts and the engine-to-chassis ground straps, then retry before condemning the starter."
       ]
     },
     "step-03-starter-signal": {
@@ -97,7 +109,7 @@
       "id": "step-05-spark-and-security",
       "type": "question",
       "question": "Are the green diagnostic test connectors under the dash unplugged, and is the security/key light off while cranking?",
-      "test_note": "06–07 GD models use an immobilizer key; flashing key icon blocks injector/spark enable.",
+      "test_note": "Immobilizer key: 05–07 STI and 06–07 WRX. A flashing key/security light while cranking blocks injector and spark enable.",
       "related_wiring_id": "wire-gd-ecu-main-relay",
       "options": [
         { "label": "Green plugs connected / Security light flashing", "next_id": "res-test-mode-or-immob" },
@@ -110,21 +122,41 @@
       "title": "Diagnostic Mode or Immobilizer Lockout",
       "checks": [
         "Unplug the green 2-pin test mode connectors under the driver's dash (if plugged in, fans cycle and relays click).",
-        "06–07 models: Try spare key; check immobilizer ring antenna around ignition cylinder."
+        "05–07 STI / 06–07 WRX: Try the spare key; check the immobilizer ring antenna around the ignition cylinder."
       ],
       "related_wiring_id": "wire-gd-ecu-main-relay"
     },
     "step-06-check-spark": {
       "id": "step-06-check-spark",
+      "type": "question",
+      "question": "Pull one coil pack, fit a spare plug or inline spark tester, ground it, and crank. Do you have spark?",
+      "test_note": "Also scan for codes first if you can — P0335 (crank sensor) / P0340 (cam sensor) point straight at the cause.",
+      "options": [
+        { "label": "No spark", "next_id": "res-no-spark-sensors" },
+        { "label": "Yes — good spark, still won't fire", "next_id": "res-spark-ok-fuel" }
+      ]
+    },
+    "res-no-spark-sensors": {
+      "id": "res-no-spark-sensors",
       "type": "result",
-      "title": "Verify Spark, Crank/Cam Sensors & Fuel Pressure",
+      "title": "No Spark — Crank/Cam Sensor, Main Relay, or ECU Power",
       "checks": [
-        "Scan for codes (P0335 crank sensor, P0340 cam sensor) — a dead crank sensor often causes no spark & no injector pulse.",
-        "Check Main Relay (brown/yellow relay) power to ECU and coil packs.",
-        "Pull a coil pack/plug or use an inline spark tester to confirm spark while cranking.",
-        "If plugs are soaking wet, clear flood mode: hold gas pedal 100% to the floor and crank for 5 seconds."
-      ],
-      "related_wiring_id": "wire-gd-crank-cam-sensors"
+        "Scan for P0335 (crank position sensor) and P0340 (cam position sensor). A dead crank sensor = no spark AND no injector pulse.",
+        "Inspect the crank sensor connector and wiring at the front of the engine (below the alternator) for damage, oil, or a backed-out pin.",
+        "Check the Main Relay (brown/yellow relay under the dash) — it powers the ECU and coil packs. Swap/test it.",
+        "Verify 12V at a coil pack connector with key ON; no power there points back to the Main Relay or its fuse."
+      ]
+    },
+    "res-spark-ok-fuel": {
+      "id": "res-spark-ok-fuel",
+      "type": "result",
+      "title": "Spark OK — Fuel Delivery or Flooded Engine",
+      "checks": [
+        "Hearing the pump prime does not prove pressure. Tee in a fuel pressure gauge: expect roughly 43 psi (3 bar) at prime, holding after key-off.",
+        "Pull one spark plug: soaking wet = flooded or leaking injector. Clear-flood: hold the gas pedal 100% to the floor and crank 5 seconds (cuts injector pulse).",
+        "Bone-dry plug with good pressure = injectors not firing — recheck crank sensor signal and injector power/grounds.",
+        "Check fuel age/quality if the car sat — stale fuel and a clogged in-tank filter sock mimic a dead pump."
+      ]
     }
   }
 }
