@@ -1,0 +1,130 @@
+{
+  "tree_id": "gd-nostart-v1",
+  "title": "02–07 Subaru GD No-Start Diagnostic Tree",
+  "start_node": "step-01-key-on",
+  "nodes": {
+    "step-01-key-on": {
+      "id": "step-01-key-on",
+      "type": "question",
+      "question": "Turn key to ON (do not crank). Do the dashboard warning lights turn on normally and brightly?",
+      "test_note": "If dim or dead, measure resting battery voltage across terminals (expect 12.4V–12.6V).",
+      "related_wiring_id": "wire-gd-battery-main-power",
+      "options": [
+        { "label": "No — Dead or very dim", "next_id": "res-check-battery-sbf" },
+        { "label": "Yes — Normal bright dash lights", "next_id": "step-02-crank-attempt" }
+      ]
+    },
+    "res-check-battery-sbf": {
+      "id": "res-check-battery-sbf",
+      "type": "result",
+      "title": "Check Battery, Terminals & Main Fuse (SBF-1/2)",
+      "checks": [
+        "Verify battery voltage is >12.4V (load test if under 12.0V during key ON).",
+        "Clean and tighten battery posts and inspect chassis/engine ground straps.",
+        "Inspect under-hood main slow-blow fuses (SBF-1 / SBF-2) for continuity."
+      ],
+      "related_spec_id": "torq-gd-engine-ground-terminal",
+      "related_wiring_id": "wire-gd-battery-main-power"
+    },
+    "step-02-crank-attempt": {
+      "id": "step-02-crank-attempt",
+      "type": "question",
+      "question": "Turn key to START (hold clutch down on MT, or in Park/Neutral on AT). Does the engine crank over?",
+      "test_note": "Listen for a single loud click (starter solenoid) vs. dead silence vs. normal cranking.",
+      "options": [
+        { "label": "No — Silence or single click", "next_id": "step-03-starter-signal" },
+        { "label": "Yes — Cranks normally, won't fire", "next_id": "step-04-fuel-prime" }
+      ]
+    },
+    "step-03-starter-signal": {
+      "id": "step-03-starter-signal",
+      "type": "question",
+      "question": "Do you get 12V on the small starter signal spade terminal when turning the key to START?",
+      "test_note": "Unplug the small spade connector on the starter and probe to chassis ground while a helper turns the key.",
+      "related_wiring_id": "wire-gd-starter-signal",
+      "options": [
+        { "label": "Yes — 12V is present", "next_id": "res-starter-or-ground" },
+        { "label": "No — 0V on signal wire", "next_id": "res-clutch-neutral-relay" }
+      ]
+    },
+    "res-starter-or-ground": {
+      "id": "res-starter-or-ground",
+      "type": "result",
+      "title": "Starter Motor / Solenoid or Engine Ground",
+      "checks": [
+        "12V is reaching the starter trigger, so the cabin interlock circuit is working.",
+        "Verify thick B+ cable on starter has constant 12V.",
+        "Check block-to-chassis ground straps for corrosion or loose bolts.",
+        "Tap starter lightly or bench-test solenoid; replace starter if dead."
+      ],
+      "related_spec_id": "torq-gd-engine-ground-terminal",
+      "related_wiring_id": "wire-gd-starter-signal"
+    },
+    "res-clutch-neutral-relay": {
+      "id": "res-clutch-neutral-relay",
+      "type": "result",
+      "title": "Clutch Switch / Neutral Safety / Starter Relay",
+      "checks": [
+        "MT: Check clutch interlock switch adjustment/continuity under the dash (rubber stopper pad often breaks).",
+        "AT: Try starting in Neutral (rules out shifter/inhibitor switch misalignment).",
+        "Check Starter Relay and ignition switch START output."
+      ],
+      "related_wiring_id": "wire-gd-clutch-interlock"
+    },
+    "step-04-fuel-prime": {
+      "id": "step-04-fuel-prime",
+      "type": "question",
+      "question": "Turn key OFF, then ON. Do you hear the fuel pump prime for ~2 seconds from the rear seat?",
+      "test_note": "Lift the rear seat bottom cushion or open the fuel filler cap to hear it clearly.",
+      "related_wiring_id": "wire-gd-fuel-pump-relay",
+      "options": [
+        { "label": "No — Silent (no prime)", "next_id": "res-fuel-pump-circuit" },
+        { "label": "Yes — Hear pump prime", "next_id": "step-05-spark-and-security" }
+      ]
+    },
+    "res-fuel-pump-circuit": {
+      "id": "res-fuel-pump-circuit",
+      "type": "result",
+      "title": "Fuel Pump Circuit (Relay / Controller / Pump)",
+      "checks": [
+        "Check fuel pump fuse in dash fuse box and swap/test the green Fuel Pump Relay under the dash.",
+        "Verify 12V at the rear seat bulkhead fuel pump connector during the 2-second key-ON prime.",
+        "If 12V is present at the pump connector with a good ground, the fuel pump is dead."
+      ],
+      "related_wiring_id": "wire-gd-fuel-pump-relay"
+    },
+    "step-05-spark-and-security": {
+      "id": "step-05-spark-and-security",
+      "type": "question",
+      "question": "Are the green diagnostic test connectors under the dash unplugged, and is the security/key light off while cranking?",
+      "test_note": "06–07 GD models use an immobilizer key; flashing key icon blocks injector/spark enable.",
+      "related_wiring_id": "wire-gd-ecu-main-relay",
+      "options": [
+        { "label": "Green plugs connected / Security light flashing", "next_id": "res-test-mode-or-immob" },
+        { "label": "Unplugged & Security normal", "next_id": "step-06-check-spark" }
+      ]
+    },
+    "res-test-mode-or-immob": {
+      "id": "res-test-mode-or-immob",
+      "type": "result",
+      "title": "Diagnostic Mode or Immobilizer Lockout",
+      "checks": [
+        "Unplug the green 2-pin test mode connectors under the driver's dash (if plugged in, fans cycle and relays click).",
+        "06–07 models: Try spare key; check immobilizer ring antenna around ignition cylinder."
+      ],
+      "related_wiring_id": "wire-gd-ecu-main-relay"
+    },
+    "step-06-check-spark": {
+      "id": "step-06-check-spark",
+      "type": "result",
+      "title": "Verify Spark, Crank/Cam Sensors & Fuel Pressure",
+      "checks": [
+        "Scan for codes (P0335 crank sensor, P0340 cam sensor) — a dead crank sensor often causes no spark & no injector pulse.",
+        "Check Main Relay (brown/yellow relay) power to ECU and coil packs.",
+        "Pull a coil pack/plug or use an inline spark tester to confirm spark while cranking.",
+        "If plugs are soaking wet, clear flood mode: hold gas pedal 100% to the floor and crank for 5 seconds."
+      ],
+      "related_wiring_id": "wire-gd-crank-cam-sensors"
+    }
+  }
+}
