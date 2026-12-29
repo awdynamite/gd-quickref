@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gd-quickref-v11';
+const CACHE_NAME = 'gd-quickref-v12';
 
 const ASSETS_TO_CACHE = [
   './',

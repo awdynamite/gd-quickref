@@ -174,32 +174,38 @@
       card.appendChild(ul);
     }
 
-    // Inline expandable torque/reference spec drawer
-    if (node.related_spec_id) {
-      const specItem = findSpecById(node.related_spec_id);
-      if (specItem) {
-        const specBtn = document.createElement('button');
-        specBtn.className = 'ns-link-btn';
-        specBtn.textContent = 'View Torque Spec ▾';
+    // Inline expandable related card drawers (supports array related_spec_ids and legacy single related_spec_id)
+    const specIds = Array.isArray(node.related_spec_ids)
+      ? node.related_spec_ids
+      : (node.related_spec_id ? [node.related_spec_id] : []);
 
-        const drawer = document.createElement('div');
-        drawer.hidden = true;
-        drawer.innerHTML = buildInlineSpecHtml(specItem);
+    specIds.forEach((specId) => {
+      const specItem = findSpecById(specId);
+      if (!specItem) return;
 
-        specBtn.addEventListener('click', () => {
-          const willOpen = drawer.hidden;
-          drawer.hidden = !willOpen;
-          specBtn.textContent = willOpen ? 'Hide Torque Spec ▴' : 'View Torque Spec ▾';
-          if (willOpen) {
-            // Re-render inner HTML so unit toggle changes (FT-LBS / NM) stay synced
-            drawer.innerHTML = buildInlineSpecHtml(specItem);
-          }
-        });
+      const specBtn = document.createElement('button');
+      specBtn.className = 'ns-link-btn';
+      specBtn.textContent = 'View Related Card ▾';
 
-        card.appendChild(specBtn);
-        card.appendChild(drawer);
-      }
-    }
+      const drawer = document.createElement('div');
+      drawer.hidden = true;
+      drawer.innerHTML = buildInlineSpecHtml(specItem);
+
+      specBtn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        specBtn.textContent = willOpen ? 'Hide Related Card ▴' : 'View Related Card ▾';
+        if (willOpen) {
+          // Re-render inner HTML so unit toggle changes (FT-LBS / NM) stay synced
+          drawer.innerHTML = buildInlineSpecHtml(specItem);
+        }
+      });
+
+      card.appendChild(specBtn);
+      card.appendChild(drawer);
+    });
+
+    // related_wiring_id values in the tree are reserved seeds for the v2 wire-trace feature. Intentionally not rendered yet — no wiring data file exists.
 
     card.querySelector('[data-action="back"]')?.addEventListener('click', goBack);
     card.querySelector('[data-action="reset"]')?.addEventListener('click', restart);

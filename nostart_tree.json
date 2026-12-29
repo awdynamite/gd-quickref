@@ -8,6 +8,9 @@
       "type": "question",
       "question": "Turn key to ON (do not crank). Do the dashboard warning lights turn on normally and brightly?",
       "test_note": "If dim or dead, measure resting battery voltage across terminals (expect 12.4V–12.6V).",
+      "related_spec_ids": [
+        "spec-gd-battery-voltage-and-gravity"
+      ],
       "related_wiring_id": "wire-gd-battery-main-power",
       "options": [
         { "label": "No — Dead or very dim", "next_id": "res-check-battery-sbf" },
@@ -23,7 +26,10 @@
         "Clean and tighten battery posts and inspect chassis/engine ground straps.",
         "Inspect under-hood main slow-blow fuses (SBF-1 / SBF-2) for continuity."
       ],
-      "related_spec_id": "torq-gd-engine-ground-terminal",
+      "related_spec_ids": [
+        "torq-gd-battery-terminals-and-holddown",
+        "torq-gd-engine-ground-terminal"
+      ],
       "related_wiring_id": "wire-gd-battery-main-power"
     },
     "step-02-crank-attempt": {
@@ -46,6 +52,10 @@
         "Measure voltage AT the battery posts while cranking: below ~9.6V = battery cannot deliver. Charge and load-test; replace if it fails.",
         "If post voltage holds but cranking is still slow, measure voltage drop across each cable/ground while cranking — more than ~0.5V drop on any single cable or ground strap means clean/replace that connection.",
         "Clean and tighten both posts and the engine-to-chassis ground straps, then retry before condemning the starter."
+      ],
+      "related_spec_ids": [
+        "torq-gd-battery-terminals-and-holddown",
+        "spec-gd-ground-continuity-strap-flex-and-shielding"
       ]
     },
     "step-03-starter-signal": {
@@ -69,7 +79,10 @@
         "Check block-to-chassis ground straps for corrosion or loose bolts.",
         "Tap starter lightly or bench-test solenoid; replace starter if dead."
       ],
-      "related_spec_id": "torq-gd-engine-ground-terminal",
+      "related_spec_ids": [
+        "torq-gd-alternator-and-starter-motor-bolts",
+        "torq-gd-engine-to-chassis-ground-straps"
+      ],
       "related_wiring_id": "wire-gd-starter-signal"
     },
     "res-clutch-neutral-relay": {
@@ -80,6 +93,10 @@
         "MT: Check clutch interlock switch adjustment/continuity under the dash (rubber stopper pad often breaks).",
         "AT: Try starting in Neutral (rules out shifter/inhibitor switch misalignment).",
         "Check Starter Relay and ignition switch START output."
+      ],
+      "related_spec_ids": [
+        "spec-gd-clutch-switch-continuity",
+        "spec-gd-ignition-switch-continuity"
       ],
       "related_wiring_id": "wire-gd-clutch-interlock"
     },
@@ -103,6 +120,10 @@
         "Verify 12V at the rear seat bulkhead fuel pump connector during the 2-second key-ON prime.",
         "If 12V is present at the pump connector with a good ground, the fuel pump is dead."
       ],
+      "related_spec_ids": [
+        "spec-gd-fuel-pump-capacity",
+        "torq-gd-fuel-pump-assembly-nuts"
+      ],
       "related_wiring_id": "wire-gd-fuel-pump-relay"
     },
     "step-05-spark-and-security": {
@@ -124,6 +145,9 @@
         "Unplug the green 2-pin test mode connectors under the driver's dash (if plugged in, fans cycle and relays click).",
         "05–07 STI / 06–07 WRX: Try the spare key; check the immobilizer ring antenna around the ignition cylinder."
       ],
+      "related_spec_ids": [
+        "spec-gd-transponder-signal-fob-range-and-switch-ground"
+      ],
       "related_wiring_id": "wire-gd-ecu-main-relay"
     },
     "step-06-check-spark": {
@@ -131,6 +155,9 @@
       "type": "question",
       "question": "Pull one coil pack, fit a spare plug or inline spark tester, ground it, and crank. Do you have spark?",
       "test_note": "Also scan for codes first if you can — P0335 (crank sensor) / P0340 (cam sensor) point straight at the cause.",
+      "related_spec_ids": [
+        "spec-gd-spark-plug-gap"
+      ],
       "options": [
         { "label": "No spark", "next_id": "res-no-spark-sensors" },
         { "label": "Yes — good spark, still won't fire", "next_id": "res-spark-ok-fuel" }
@@ -145,6 +172,9 @@
         "Inspect the crank sensor connector and wiring at the front of the engine (below the alternator) for damage, oil, or a backed-out pin.",
         "Check the Main Relay (brown/yellow relay under the dash) — it powers the ECU and coil packs. Swap/test it.",
         "Verify 12V at a coil pack connector with key ON; no power there points back to the Main Relay or its fuse."
+      ],
+      "related_spec_ids": [
+        "torq-gd-crankshaft-position-sensor"
       ]
     },
     "res-spark-ok-fuel": {
@@ -156,6 +186,10 @@
         "Pull one spark plug: soaking wet = flooded or leaking injector. Clear-flood: hold the gas pedal 100% to the floor and crank 5 seconds (cuts injector pulse).",
         "Bone-dry plug with good pressure = injectors not firing — recheck crank sensor signal and injector power/grounds.",
         "Check fuel age/quality if the car sat — stale fuel and a clogged in-tank filter sock mimic a dead pump."
+      ],
+      "related_spec_ids": [
+        "spec-gd-fuel-pump-capacity",
+        "spec-gd-spark-plug-gap"
       ]
     }
   }
