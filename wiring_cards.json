@@ -288,7 +288,8 @@
         "connector": "B59",
         "location_zone": "Under dash, behind left side"
       }
-    ]
+    ],
+    "system": "starting/charging"
   },
   "wire-gd-battery-main-power": {
     "id": "wire-gd-battery-main-power",
@@ -541,7 +542,8 @@
         "connector": "M/B / F36 pin 2",
         "location_zone": "Under-hood Main Fuse Box"
       }
-    ]
+    ],
+    "system": "starting/charging"
   },
   "wire-gd-clutch-interlock": {
     "id": "wire-gd-clutch-interlock",
@@ -679,7 +681,8 @@
         "connector": "B105",
         "location_zone": "Under dash, Relay Block (black)"
       }
-    ]
+    ],
+    "system": "starting/charging"
   },
   "wire-gd-fuel-pump-relay": {
     "id": "wire-gd-fuel-pump-relay",
@@ -925,7 +928,8 @@
         "connector": "FB-20",
         "location_zone": "Cabin Fuse & Relay Box (F/B)"
       }
-    ]
+    ],
+    "system": "fuel"
   },
   "wire-gd-ecu-main-relay": {
     "id": "wire-gd-ecu-main-relay",
@@ -1062,7 +1066,8 @@
         "connector": "M/B / F44 pin 2",
         "location_zone": "Under-hood Main Fuse Box"
       }
-    ]
+    ],
+    "system": "engine management"
   },
   "wire-gd-crank-cam-sensors": {
     "id": "wire-gd-crank-cam-sensors",
@@ -1242,7 +1247,8 @@
       }
     ],
     "splices": [],
-    "fuses_relays": []
+    "fuses_relays": [],
+    "system": "engine management"
   },
   "wire-gd-charging-system": {
     "id": "wire-gd-charging-system",
@@ -1389,7 +1395,8 @@
         "connector": "M/B",
         "location_zone": "Under-hood Main Fuse Box"
       }
-    ]
+    ],
+    "system": "starting/charging"
   },
   "wire-gd-radiator-fan-turbo": {
     "id": "wire-gd-radiator-fan-turbo",
@@ -1509,7 +1516,8 @@
         "connector": "M/B",
         "location_zone": "Under-hood Main Fuse Box"
       }
-    ]
+    ],
+    "system": "cooling"
   },
   "wire-gd-radiator-fan-na": {
     "id": "wire-gd-radiator-fan-na",
@@ -1612,7 +1620,8 @@
         "connector": "M/B",
         "location_zone": "Under-hood Main Fuse Box"
       }
-    ]
+    ],
+    "system": "cooling"
   },
   "wire-gd-maf-o2-af-sensors": {
     "id": "wire-gd-maf-o2-af-sensors",
@@ -1932,7 +1941,8 @@
         "connector": "B47",
         "location_zone": "Under dash, brown 6-pin relay"
       }
-    ]
+    ],
+    "system": "engine management"
   },
   "wire-gd-ignition-coils-turbo": {
     "id": "wire-gd-ignition-coils-turbo",
@@ -2136,7 +2146,8 @@
         "connector": "FB-20",
         "location_zone": "Cabin Fuse & Relay Box (F/B)"
       }
-    ]
+    ],
+    "system": "engine management"
   },
   "wire-gd-fuel-injectors-turbo": {
     "id": "wire-gd-fuel-injectors-turbo",
@@ -2331,7 +2342,8 @@
         "connector": "B47",
         "location_zone": "Under dash, brown 6-pin relay"
       }
-    ]
+    ],
+    "system": "fuel"
   },
   "wire-gd-headlights": {
     "id": "wire-gd-headlights",
@@ -2585,7 +2597,8 @@
         "connector": "B102",
         "location_zone": "Under dash"
       }
-    ]
+    ],
+    "system": "lighting"
   },
   "wire-gd-front-fog-lights": {
     "id": "wire-gd-front-fog-lights",
@@ -2773,7 +2786,8 @@
         "connector": "FB-31",
         "location_zone": "Cabin Fuse & Relay Box (F/B)"
       }
-    ]
+    ],
+    "system": "lighting"
   },
   "wire-gd-backup-lights": {
     "id": "wire-gd-backup-lights",
@@ -2950,7 +2964,8 @@
         "connector": "FB-16",
         "location_zone": "Cabin Fuse & Relay Box (F/B)"
       }
-    ]
+    ],
+    "system": "lighting"
   },
   "wire-gd-tgv-iacv-turbo": {
     "id": "wire-gd-tgv-iacv-turbo",
