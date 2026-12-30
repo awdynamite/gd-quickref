@@ -3,8 +3,13 @@
     "id": "wire-gd-starter-signal",
     "circuit": "Starter signal",
     "source_page": 69,
-    "alternate_source_pages": [80, 125, 126, 136],
-    "note": "MT path shown. AT models: the inhibitor switch (P/N) takes the clutch switch's place in this route — same relay block path, ground side controlled by shifter position.",
+    "alternate_source_pages": [
+      80,
+      125,
+      126,
+      136
+    ],
+    "note": "MT path shown. AT models: the inhibitor switch (P/N) takes the clutch switch's place in this route \u2014 same relay block path, ground side controlled by shifter position.",
     "notes": "MT path shown in primary trace. AT path uses Inhibitor Switch (T7/T3/B12) instead of Starter Interlock Relay (B105) and Clutch Switch (B106). On models without security, Short Connector B59 bridges pins 2 (BY) and 6 (WR) directly to bypass the Interrupt Relay.",
     "trace": [
       {
@@ -20,7 +25,7 @@
         "pin": 2,
         "wire_color_code": "WB",
         "wire_color": "White/Black",
-        "location_zone": "Under dash, behind left side — Interrupt Relay (with security) or Short Connector (without security)",
+        "location_zone": "Under dash, behind left side \u2014 Interrupt Relay (with security) or Short Connector (without security)",
         "expected": "12V only with key in START"
       },
       {
@@ -28,7 +33,7 @@
         "pin": 6,
         "wire_color_code": "WR",
         "wire_color": "White/Red",
-        "location_zone": "Under dash, behind left side — Interrupt Relay output (BY on Short Connector w/o security)",
+        "location_zone": "Under dash, behind left side \u2014 Interrupt Relay output (BY on Short Connector w/o security)",
         "expected": "12V in START when security is disarmed"
       },
       {
@@ -36,7 +41,7 @@
         "pin": 37,
         "wire_color_code": "WR",
         "wire_color": "White/Red",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) switch input",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay (MT) switch input",
         "expected": "12V in START (branches to relay coil pin 34)"
       },
       {
@@ -44,7 +49,7 @@
         "pin": 34,
         "wire_color_code": "WR",
         "wire_color": "White/Red",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) coil (+)",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay (MT) coil (+)",
         "expected": "12V in START"
       },
       {
@@ -52,7 +57,7 @@
         "pin": 36,
         "wire_color_code": "GY",
         "wire_color": "Green/Yellow",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) coil (-) to Clutch Switch",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay (MT) coil (-) to Clutch Switch",
         "expected": "0V (ground) when clutch pedal is depressed"
       },
       {
@@ -60,7 +65,7 @@
         "pin": 2,
         "wire_color_code": "GY",
         "wire_color": "Green/Yellow",
-        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT)",
+        "location_zone": "Clutch pedal bracket, under dash \u2014 Clutch Switch (MT)",
         "expected": "0V (ground) with clutch pressed; 12V open in START"
       },
       {
@@ -68,7 +73,7 @@
         "pin": 1,
         "wire_color_code": "B",
         "wire_color": "Black",
-        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) ground side",
+        "location_zone": "Clutch pedal bracket, under dash \u2014 Clutch Switch (MT) ground side",
         "expected": "Continuity to body ground (GB-5 via GND-01)"
       },
       {
@@ -76,7 +81,7 @@
         "pin": 38,
         "wire_color_code": "Y",
         "wire_color": "Yellow",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) output",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay (MT) output",
         "expected": "12V in START with clutch depressed"
       },
       {
@@ -84,7 +89,7 @@
         "pin": 1,
         "wire_color_code": "Y",
         "wire_color": "Yellow",
-        "location_zone": "Engine bay, top/rear of starter motor — solenoid signal spade terminal",
+        "location_zone": "Engine bay, top/rear of starter motor \u2014 solenoid signal spade terminal",
         "expected": "12V in START with clutch depressed (or P/N on AT)"
       }
     ],
@@ -96,12 +101,37 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "W", "function": "Battery (+B) input", "expected": "12V constant" },
-          { "pin": 2, "wire_color_code": "Y", "function": "ACC output", "expected": "12V in ACC / ON" },
-          { "pin": 3, "wire_color_code": "WB", "function": "ST (Starter) output", "expected": "12V in START" },
-          { "pin": 4, "wire_color_code": "G", "function": "IG (Ignition) output", "expected": "12V in ON / START" }
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "Battery (+B) input",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "Y",
+            "function": "ACC output",
+            "expected": "12V in ACC / ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WB",
+            "function": "ST (Starter) output",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "G",
+            "function": "IG (Ignition) output",
+            "expected": "12V in ON / START"
+          }
         ]
       },
       {
@@ -111,30 +141,86 @@
         "columns": 3,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 4, 6],
+        "populated_pins": [
+          1,
+          2,
+          4,
+          6
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "WB", "function": "Interrupt relay coil (+)", "expected": "12V in START" },
-          { "pin": 2, "wire_color_code": "WB", "function": "Interrupt relay switch input (w/ security) / BY (w/o security)", "expected": "12V in START" },
-          { "pin": 4, "wire_color_code": "RB", "function": "Security control module trigger", "expected": "Ground when disarmed" },
-          { "pin": 6, "wire_color_code": "WR", "function": "Output to Starter Interlock Relay / Inhibitor Switch (BY w/o security)", "expected": "12V in START" }
+          {
+            "pin": 1,
+            "wire_color_code": "WB",
+            "function": "Interrupt relay coil (+)",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "WB",
+            "function": "Interrupt relay switch input (w/ security) / BY (w/o security)",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "RB",
+            "function": "Security control module trigger",
+            "expected": "Ground when disarmed"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "WR",
+            "function": "Output to Starter Interlock Relay / Inhibitor Switch (BY w/o security)",
+            "expected": "12V in START"
+          }
         ]
       },
       {
         "id": "B105",
         "color": "Black",
         "pin_layout": [
-          [34, 36],
-          [37, 38]
+          [
+            34,
+            36
+          ],
+          [
+            37,
+            38
+          ]
         ],
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [34, 36, 37, 38],
+        "populated_pins": [
+          34,
+          36,
+          37,
+          38
+        ],
         "note": "Part of the shared under-dash Relay Block (black). Explicit Starter Interlock Relay cavity layout (pins 34, 36, 37, 38).",
         "pins": [
-          { "pin": 34, "wire_color_code": "WR", "function": "Relay coil (+)", "expected": "12V in START" },
-          { "pin": 36, "wire_color_code": "GY", "function": "Relay coil (-) to Clutch Switch", "expected": "0V (ground) w/ clutch pressed" },
-          { "pin": 37, "wire_color_code": "WR", "function": "Relay switch input", "expected": "12V in START" },
-          { "pin": 38, "wire_color_code": "Y", "function": "Relay switch output to Starter B14", "expected": "12V in START w/ clutch pressed" }
+          {
+            "pin": 34,
+            "wire_color_code": "WR",
+            "function": "Relay coil (+)",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 36,
+            "wire_color_code": "GY",
+            "function": "Relay coil (-) to Clutch Switch",
+            "expected": "0V (ground) w/ clutch pressed"
+          },
+          {
+            "pin": 37,
+            "wire_color_code": "WR",
+            "function": "Relay switch input",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 38,
+            "wire_color_code": "Y",
+            "function": "Relay switch output to Starter B14",
+            "expected": "12V in START w/ clutch pressed"
+          }
         ]
       },
       {
@@ -144,10 +230,23 @@
         "columns": 1,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2],
+        "populated_pins": [
+          1,
+          2
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "B", "function": "Ground return to GB-5", "expected": "0V / continuity to ground" },
-          { "pin": 2, "wire_color_code": "GY", "function": "From Starter Interlock Relay coil (-)", "expected": "0V w/ clutch pressed" }
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Ground return to GB-5",
+            "expected": "0V / continuity to ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GY",
+            "function": "From Starter Interlock Relay coil (-)",
+            "expected": "0V w/ clutch pressed"
+          }
         ]
       },
       {
@@ -157,26 +256,50 @@
         "columns": 1,
         "latch_position": "side",
         "view_side_default": "terminal_side",
-        "populated_pins": [1],
+        "populated_pins": [
+          1
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "Y", "function": "Starter solenoid trigger spade", "expected": "12V in START" }
+          {
+            "pin": 1,
+            "wire_color_code": "Y",
+            "function": "Starter solenoid trigger spade",
+            "expected": "12V in START"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GB-5", "location_zone": "Body ground (GND-01)", "source_page": 22 }
+      {
+        "id": "GB-5",
+        "location_zone": "Body ground (GND-01)",
+        "source_page": 22
+      }
     ],
     "splices": [],
     "fuses_relays": [
-      { "name": "Starter Interlock Relay (MT)", "connector": "B105", "location_zone": "Under dash Relay Block (black)" },
-      { "name": "Interrupt Relay (w/ Security)", "connector": "B59", "location_zone": "Under dash, behind left side" }
+      {
+        "name": "Starter Interlock Relay (MT)",
+        "connector": "B105",
+        "location_zone": "Under dash Relay Block (black)"
+      },
+      {
+        "name": "Interrupt Relay (w/ Security)",
+        "connector": "B59",
+        "location_zone": "Under dash, behind left side"
+      }
     ]
   },
   "wire-gd-battery-main-power": {
     "id": "wire-gd-battery-main-power",
     "circuit": "Battery / SBF Main Power",
     "source_page": 16,
-    "alternate_source_pages": [17, 19, 130, 136],
+    "alternate_source_pages": [
+      17,
+      19,
+      130,
+      136
+    ],
     "notes": "Main battery (+) feeds SBF-1 (80A) in the under-hood Main Fuse Box (M/B), which distributes constant 12V to SBF-2 (50A), SBF-3 (50A), SBF-4 (50A), SBF-5 (30A), and SBF-6 (30A). SBF-4 feeds the ignition switch (B72 pin 1) via F38/F46/B108.",
     "trace": [
       {
@@ -184,15 +307,15 @@
         "pin": 1,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "Engine bay, passenger/driver front corner — Battery positive post",
-        "expected": "12.4V–12.6V constant (resting); >9.6V cranking"
+        "location_zone": "Engine bay, passenger/driver front corner \u2014 Battery positive post",
+        "expected": "12.4V\u201312.6V constant (resting); >9.6V cranking"
       },
       {
         "connector": "M/B-SBF1",
         "pin": 1,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) — SBF-1 (80A) slow-blow fuse",
+        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) \u2014 SBF-1 (80A) slow-blow fuse",
         "expected": "12V constant on both sides of fuse"
       },
       {
@@ -200,7 +323,7 @@
         "pin": 1,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) — SBF-4 (50A) output to cabin",
+        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) \u2014 SBF-4 (50A) output to cabin",
         "expected": "12V constant"
       },
       {
@@ -224,7 +347,7 @@
         "pin": 1,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "Steering column — Ignition switch (+B input)",
+        "location_zone": "Steering column \u2014 Ignition switch (+B input)",
         "expected": "12V constant"
       }
     ],
@@ -236,10 +359,23 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [2, 4],
+        "populated_pins": [
+          2,
+          4
+        ],
         "pins": [
-          { "pin": 2, "wire_color_code": "W", "function": "30A SBF Holder feed to M/B", "expected": "12V constant" },
-          { "pin": 4, "wire_color_code": "WR", "function": "SBF-8 (ABS control module) feed", "expected": "12V constant" }
+          {
+            "pin": 2,
+            "wire_color_code": "W",
+            "function": "30A SBF Holder feed to M/B",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "WR",
+            "function": "SBF-8 (ABS control module) feed",
+            "expected": "12V constant"
+          }
         ]
       },
       {
@@ -249,11 +385,30 @@
         "columns": 3,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3],
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "L", "function": "SBF-2 (50A) output (MB-11, Rear 12V acc)", "expected": "12V constant" },
-          { "pin": 2, "wire_color_code": "BW", "function": "SBF-6 (30A) output (MB-12, Power window breaker)", "expected": "12V constant" },
-          { "pin": 3, "wire_color_code": "R", "function": "SBF-3 (50A) output (MB-10 / F/B)", "expected": "12V constant" }
+          {
+            "pin": 1,
+            "wire_color_code": "L",
+            "function": "SBF-2 (50A) output (MB-11, Rear 12V acc)",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BW",
+            "function": "SBF-6 (30A) output (MB-12, Power window breaker)",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "R",
+            "function": "SBF-3 (50A) output (MB-10 / F/B)",
+            "expected": "12V constant"
+          }
         ]
       },
       {
@@ -263,9 +418,16 @@
         "columns": 1,
         "latch_position": "side",
         "view_side_default": "terminal_side",
-        "populated_pins": [1],
+        "populated_pins": [
+          1
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "W", "function": "SBF-4 (50A) main output to Ignition Switch (B72)", "expected": "12V constant" }
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "SBF-4 (50A) main output to Ignition Switch (B72)",
+            "expected": "12V constant"
+          }
         ]
       },
       {
@@ -275,10 +437,23 @@
         "columns": 1,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2],
+        "populated_pins": [
+          1,
+          2
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "W", "function": "Alternate main feed", "expected": "12V constant" },
-          { "pin": 2, "wire_color_code": "W", "function": "Main feed to B108 / Ignition Switch B72", "expected": "12V constant" }
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "Alternate main feed",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "W",
+            "function": "Main feed to B108 / Ignition Switch B72",
+            "expected": "12V constant"
+          }
         ]
       },
       {
@@ -288,34 +463,96 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "W", "function": "Battery (+B) input", "expected": "12V constant" },
-          { "pin": 2, "wire_color_code": "Y", "function": "ACC output", "expected": "12V in ACC / ON" },
-          { "pin": 3, "wire_color_code": "WB", "function": "ST (Starter) output", "expected": "12V in START" },
-          { "pin": 4, "wire_color_code": "G", "function": "IG (Ignition) output", "expected": "12V in ON / START" }
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "Battery (+B) input",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "Y",
+            "function": "ACC output",
+            "expected": "12V in ACC / ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WB",
+            "function": "ST (Starter) output",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "G",
+            "function": "IG (Ignition) output",
+            "expected": "12V in ON / START"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GB-1", "location_zone": "Front body ground (GND-01)", "source_page": 22 },
-      { "id": "GB-2", "location_zone": "Front body ground (GND-01)", "source_page": 22 }
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      },
+      {
+        "id": "GB-2",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      }
     ],
     "splices": [],
     "fuses_relays": [
-      { "name": "SBF-1 (80A)", "connector": "M/B", "location_zone": "Under-hood Main Fuse Box" },
-      { "name": "SBF-2 (50A)", "connector": "M/B / F36 pin 1", "location_zone": "Under-hood Main Fuse Box" },
-      { "name": "SBF-3 (50A)", "connector": "M/B / F36 pin 3", "location_zone": "Under-hood Main Fuse Box" },
-      { "name": "SBF-4 (50A)", "connector": "M/B / F38", "location_zone": "Under-hood Main Fuse Box" },
-      { "name": "SBF-5 (30A)", "connector": "M/B / F68", "location_zone": "Under-hood Main Fuse Box" },
-      { "name": "SBF-6 (30A)", "connector": "M/B / F36 pin 2", "location_zone": "Under-hood Main Fuse Box" }
+      {
+        "name": "SBF-1 (80A)",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SBF-2 (50A)",
+        "connector": "M/B / F36 pin 1",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SBF-3 (50A)",
+        "connector": "M/B / F36 pin 3",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SBF-4 (50A)",
+        "connector": "M/B / F38",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SBF-5 (30A)",
+        "connector": "M/B / F68",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SBF-6 (30A)",
+        "connector": "M/B / F36 pin 2",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
     ]
   },
   "wire-gd-clutch-interlock": {
     "id": "wire-gd-clutch-interlock",
     "circuit": "Clutch Interlock (MT)",
     "source_page": 69,
-    "alternate_source_pages": [22, 80, 125, 136],
+    "alternate_source_pages": [
+      22,
+      80,
+      125,
+      136
+    ],
     "notes": "MT vehicles only. When the clutch pedal is depressed, B106 closes to ground (GB-5), energizing the Starter Interlock Relay coil in B105 (pins 34 & 36). Do not confuse B106 (Natural, starter interlock) with B107 (Blue, cruise control cancel switch).",
     "trace": [
       {
@@ -323,7 +560,7 @@
         "pin": 34,
         "wire_color_code": "WR",
         "wire_color": "White/Red",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay coil (+)",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay coil (+)",
         "expected": "12V in START"
       },
       {
@@ -331,7 +568,7 @@
         "pin": 36,
         "wire_color_code": "GY",
         "wire_color": "Green/Yellow",
-        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay coil (-)",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Starter Interlock Relay coil (-)",
         "expected": "0V (ground) with clutch pressed; ~12V open in START"
       },
       {
@@ -339,7 +576,7 @@
         "pin": 2,
         "wire_color_code": "GY",
         "wire_color": "Green/Yellow",
-        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) input",
+        "location_zone": "Clutch pedal bracket, under dash \u2014 Clutch Switch (MT) input",
         "expected": "0V (ground) with clutch pedal fully depressed"
       },
       {
@@ -347,7 +584,7 @@
         "pin": 1,
         "wire_color_code": "B",
         "wire_color": "Black",
-        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) ground side",
+        "location_zone": "Clutch pedal bracket, under dash \u2014 Clutch Switch (MT) ground side",
         "expected": "Continuity to body ground (GB-5)"
       }
     ],
@@ -359,44 +596,101 @@
         "columns": 1,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2],
+        "populated_pins": [
+          1,
+          2
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "B", "function": "Ground return to GB-5", "expected": "0V / continuity to chassis ground" },
-          { "pin": 2, "wire_color_code": "GY", "function": "Ground trigger from Starter Interlock Relay pin 36", "expected": "0V w/ clutch pressed" }
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Ground return to GB-5",
+            "expected": "0V / continuity to chassis ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GY",
+            "function": "Ground trigger from Starter Interlock Relay pin 36",
+            "expected": "0V w/ clutch pressed"
+          }
         ]
       },
       {
         "id": "B105",
         "color": "Black",
         "pin_layout": [
-          [34, 36],
-          [37, 38]
+          [
+            34,
+            36
+          ],
+          [
+            37,
+            38
+          ]
         ],
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [34, 36, 37, 38],
+        "populated_pins": [
+          34,
+          36,
+          37,
+          38
+        ],
         "note": "Shared under-dash Relay Block (black). Explicit Starter Interlock Relay cavity layout (pins 34, 36, 37, 38).",
         "pins": [
-          { "pin": 34, "wire_color_code": "WR", "function": "Coil (+)", "expected": "12V in START" },
-          { "pin": 36, "wire_color_code": "GY", "function": "Coil (-) to Clutch Switch B106 pin 2", "expected": "0V w/ clutch pressed" },
-          { "pin": 37, "wire_color_code": "WR", "function": "Switch input", "expected": "12V in START" },
-          { "pin": 38, "wire_color_code": "Y", "function": "Switch output to Starter B14", "expected": "12V in START w/ clutch pressed" }
+          {
+            "pin": 34,
+            "wire_color_code": "WR",
+            "function": "Coil (+)",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 36,
+            "wire_color_code": "GY",
+            "function": "Coil (-) to Clutch Switch B106 pin 2",
+            "expected": "0V w/ clutch pressed"
+          },
+          {
+            "pin": 37,
+            "wire_color_code": "WR",
+            "function": "Switch input",
+            "expected": "12V in START"
+          },
+          {
+            "pin": 38,
+            "wire_color_code": "Y",
+            "function": "Switch output to Starter B14",
+            "expected": "12V in START w/ clutch pressed"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GB-5", "location_zone": "Body ground (GND-01)", "source_page": 22 }
+      {
+        "id": "GB-5",
+        "location_zone": "Body ground (GND-01)",
+        "source_page": 22
+      }
     ],
     "splices": [],
     "fuses_relays": [
-      { "name": "Starter Interlock Relay (MT)", "connector": "B105", "location_zone": "Under dash, Relay Block (black)" }
+      {
+        "name": "Starter Interlock Relay (MT)",
+        "connector": "B105",
+        "location_zone": "Under dash, Relay Block (black)"
+      }
     ]
   },
   "wire-gd-fuel-pump-relay": {
     "id": "wire-gd-fuel-pump-relay",
     "circuit": "Fuel Pump Relay",
     "source_page": 67,
-    "alternate_source_pages": [23, 78, 136, 150],
+    "alternate_source_pages": [
+      23,
+      78,
+      136,
+      150
+    ],
     "notes": "Turbo models route B46 pin 4 (BY) through the Fuel Pump Controller (R122) in the rear before feeding the pump. Non-Turbo models feed the pump directly from B46 pin 4 via R1/B97 -> R46/R67 -> R58 pin 1.",
     "trace": [
       {
@@ -404,7 +698,7 @@
         "pin": 1,
         "wire_color_code": "GR",
         "wire_color": "Green/Red",
-        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) coil (+)",
+        "location_zone": "Under dash, Relay Block \u2014 Fuel Pump Relay (green) coil (+)",
         "expected": "12V with key ON (from F/B Fuse No. 11 / FB-20)"
       },
       {
@@ -412,7 +706,7 @@
         "pin": 2,
         "wire_color_code": "LR",
         "wire_color": "Blue/Red",
-        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) switch (+B input)",
+        "location_zone": "Under dash, Relay Block \u2014 Fuel Pump Relay (green) switch (+B input)",
         "expected": "12V constant (from Main Relay)"
       },
       {
@@ -420,7 +714,7 @@
         "pin": 3,
         "wire_color_code": "B",
         "wire_color": "Black",
-        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) coil (-)",
+        "location_zone": "Under dash, Relay Block \u2014 Fuel Pump Relay (green) coil (-)",
         "expected": "0V (ground) via GB-4 (GND-02) on Turbo models"
       },
       {
@@ -428,7 +722,7 @@
         "pin": 4,
         "wire_color_code": "BY",
         "wire_color": "Black/Yellow",
-        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) output",
+        "location_zone": "Under dash, Relay Block \u2014 Fuel Pump Relay (green) output",
         "expected": "12V for ~2 sec on key ON prime, and while cranking/running"
       },
       {
@@ -444,7 +738,7 @@
         "pin": 10,
         "wire_color_code": "BY",
         "wire_color": "Black/Yellow",
-        "location_zone": "Rear quarter / luggage area — Fuel Pump Controller (Turbo only) power input",
+        "location_zone": "Rear quarter / luggage area \u2014 Fuel Pump Controller (Turbo only) power input",
         "expected": "12V during prime / cranking"
       },
       {
@@ -452,7 +746,7 @@
         "pin": 1,
         "wire_color_code": "BR",
         "wire_color": "Black/Red",
-        "location_zone": "Under rear seat access panel — Fuel Pump Assembly connector (+)",
+        "location_zone": "Under rear seat access panel \u2014 Fuel Pump Assembly connector (+)",
         "expected": "12V (modulated on Turbo via R122 pin 7 BOr -> R46 pin 1)"
       }
     ],
@@ -464,12 +758,37 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "GR", "function": "Coil (+) from F/B Fuse No. 11 (IG)", "expected": "12V key ON" },
-          { "pin": 2, "wire_color_code": "LR", "function": "Switch (+B) input from Main Relay", "expected": "12V when Main Relay energized" },
-          { "pin": 3, "wire_color_code": "B", "function": "Coil (-) to ground GB-4 (Turbo)", "expected": "0V / ground" },
-          { "pin": 4, "wire_color_code": "BY", "function": "Output to Fuel Pump Controller / Pump", "expected": "12V prime & cranking" }
+          {
+            "pin": 1,
+            "wire_color_code": "GR",
+            "function": "Coil (+) from F/B Fuse No. 11 (IG)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LR",
+            "function": "Switch (+B) input from Main Relay",
+            "expected": "12V when Main Relay energized"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "B",
+            "function": "Coil (-) to ground GB-4 (Turbo)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "BY",
+            "function": "Output to Fuel Pump Controller / Pump",
+            "expected": "12V prime & cranking"
+          }
         ]
       },
       {
@@ -479,15 +798,52 @@
         "columns": 5,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [5, 6, 7, 8, 9, 10],
+        "populated_pins": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
         "note": "Turbo models only. Controls pump duty cycle.",
         "pins": [
-          { "pin": 5, "wire_color_code": "B", "function": "Ground (GB-7 via GND-03)", "expected": "0V / ground" },
-          { "pin": 6, "wire_color_code": "BW", "function": "Fuel pump (-) return from R46 pin 2", "expected": "Switched ground" },
-          { "pin": 7, "wire_color_code": "BOr", "function": "Fuel pump (+) output to R46 pin 1", "expected": "12V PWM during prime/run" },
-          { "pin": 8, "wire_color_code": "VW", "function": "Diagnostic/control signal from ECM", "expected": "ECM signal" },
-          { "pin": 9, "wire_color_code": "LgR", "function": "Control signal from ECM", "expected": "ECM signal" },
-          { "pin": 10, "wire_color_code": "BY", "function": "Power input from Fuel Pump Relay B46 pin 4", "expected": "12V prime & cranking" }
+          {
+            "pin": 5,
+            "wire_color_code": "B",
+            "function": "Ground (GB-7 via GND-03)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "BW",
+            "function": "Fuel pump (-) return from R46 pin 2",
+            "expected": "Switched ground"
+          },
+          {
+            "pin": 7,
+            "wire_color_code": "BOr",
+            "function": "Fuel pump (+) output to R46 pin 1",
+            "expected": "12V PWM during prime/run"
+          },
+          {
+            "pin": 8,
+            "wire_color_code": "VW",
+            "function": "Diagnostic/control signal from ECM",
+            "expected": "ECM signal"
+          },
+          {
+            "pin": 9,
+            "wire_color_code": "LgR",
+            "function": "Control signal from ECM",
+            "expected": "ECM signal"
+          },
+          {
+            "pin": 10,
+            "wire_color_code": "BY",
+            "function": "Power input from Fuel Pump Relay B46 pin 4",
+            "expected": "12V prime & cranking"
+          }
         ]
       },
       {
@@ -497,32 +853,89 @@
         "columns": 3,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4, 5, 6],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "BR", "function": "Fuel pump motor (+)", "expected": "12V prime / run" },
-          { "pin": 2, "wire_color_code": "RY", "function": "Fuel level sender signal", "expected": "Variable resistance" },
-          { "pin": 3, "wire_color_code": "L", "function": "Fuel level sender ground/return", "expected": "Low ohms to ground" },
-          { "pin": 4, "wire_color_code": "B", "function": "Fuel pump motor ground", "expected": "0V / ground" },
-          { "pin": 5, "wire_color_code": "BY", "function": "Fuel temperature sensor signal", "expected": "Thermistor resistance" },
-          { "pin": 6, "wire_color_code": "LB", "function": "Fuel temperature sensor return", "expected": "ECM sensor ground" }
+          {
+            "pin": 1,
+            "wire_color_code": "BR",
+            "function": "Fuel pump motor (+)",
+            "expected": "12V prime / run"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "RY",
+            "function": "Fuel level sender signal",
+            "expected": "Variable resistance"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "L",
+            "function": "Fuel level sender ground/return",
+            "expected": "Low ohms to ground"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "B",
+            "function": "Fuel pump motor ground",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "BY",
+            "function": "Fuel temperature sensor signal",
+            "expected": "Thermistor resistance"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "LB",
+            "function": "Fuel temperature sensor return",
+            "expected": "ECM sensor ground"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GB-4", "location_zone": "Body ground (GND-02)", "source_page": 23 },
-      { "id": "GB-7", "location_zone": "Rear body ground (GND-03)", "source_page": 24 }
+      {
+        "id": "GB-4",
+        "location_zone": "Body ground (GND-02)",
+        "source_page": 23
+      },
+      {
+        "id": "GB-7",
+        "location_zone": "Rear body ground (GND-03)",
+        "source_page": 24
+      }
     ],
     "splices": [],
     "fuses_relays": [
-      { "name": "Fuel Pump Relay", "connector": "B46", "location_zone": "Under dash, green 4-pin relay" },
-      { "name": "F/B Fuse No. 11 (IG)", "connector": "FB-20", "location_zone": "Cabin Fuse & Relay Box (F/B)" }
+      {
+        "name": "Fuel Pump Relay",
+        "connector": "B46",
+        "location_zone": "Under dash, green 4-pin relay"
+      },
+      {
+        "name": "F/B Fuse No. 11 (IG)",
+        "connector": "FB-20",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      }
     ]
   },
   "wire-gd-ecu-main-relay": {
     "id": "wire-gd-ecu-main-relay",
     "circuit": "ECU Main Relay",
     "source_page": 69,
-    "alternate_source_pages": [23, 80, 136],
+    "alternate_source_pages": [
+      23,
+      80,
+      136
+    ],
     "notes": "6-pole brown relay (B47) under the dash. Energized when the ECM grounds/triggers pin 2 (LgW). Feeds constant-switched 12V to the Fuel Pump Relay (LR, pin 5), injectors/solenoids (YR, pin 4), and ECM backup/power (YL, pin 3).",
     "trace": [
       {
@@ -530,7 +943,7 @@
         "pin": 2,
         "wire_color_code": "BR",
         "wire_color": "Black/Red",
-        "location_zone": "Front-to-Bulkhead harness junction (mates with B61) — from SBF-5 (30A)",
+        "location_zone": "Front-to-Bulkhead harness junction (mates with B61) \u2014 from SBF-5 (30A)",
         "expected": "12V constant"
       },
       {
@@ -538,7 +951,7 @@
         "pin": 6,
         "wire_color_code": "BR",
         "wire_color": "Black/Red",
-        "location_zone": "Under dash — Main Relay (brown) switch (+B) input",
+        "location_zone": "Under dash \u2014 Main Relay (brown) switch (+B) input",
         "expected": "12V constant"
       },
       {
@@ -546,7 +959,7 @@
         "pin": 1,
         "wire_color_code": "B",
         "wire_color": "Black",
-        "location_zone": "Under dash — Main Relay (brown) coil ground",
+        "location_zone": "Under dash \u2014 Main Relay (brown) coil ground",
         "expected": "0V / continuity to GB-4 (GND-02)"
       },
       {
@@ -554,7 +967,7 @@
         "pin": 2,
         "wire_color_code": "LgW",
         "wire_color": "Light Green/White",
-        "location_zone": "Under dash — Main Relay (brown) coil trigger from ECM (B134 pin A6 on Turbo)",
+        "location_zone": "Under dash \u2014 Main Relay (brown) coil trigger from ECM (B134 pin A6 on Turbo)",
         "expected": "12V with key ON to energize relay"
       },
       {
@@ -562,7 +975,7 @@
         "pin": 5,
         "wire_color_code": "LR",
         "wire_color": "Blue/Red",
-        "location_zone": "Under dash — Main Relay output to Fuel Pump Relay (B46 pin 2)",
+        "location_zone": "Under dash \u2014 Main Relay output to Fuel Pump Relay (B46 pin 2)",
         "expected": "12V with key ON / cranking"
       },
       {
@@ -570,7 +983,7 @@
         "pin": 3,
         "wire_color_code": "YL",
         "wire_color": "Yellow/Blue",
-        "location_zone": "Under dash — Main Relay output to ECM (B137 pins D2, D3 on Turbo)",
+        "location_zone": "Under dash \u2014 Main Relay output to ECM (B137 pins D2, D3 on Turbo)",
         "expected": "12V with key ON / cranking"
       }
     ],
@@ -582,31 +995,84 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4, 5, 6],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "B", "function": "Coil (-) ground (GB-4)", "expected": "0V / ground" },
-          { "pin": 2, "wire_color_code": "LgW", "function": "Coil (+) trigger from ECM", "expected": "12V key ON" },
-          { "pin": 3, "wire_color_code": "YL", "function": "Switched output to ECM power pins", "expected": "12V key ON / cranking" },
-          { "pin": 4, "wire_color_code": "YR", "function": "Switched output to engine actuators/injectors", "expected": "12V key ON / cranking" },
-          { "pin": 5, "wire_color_code": "LR", "function": "Switched output to Fuel Pump Relay B46 pin 2", "expected": "12V key ON / cranking" },
-          { "pin": 6, "wire_color_code": "BR", "function": "Battery (+B) input from SBF-5 (30A)", "expected": "12V constant" }
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Coil (-) ground (GB-4)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LgW",
+            "function": "Coil (+) trigger from ECM",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YL",
+            "function": "Switched output to ECM power pins",
+            "expected": "12V key ON / cranking"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "YR",
+            "function": "Switched output to engine actuators/injectors",
+            "expected": "12V key ON / cranking"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "LR",
+            "function": "Switched output to Fuel Pump Relay B46 pin 2",
+            "expected": "12V key ON / cranking"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "BR",
+            "function": "Battery (+B) input from SBF-5 (30A)",
+            "expected": "12V constant"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GB-4", "location_zone": "Body ground (GND-02)", "source_page": 23 }
+      {
+        "id": "GB-4",
+        "location_zone": "Body ground (GND-02)",
+        "source_page": 23
+      }
     ],
     "splices": [],
     "fuses_relays": [
-      { "name": "Main Relay", "connector": "B47", "location_zone": "Under dash, brown 6-pin relay" },
-      { "name": "SBF-5 (30A)", "connector": "M/B / F44 pin 2", "location_zone": "Under-hood Main Fuse Box" }
+      {
+        "name": "Main Relay",
+        "connector": "B47",
+        "location_zone": "Under dash, brown 6-pin relay"
+      },
+      {
+        "name": "SBF-5 (30A)",
+        "connector": "M/B / F44 pin 2",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
     ]
   },
   "wire-gd-crank-cam-sensors": {
     "id": "wire-gd-crank-cam-sensors",
     "circuit": "Crankshaft & Camshaft Position Sensors (Turbo)",
     "source_page": 73,
-    "alternate_source_pages": [84, 139, 141],
+    "alternate_source_pages": [
+      84,
+      139,
+      141
+    ],
     "notes": "Turbo (EJ205) pinout shown. Shielded 2-wire VR sensors sharing shield ground at GE-2 via E1/B20. Dead crank sensor (E10 / P0335) causes no spark AND no injector pulse. Non-Turbo uses E10 (Y/Or) and E15 (B/W) through E2/B21.",
     "trace": [
       {
@@ -614,7 +1080,7 @@
         "pin": 1,
         "wire_color_code": "OrL",
         "wire_color": "Orange/Blue",
-        "location_zone": "Front top of engine block, under alternator — Crankshaft Position Sensor pin 1",
+        "location_zone": "Front top of engine block, under alternator \u2014 Crankshaft Position Sensor pin 1",
         "expected": "AC pulsing signal while cranking"
       },
       {
@@ -630,7 +1096,7 @@
         "pin": 2,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "ECM Connector B — Crankshaft Position Sensor (+)",
+        "location_zone": "ECM Connector B \u2014 Crankshaft Position Sensor (+)",
         "expected": "AC pulsing signal while cranking"
       },
       {
@@ -638,7 +1104,7 @@
         "pin": 2,
         "wire_color_code": "WL",
         "wire_color": "White/Blue",
-        "location_zone": "Front top of engine block, under alternator — Crankshaft Position Sensor pin 2",
+        "location_zone": "Front top of engine block, under alternator \u2014 Crankshaft Position Sensor pin 2",
         "expected": "Sensor return to ECM B135 pin 11 (G on bulkhead side via E1/B20 pin 3)"
       },
       {
@@ -646,7 +1112,7 @@
         "pin": 1,
         "wire_color_code": "Or",
         "wire_color": "Orange",
-        "location_zone": "Driver-side timing belt cover — Camshaft Position Sensor pin 1",
+        "location_zone": "Driver-side timing belt cover \u2014 Camshaft Position Sensor pin 1",
         "expected": "AC pulsing signal while cranking (transitions to R via E1/B20 pin 2)"
       },
       {
@@ -654,7 +1120,7 @@
         "pin": 1,
         "wire_color_code": "R",
         "wire_color": "Red",
-        "location_zone": "ECM Connector B — Camshaft Position Sensor (+)",
+        "location_zone": "ECM Connector B \u2014 Camshaft Position Sensor (+)",
         "expected": "AC pulsing signal while cranking"
       },
       {
@@ -662,7 +1128,7 @@
         "pin": 2,
         "wire_color_code": "W",
         "wire_color": "White",
-        "location_zone": "Driver-side timing belt cover — Camshaft Position Sensor pin 2",
+        "location_zone": "Driver-side timing belt cover \u2014 Camshaft Position Sensor pin 2",
         "expected": "Sensor return to ECM B135 pin 10 (B on bulkhead side via E1/B20 pin 1)"
       }
     ],
@@ -674,10 +1140,23 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2],
+        "populated_pins": [
+          1,
+          2
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "OrL", "function": "Crank sensor signal (+)", "expected": "AC pulse cranking" },
-          { "pin": 2, "wire_color_code": "WL", "function": "Crank sensor return (-)", "expected": "Return to ECM B135 pin 11" }
+          {
+            "pin": 1,
+            "wire_color_code": "OrL",
+            "function": "Crank sensor signal (+)",
+            "expected": "AC pulse cranking"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "WL",
+            "function": "Crank sensor return (-)",
+            "expected": "Return to ECM B135 pin 11"
+          }
         ]
       },
       {
@@ -687,10 +1166,23 @@
         "columns": 2,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2],
+        "populated_pins": [
+          1,
+          2
+        ],
         "pins": [
-          { "pin": 1, "wire_color_code": "Or", "function": "Cam sensor signal (+)", "expected": "AC pulse cranking" },
-          { "pin": 2, "wire_color_code": "W", "function": "Cam sensor return (-)", "expected": "Return to ECM B135 pin 10" }
+          {
+            "pin": 1,
+            "wire_color_code": "Or",
+            "function": "Cam sensor signal (+)",
+            "expected": "AC pulse cranking"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "W",
+            "function": "Cam sensor return (-)",
+            "expected": "Return to ECM B135 pin 10"
+          }
         ]
       },
       {
@@ -700,20 +1192,2207 @@
         "columns": 4,
         "latch_position": "top",
         "view_side_default": "terminal_side",
-        "populated_pins": [1, 2, 3, 4, 6],
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ],
         "note": "Engine-to-bulkhead junction (mates with B20). Also carries Knock Sensor (E14) on pin 6 (RL -> W).",
         "pins": [
-          { "pin": 1, "wire_color_code": "W", "function": "Cam sensor return (to B135 pin 10, B)", "expected": "Continuity" },
-          { "pin": 2, "wire_color_code": "Or", "function": "Cam sensor signal (to B135 pin 1, R)", "expected": "AC pulse cranking" },
-          { "pin": 3, "wire_color_code": "WL", "function": "Crank sensor return (to B135 pin 11, G)", "expected": "Continuity" },
-          { "pin": 4, "wire_color_code": "OrL", "function": "Crank sensor signal (to B135 pin 2, W)", "expected": "AC pulse cranking" },
-          { "pin": 6, "wire_color_code": "RL", "function": "Knock sensor signal (to B135 pin 4, W)", "expected": "Shielded signal" }
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "Cam sensor return (to B135 pin 10, B)",
+            "expected": "Continuity"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "Or",
+            "function": "Cam sensor signal (to B135 pin 1, R)",
+            "expected": "AC pulse cranking"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WL",
+            "function": "Crank sensor return (to B135 pin 11, G)",
+            "expected": "Continuity"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "OrL",
+            "function": "Crank sensor signal (to B135 pin 2, W)",
+            "expected": "AC pulse cranking"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "RL",
+            "function": "Knock sensor signal (to B135 pin 4, W)",
+            "expected": "Shielded signal"
+          }
         ]
       }
     ],
     "grounds": [
-      { "id": "GE-2", "location_zone": "Engine ground — sensor wire shield drain (GND)", "source_page": 73 }
+      {
+        "id": "GE-2",
+        "location_zone": "Engine ground \u2014 sensor wire shield drain (GND)",
+        "source_page": 73
+      }
     ],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-charging-system": {
+    "id": "wire-gd-charging-system",
+    "circuit": "Charging System",
+    "source_page": 54,
+    "alternate_source_pages": [
+      16,
+      19,
+      20,
+      57,
+      130,
+      136
+    ],
+    "note": "Charge warning light (Combination Meter B1) is ground-switched through the alternator's internal regulator via F26 pin 1 (BW). Power feeds from F/B Fuse No. 13 (FB-34, RW) to A7.",
+    "notes": "Main charging output (W) leaves alternator F25 to M/B / F35 (REF. TO P-SUP-02). Sense wire (LR) leaves F26 pin 2 to P-SUP-02. Warning lamp ground trigger (BW) runs F26 pin 1 -> F45 pin 13 -> B62 pin 13 -> B36 pin 13 -> i1 pin 13 -> Combination Meter i11 pin B1.",
+    "trace": [
+      {
+        "connector": "F25",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, front of engine \u2014 Generator (alternator) B+ output stud",
+        "expected": "13.8V\u201314.4V with engine running (REF. TO P-SUP-02)"
+      },
+      {
+        "connector": "F26",
+        "pin": 2,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Engine bay \u2014 Generator 3-pin green connector (S / sense)",
+        "expected": "12V constant battery voltage (REF. TO P-SUP-02)"
+      },
+      {
+        "connector": "F26",
+        "pin": 1,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Engine bay \u2014 Generator 3-pin green connector (L / charge warning lamp)",
+        "expected": "0V (ground) with key ON, engine OFF; ~12V+ with engine running"
+      },
+      {
+        "connector": "F45",
+        "pin": 13,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Front-to-Bulkhead harness junction (mates with B62)",
+        "expected": "0V key ON / engine OFF; ~12V+ running"
+      },
+      {
+        "connector": "B36",
+        "pin": 13,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Bulkhead-to-Instrument Panel harness junction (mates with i1)",
+        "expected": "0V key ON / engine OFF; ~12V+ running"
+      },
+      {
+        "connector": "i11",
+        "pin": 1,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Instrument panel \u2014 Combination Meter connector B (B1), Charge Warning Light",
+        "expected": "Light ON with key ON / engine OFF; OFF when charging"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F26",
+        "color": "Green",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BW",
+            "function": "Charge warning light (L) to Combination Meter B1",
+            "expected": "0V key ON/engine OFF; ~12V+ running"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LR",
+            "function": "Voltage sense (S) to P-SUP-02",
+            "expected": "12V constant"
+          }
+        ]
+      },
+      {
+        "id": "i10",
+        "color": "Green",
+        "rows": 1,
+        "columns": 10,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          7
+        ],
+        "note": "Combination Meter Connector A.",
+        "pins": [
+          {
+            "pin": 7,
+            "wire_color_code": "RW",
+            "function": "IG power feed from F/B Fuse No. 13 (FB-34)",
+            "expected": "12V key ON"
+          }
+        ]
+      },
+      {
+        "id": "i11",
+        "color": "Green",
+        "rows": 2,
+        "columns": 15,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Combination Meter Connector B (B1).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BW",
+            "function": "Charge warning light ground trigger from Generator F26 pin 1",
+            "expected": "0V key ON/engine OFF; ~12V+ running"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "F/B Fuse No. 13 (IG)",
+        "connector": "FB-34",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      },
+      {
+        "name": "SBF-1 (80A)",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-radiator-fan-turbo": {
+    "id": "wire-gd-radiator-fan-turbo",
+    "circuit": "Radiator Fan (Turbo)",
+    "source_page": 114,
+    "alternate_source_pages": [
+      15,
+      20,
+      22,
+      70,
+      130
+    ],
+    "note": "Note: In the uploaded PDF scan, WI-114 (R/F(TB)-01) schematic OCR is sparse. Power/ground/relay anchors below are verified from P-SUP-01, P-SUP-04, GND-01, and E/G(TB)-04.",
+    "notes": "Main Fan (F17, 3-pin black) and Sub Fan (F16, 3-pin black) share chassis ground GB-1 via pin 1 (B) on GND-01. Power feeds from M/B MAIN FAN 20A / SUB FAN 20A fuses and F/B Fuse No. 17/18 (FB-17/FB-18). ECM controls relays via D17 (RL) and D28 (GR) on B137.",
+    "trace": [
+      {
+        "connector": "F17",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay \u2014 Radiator Main Fan Motor (TB) ground",
+        "expected": "0V / continuity to body ground (GB-1)"
+      },
+      {
+        "connector": "F16",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay \u2014 Radiator Sub Fan Motor (TB) ground",
+        "expected": "0V / continuity to body ground (GB-1)"
+      },
+      {
+        "connector": "B137",
+        "pin": 17,
+        "wire_color_code": "RL",
+        "wire_color": "Red/Blue",
+        "location_zone": "ECM Connector D (D17) \u2014 Radiator Fan control (REF. TO R/F(TB)-01)",
+        "expected": "ECM-switched trigger"
+      },
+      {
+        "connector": "B137",
+        "pin": 28,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "ECM Connector D (D28) \u2014 Radiator Fan control (REF. TO R/F(TB)-01)",
+        "expected": "ECM-switched trigger"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F17",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Turbo 3-pin layout (3, 2, 1). Pin 1 ground verified from GND-01.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Main fan motor ground to GB-1",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Turbo 3-pin layout (3, 2, 1). Pin 1 ground verified from GND-01.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Sub fan motor ground to GB-1",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "MAIN FAN 20A",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SUB FAN 20A",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "Main Fan Relay-1 & Relay-2",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "Sub Fan Relay-1 & Relay-2",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-radiator-fan-na": {
+    "id": "wire-gd-radiator-fan-na",
+    "circuit": "Radiator Fan (Non-Turbo)",
+    "source_page": 115,
+    "alternate_source_pages": [
+      15,
+      20,
+      22,
+      130
+    ],
+    "note": "Note: In the uploaded PDF scan, WI-115 (R/F(NA)-01) schematic OCR is sparse. Power/ground/relay anchors below are verified from P-SUP-01, P-SUP-04, and GND-01.",
+    "notes": "Main Fan (F17, 2-pin black) and Sub Fan (F16, 2-pin black) share chassis ground GB-1 via pin 1 (B) on GND-01.",
+    "trace": [
+      {
+        "connector": "F17",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay \u2014 Radiator Main Fan Motor (NA) ground",
+        "expected": "0V / continuity to body ground (GB-1)"
+      },
+      {
+        "connector": "F16",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay \u2014 Radiator Sub Fan Motor (NA) ground",
+        "expected": "0V / continuity to body ground (GB-1)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F17",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Non-Turbo 2-pin layout (2, 1). Pin 1 ground verified from GND-01.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Main fan motor ground to GB-1",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Non-Turbo 2-pin layout (2, 1). Pin 1 ground verified from GND-01.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Sub fan motor ground to GB-1",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "MAIN FAN 20A",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "SUB FAN 20A",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "Main Fan Relay (NA)",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "Sub Fan Relay (NA)",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-maf-o2-af-sensors": {
+    "id": "wire-gd-maf-o2-af-sensors",
+    "circuit": "MAF, A/F & Rear O2 Sensors (Turbo)",
+    "source_page": 72,
+    "alternate_source_pages": [
+      67,
+      69,
+      132,
+      136
+    ],
+    "note": "Turbo (EJ205) pinout shown. All three sensors share switched 12V or reference grounds via Shield & Sensor Ground Joint Connector B83.",
+    "notes": "MAF sensor (B3, 5-pin black) feeds ECM B135/B136/B137/B84. Front A/F sensor (B18, 4-pin) and Rear O2 sensor (B19, 4-pin) receive heater power from Main Relay (E/G(TB)-03). Pin 4 on B18/B19 ties to B83 shield ground.",
+    "trace": [
+      {
+        "connector": "B3",
+        "pin": 1,
+        "wire_color_code": "YL",
+        "wire_color": "Yellow/Blue",
+        "location_zone": "Engine bay, air intake duct \u2014 Mass Air Flow (MAF) Sensor",
+        "expected": "12V key ON (from Main Relay)"
+      },
+      {
+        "connector": "B3",
+        "pin": 2,
+        "wire_color_code": "BG",
+        "wire_color": "Black/Green",
+        "location_zone": "Engine bay, air intake duct \u2014 MAF signal to ECM E7",
+        "expected": "Variable voltage (~1.0V\u20131.5V idle, rising with RPM)"
+      },
+      {
+        "connector": "B3",
+        "pin": 4,
+        "wire_color_code": "Br",
+        "wire_color": "Brown",
+        "location_zone": "Engine bay, air intake duct \u2014 MAF IAT sensor signal to ECM B27",
+        "expected": "Variable voltage by intake air temp"
+      },
+      {
+        "connector": "B3",
+        "pin": 3,
+        "wire_color_code": "PL",
+        "wire_color": "Pink/Blue",
+        "location_zone": "Engine bay, air intake duct \u2014 MAF return to ECM E13",
+        "expected": "Low ohms / sensor ground"
+      },
+      {
+        "connector": "B3",
+        "pin": 5,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "Engine bay, air intake duct \u2014 MAF sensor ground via B83 pin 3",
+        "expected": "0V / sensor ground"
+      },
+      {
+        "connector": "B18",
+        "pin": 2,
+        "wire_color_code": "YR",
+        "wire_color": "Yellow/Red",
+        "location_zone": "Engine bay, right exhaust manifold \u2014 Front O2 (A/F) Sensor heater (+)",
+        "expected": "12V key ON (from Main Relay)"
+      },
+      {
+        "connector": "B18",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, right exhaust manifold \u2014 Front O2 (A/F) Sensor signal to ECM D4/D5",
+        "expected": "A/F current/voltage signal"
+      },
+      {
+        "connector": "B18",
+        "pin": 3,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, right exhaust manifold \u2014 Front O2 (A/F) Sensor heater (-) to ECM D29",
+        "expected": "ECM duty-cycled ground"
+      },
+      {
+        "connector": "B19",
+        "pin": 2,
+        "wire_color_code": "YR",
+        "wire_color": "Yellow/Red",
+        "location_zone": "Underbody / downpipe \u2014 Rear O2 Sensor heater (+)",
+        "expected": "12V key ON (from Main Relay)"
+      },
+      {
+        "connector": "B19",
+        "pin": 1,
+        "wire_color_code": "RW",
+        "wire_color": "Red/White",
+        "location_zone": "Underbody / downpipe \u2014 Rear O2 Sensor signal to ECM C13",
+        "expected": "0.1V\u20130.9V when warm"
+      },
+      {
+        "connector": "B19",
+        "pin": 3,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Underbody / downpipe \u2014 Rear O2 Sensor heater (-) to ECM B17",
+        "expected": "ECM duty-cycled ground"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B3",
+        "color": "Black",
+        "rows": 1,
+        "columns": 5,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YL",
+            "function": "Main Relay 12V feed",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BG",
+            "function": "MAF signal to ECM E7",
+            "expected": "~1.0\u20131.5V idle"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "PL",
+            "function": "MAF ground/return to ECM E13",
+            "expected": "0V / sensor ground"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "Br",
+            "function": "IAT signal to ECM B27",
+            "expected": "Temp-dependent voltage"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "GR",
+            "function": "Sensor ground via B83 pin 3",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "B18",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 2,
+        "pin_layout": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          4,
+          5
+        ],
+        "note": "Front O2 / A/F sensor harness connector (4-pin). Check cavity labeling if back-probing.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "A/F signal to ECM D4/D5",
+            "expected": "A/F signal"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "YR",
+            "function": "Heater (+) from Main Relay",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "W",
+            "function": "Shield/return via B18/B83",
+            "expected": "0V / shielded"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "B",
+            "function": "Heater (-) to ECM D29",
+            "expected": "Switched ground"
+          }
+        ]
+      },
+      {
+        "id": "B19",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "RW",
+            "function": "Rear O2 signal to ECM C13",
+            "expected": "0.1\u20130.9V warm"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "YR",
+            "function": "Heater (+) from Main Relay",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "W",
+            "function": "Heater (-) to ECM B17",
+            "expected": "Switched ground"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "LR",
+            "function": "Sensor ground via B83 pin 2",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "B83",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 4,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          8
+        ],
+        "note": "Shield and Sensor Ground Joint Connector (under dash / bulkhead).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "L",
+            "function": "Sensor ground link",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LR",
+            "function": "Rear O2 ground (B19 pin 4)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "GR",
+            "function": "MAF ground (B3 pin 5)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "GY",
+            "function": "From E/G(TB)-01 G",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "Lg",
+            "function": "Sensor ground link",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "LW",
+            "function": "From E/G(TB)-01 D",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 8,
+            "wire_color_code": "RG",
+            "function": "ECM B84 pin 19 ground link",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GE-1",
+        "location_zone": "Engine ground (via B83/ECM)",
+        "source_page": 29
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Main Relay",
+        "connector": "B47",
+        "location_zone": "Under dash, brown 6-pin relay"
+      }
+    ]
+  },
+  "wire-gd-ignition-coils-turbo": {
+    "id": "wire-gd-ignition-coils-turbo",
+    "circuit": "Ignition Coils #1\u2013#4 (Turbo Coil-on-Plug)",
+    "source_page": 76,
+    "alternate_source_pages": [
+      29,
+      68,
+      139
+    ],
+    "note": "Turbo (EJ205) individual 3-pin coil packs (E31\u2013E34). Each coil shares switched 12V (F/B Fuse No. 11) and engine ground GE-1 (BY pin 2).",
+    "notes": "Coil trigger wires route from ECM Connector C (B136) through SMJ (B209/F76) and engine junction F60/E3: Cyl 1 (E31) = LY -> YB -> YB, Cyl 2 (E32) = WY -> YR -> YR, Cyl 3 (E33) = GY/YG -> YG, Cyl 4 (E34) = GR.",
+    "trace": [
+      {
+        "connector": "E31",
+        "pin": 3,
+        "wire_color_code": "LY",
+        "wire_color": "Blue/Yellow",
+        "location_zone": "Engine bay, cylinder #1 (front passenger) \u2014 Ignition Coil No. 1 trigger",
+        "expected": "5V trigger pulse while cranking/running (from ECM via F60/E3 pin 6 -> SMJ D4)"
+      },
+      {
+        "connector": "E32",
+        "pin": 3,
+        "wire_color_code": "WY",
+        "wire_color": "White/Yellow",
+        "location_zone": "Engine bay, cylinder #2 (front driver) \u2014 Ignition Coil No. 2 trigger",
+        "expected": "5V trigger pulse while cranking/running (from ECM via F60/E3 pin 7 -> SMJ E1)"
+      },
+      {
+        "connector": "E33",
+        "pin": 3,
+        "wire_color_code": "YG",
+        "wire_color": "Yellow/Green",
+        "location_zone": "Engine bay, cylinder #3 (rear passenger) \u2014 Ignition Coil No. 3 trigger",
+        "expected": "5V trigger pulse while cranking/running (from ECM via SMJ E5 -> C21)"
+      },
+      {
+        "connector": "E34",
+        "pin": 3,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "Engine bay, cylinder #4 (rear driver) \u2014 Ignition Coil No. 4 trigger",
+        "expected": "5V trigger pulse while cranking/running (from ECM via SMJ H3)"
+      },
+      {
+        "connector": "E31",
+        "pin": 2,
+        "wire_color_code": "BY",
+        "wire_color": "Black/Yellow",
+        "location_zone": "Engine bay \u2014 Shared Coil Ground (E31, E32, E33, E34 pin 2)",
+        "expected": "0V / continuity to engine ground (GE-1)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E31",
+        "color": "Black",
+        "rows": 3,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Same 3-pin layout used on E31 (#1), E32 (#2), E33 (#3), and E34 (#4).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "Y",
+            "function": "Switched 12V ignition power (F/B Fuse No. 11)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BY",
+            "function": "Ground to GE-1",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "LY",
+            "function": "Trigger signal from ECM (Cyl 1)",
+            "expected": "5V pulse cranking/running"
+          }
+        ]
+      },
+      {
+        "id": "E32",
+        "color": "Black",
+        "rows": 3,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "Y",
+            "function": "Switched 12V ignition power (F/B Fuse No. 11)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BY",
+            "function": "Ground to GE-1",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WY",
+            "function": "Trigger signal from ECM (Cyl 2)",
+            "expected": "5V pulse cranking/running"
+          }
+        ]
+      },
+      {
+        "id": "E33",
+        "color": "Black",
+        "rows": 3,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "Y",
+            "function": "Switched 12V ignition power (F/B Fuse No. 11)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BY",
+            "function": "Ground to GE-1",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YG",
+            "function": "Trigger signal from ECM (Cyl 3)",
+            "expected": "5V pulse cranking/running"
+          }
+        ]
+      },
+      {
+        "id": "E34",
+        "color": "Black",
+        "rows": 3,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "Y",
+            "function": "Switched 12V ignition power (F/B Fuse No. 11)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BY",
+            "function": "Ground to GE-1",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "GR",
+            "function": "Trigger signal from ECM (Cyl 4)",
+            "expected": "5V pulse cranking/running"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GE-1",
+        "location_zone": "Engine ground",
+        "source_page": 29
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "F/B Fuse No. 11 (IG)",
+        "connector": "FB-20",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      }
+    ]
+  },
+  "wire-gd-fuel-injectors-turbo": {
+    "id": "wire-gd-fuel-injectors-turbo",
+    "circuit": "Fuel Injectors #1\u2013#4 & Purge Solenoid (Turbo)",
+    "source_page": 77,
+    "alternate_source_pages": [
+      69,
+      139
+    ],
+    "note": "Turbo (EJ205) 2-pin dark gray injector connectors (E5, E16, E6, E17). Shared 12V feed from Main Relay (E/G(TB)-03); ECM switches ground side.",
+    "notes": "Injector control wires pass through engine junction F60/E3 and SMJ (F76/B209) to ECM B136/B137: No. 1 (E5) = P -> J5 -> D1, No. 2 (E16) = W -> PB -> C5, No. 3 (E6) = LW -> PL -> J4, No. 4 (E17) = YW -> PG -> C4. Purge solenoid (E4) triggers via LgY -> WL -> D16.",
+    "trace": [
+      {
+        "connector": "E5",
+        "pin": 2,
+        "wire_color_code": "P",
+        "wire_color": "Pink",
+        "location_zone": "Engine bay, intake manifold \u2014 Fuel Injector No. 1 control",
+        "expected": "Ground-pulsed by ECM (via SMJ J5 -> D1)"
+      },
+      {
+        "connector": "E16",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, intake manifold \u2014 Fuel Injector No. 2 control",
+        "expected": "Ground-pulsed by ECM (via F60/E3 pin 14 PB -> C5)"
+      },
+      {
+        "connector": "E6",
+        "pin": 2,
+        "wire_color_code": "LW",
+        "wire_color": "Blue/White",
+        "location_zone": "Engine bay, intake manifold \u2014 Fuel Injector No. 3 control",
+        "expected": "Ground-pulsed by ECM (via SMJ J4)"
+      },
+      {
+        "connector": "E17",
+        "pin": 2,
+        "wire_color_code": "YW",
+        "wire_color": "Yellow/White",
+        "location_zone": "Engine bay, intake manifold \u2014 Fuel Injector No. 4 control",
+        "expected": "Ground-pulsed by ECM (via F60/E3 pin 15 PG -> C4)"
+      },
+      {
+        "connector": "E4",
+        "pin": 2,
+        "wire_color_code": "LgY",
+        "wire_color": "Light Green/Yellow",
+        "location_zone": "Engine bay \u2014 Purge Control Solenoid Valve trigger",
+        "expected": "Ground-pulsed by ECM (via SMJ G4 -> D16)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E5",
+        "color": "Dark Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Fuel Injector No. 1 (same 2-pin dark gray body on E16, E6, E17).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "P",
+            "function": "Ground trigger to ECM D1",
+            "expected": "Pulsed ground running"
+          }
+        ]
+      },
+      {
+        "id": "E16",
+        "color": "Dark Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "W",
+            "function": "Ground trigger to ECM C5 (PB)",
+            "expected": "Pulsed ground running"
+          }
+        ]
+      },
+      {
+        "id": "E6",
+        "color": "Dark Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LW",
+            "function": "Ground trigger via SMJ J4",
+            "expected": "Pulsed ground running"
+          }
+        ]
+      },
+      {
+        "id": "E17",
+        "color": "Dark Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "YW",
+            "function": "Ground trigger to ECM C4 (PG)",
+            "expected": "Pulsed ground running"
+          }
+        ]
+      },
+      {
+        "id": "E4",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LgY",
+            "function": "Ground trigger to ECM D16 (WL)",
+            "expected": "ECM duty-cycled ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Main Relay",
+        "connector": "B47",
+        "location_zone": "Under dash, brown 6-pin relay"
+      }
+    ]
+  },
+  "wire-gd-headlights": {
+    "id": "wire-gd-headlights",
+    "circuit": "Headlight System (Low/High Beam & DRL)",
+    "source_page": 98,
+    "alternate_source_pages": [
+      16,
+      20,
+      23,
+      99,
+      100
+    ],
+    "note": "Ground-switched through the Combination Switch (B71) dimmer/passing contacts. Headlight Relays RH/LH live in the under-hood Main Fuse Box (M/B).",
+    "notes": "RH Headlight (F7) feeds via M/B Fuse No. 9 (MB-2, LW); LH Headlight (F23) feeds via M/B Fuse No. 8 (MB-3, RL). DRL control module (B96), DRL relay (B102), and DRL resistor (B5) manage daytime running lights.",
+    "trace": [
+      {
+        "connector": "F7",
+        "pin": 2,
+        "wire_color_code": "LW",
+        "wire_color": "Blue/White",
+        "location_zone": "Engine bay, front RH \u2014 Headlight RH common (+) feed",
+        "expected": "12V when headlights/DRL ON (from M/B Fuse No. 9 / MB-2)"
+      },
+      {
+        "connector": "F23",
+        "pin": 2,
+        "wire_color_code": "RL",
+        "wire_color": "Red/Blue",
+        "location_zone": "Engine bay, front LH \u2014 Headlight LH common (+) feed",
+        "expected": "12V when headlights/DRL ON (from M/B Fuse No. 8 / MB-3)"
+      },
+      {
+        "connector": "B71",
+        "pin": 13,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "Steering column \u2014 Combination Switch (Lighting) output",
+        "expected": "0V (ground) with lighting switch in Headlight ON"
+      },
+      {
+        "connector": "B71",
+        "pin": 17,
+        "wire_color_code": "YG",
+        "wire_color": "Yellow/Green",
+        "location_zone": "Steering column \u2014 Combination Switch (Dimmer/Passing) LOW",
+        "expected": "0V (ground) on LOW beam"
+      },
+      {
+        "connector": "B71",
+        "pin": 16,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Steering column \u2014 Combination Switch ground",
+        "expected": "0V / continuity to body ground (GND-02)"
+      },
+      {
+        "connector": "i11",
+        "pin": 30,
+        "wire_color_code": "LW",
+        "wire_color": "Blue/White",
+        "location_zone": "Instrument panel \u2014 Combination Meter B30 (Hi-Beam Indicator)",
+        "expected": "12V when HIGH beams ON (return on B29 R to dimmer switch)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F7",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Headlight RH 3-pin connector (same layout on F23 LH).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "High beam filament ground path",
+            "expected": "0V when HIGH/PASS"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LW",
+            "function": "Common (+) from M/B Fuse No. 9",
+            "expected": "12V when ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YL",
+            "function": "Low beam filament ground path",
+            "expected": "0V when LOW"
+          }
+        ]
+      },
+      {
+        "id": "F23",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Headlight LH 3-pin connector.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "High beam filament ground path",
+            "expected": "0V when HIGH/PASS"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "RL",
+            "function": "Common (+) from M/B Fuse No. 8",
+            "expected": "12V when ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YL",
+            "function": "Low beam filament ground path",
+            "expected": "0V when LOW"
+          }
+        ]
+      },
+      {
+        "id": "B71",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 9,
+        "pin_layout": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            null
+          ],
+          [
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17
+          ]
+        ],
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          13,
+          16,
+          17
+        ],
+        "note": "Combination Switch (Lighting & Dimmer/Passing).",
+        "pins": [
+          {
+            "pin": 13,
+            "wire_color_code": "GR",
+            "function": "Lighting switch headlight ON ground",
+            "expected": "0V ON"
+          },
+          {
+            "pin": 16,
+            "wire_color_code": "B",
+            "function": "Ground return (GND-02)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 17,
+            "wire_color_code": "YG",
+            "function": "Dimmer/passing switch output",
+            "expected": "0V LOW"
+          }
+        ]
+      },
+      {
+        "id": "B5",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Daytime Running Light (DRL) resistor.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "YR",
+            "function": "From DRL Relay B102",
+            "expected": "Reduced voltage in DRL mode"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Ground (GND-02)",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-3",
+        "location_zone": "Body ground (GND-02)",
+        "source_page": 23
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Headlight Relay RH / LH",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "M/B Fuse No. 9 (15A, RH)",
+        "connector": "MB-2",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "M/B Fuse No. 8 (15A, LH)",
+        "connector": "MB-3",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "High-Beam Relay",
+        "connector": "B103",
+        "location_zone": "Under dash"
+      },
+      {
+        "name": "Daytime Running Light Relay",
+        "connector": "B102",
+        "location_zone": "Under dash"
+      }
+    ]
+  },
+  "wire-gd-front-fog-lights": {
+    "id": "wire-gd-front-fog-lights",
+    "circuit": "Front Fog Light System",
+    "source_page": 97,
+    "alternate_source_pages": [
+      21,
+      22,
+      23,
+      94,
+      98
+    ],
+    "note": "Constant 12V feed from F/B Fuse No. 7 (FB-31, WB). Fog light relay coil is ground-switched by Fog Switch (B160) through the Dimmer/Passing switch (B71) so fogs shut off on HIGH beams.",
+    "notes": "Both Front Fog Light LH (F21) and RH (F6) are 2-pin black connectors sharing body ground GB-1 (GND-01). Fog switch illumination uses V / OrW (ILLUMI-01).",
+    "trace": [
+      {
+        "connector": "B48",
+        "pin": 9,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Front Fog Light Relay power input",
+        "expected": "12V constant (from F/B Fuse No. 7 / FB-31)"
+      },
+      {
+        "connector": "B48",
+        "pin": 20,
+        "wire_color_code": "RL",
+        "wire_color": "Red/Blue",
+        "location_zone": "Under dash, Relay Block (black) \u2014 Front Fog Light Relay output",
+        "expected": "12V when Fog Switch ON + Low beams ON"
+      },
+      {
+        "connector": "F21",
+        "pin": 1,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Engine bay, front bumper LH \u2014 Front Fog Light LH (+)",
+        "expected": "12V when fog lights ON"
+      },
+      {
+        "connector": "F6",
+        "pin": 1,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Engine bay, front bumper RH \u2014 Front Fog Light RH (+)",
+        "expected": "12V when fog lights ON"
+      },
+      {
+        "connector": "B160",
+        "pin": 1,
+        "wire_color_code": "RG",
+        "wire_color": "Red/Green",
+        "location_zone": "Dashboard \u2014 Front Fog Light Switch",
+        "expected": "0V (ground) when ON + Low beams ON (via B112 diode -> B71 pin 17 YG)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F21",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Front Fog Light LH (same 2-pin black connector on F6 RH).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "WB",
+            "function": "12V feed from Fog Relay",
+            "expected": "12V when ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Ground to GB-1 (GND-01)",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "F6",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Front Fog Light RH.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "WB",
+            "function": "12V feed from Fog Relay",
+            "expected": "12V when ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Ground to GB-1 (GND-01)",
+            "expected": "0V / ground"
+          }
+        ]
+      },
+      {
+        "id": "B160",
+        "color": "Gray",
+        "rows": 2,
+        "columns": 3,
+        "pin_layout": [
+          [
+            1,
+            2,
+            null
+          ],
+          [
+            3,
+            4,
+            5
+          ],
+          [
+            null,
+            6,
+            null
+          ]
+        ],
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Front Fog Light Switch (dashboard).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "RG",
+            "function": "Relay coil ground trigger",
+            "expected": "0V when ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "OrW",
+            "function": "Illumination (ILLUMI-01)",
+            "expected": "Dimmer controlled"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "BW",
+            "function": "Switch ground",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      },
+      {
+        "id": "GB-3",
+        "location_zone": "Body ground (GND-02)",
+        "source_page": 23
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Front Fog Light Relay",
+        "connector": "B48",
+        "location_zone": "Under dash, Relay Block (black)"
+      },
+      {
+        "name": "F/B Fuse No. 7 (15A, B)",
+        "connector": "FB-31",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      }
+    ]
+  },
+  "wire-gd-backup-lights": {
+    "id": "wire-gd-backup-lights",
+    "circuit": "Back-up Light System (MT & AT)",
+    "source_page": 93,
+    "alternate_source_pages": [
+      20,
+      25,
+      139,
+      141
+    ],
+    "note": "IG power from F/B Fuse No. 18 (FB-16, GB). MT uses Reverse Switch on transmission (B24/T1 NA, B128/T9 TB); AT uses Inhibitor Switch (B12/T3) in R position.",
+    "notes": "Output wire (BrY) feeds Rear Combination Lights LH (R28) and RH (R26) on both Sedan and Wagon via rear harness junction B99/R3, and branches to Integrated Module (B280 pin A4) on AT models.",
+    "trace": [
+      {
+        "connector": "B24",
+        "pin": 1,
+        "wire_color_code": "GB",
+        "wire_color": "Green/Black",
+        "location_zone": "Transmission housing \u2014 Back-up Light Switch (MT, Non-Turbo)",
+        "expected": "12V key ON (from F/B Fuse No. 18 / FB-16)"
+      },
+      {
+        "connector": "B24",
+        "pin": 2,
+        "wire_color_code": "BrY",
+        "wire_color": "Brown/Yellow",
+        "location_zone": "Transmission housing \u2014 Back-up Light Switch output (MT, Non-Turbo)",
+        "expected": "12V key ON + Reverse gear selected"
+      },
+      {
+        "connector": "B128",
+        "pin": 2,
+        "wire_color_code": "GB",
+        "wire_color": "Green/Black",
+        "location_zone": "Transmission housing \u2014 Back-up Light Switch (MT, Turbo)",
+        "expected": "12V key ON (from F/B Fuse No. 18 / FB-16)"
+      },
+      {
+        "connector": "B128",
+        "pin": 4,
+        "wire_color_code": "BrY",
+        "wire_color": "Brown/Yellow",
+        "location_zone": "Transmission housing \u2014 Back-up Light Switch output (MT, Turbo)",
+        "expected": "12V key ON + Reverse gear selected"
+      },
+      {
+        "connector": "B12",
+        "pin": 9,
+        "wire_color_code": "GB",
+        "wire_color": "Green/Black",
+        "location_zone": "Bulkhead-to-Transmission \u2014 Inhibitor Switch (AT) input",
+        "expected": "12V key ON (transitions to WB on T3 pin 1)"
+      },
+      {
+        "connector": "B12",
+        "pin": 10,
+        "wire_color_code": "BrY",
+        "wire_color": "Brown/Yellow",
+        "location_zone": "Bulkhead-to-Transmission \u2014 Inhibitor Switch (AT) Reverse output",
+        "expected": "12V key ON + Shifter in R (transitions to BW on T3 pin 2)"
+      },
+      {
+        "connector": "R28",
+        "pin": 3,
+        "wire_color_code": "BrY",
+        "wire_color": "Brown/Yellow",
+        "location_zone": "Rear LH \u2014 Rear Combination Light LH (Back-up lamp +)",
+        "expected": "12V key ON + Reverse selected (ground on pin 4 B to GND-04)"
+      },
+      {
+        "connector": "R26",
+        "pin": 3,
+        "wire_color_code": "BrY",
+        "wire_color": "Brown/Yellow",
+        "location_zone": "Rear RH \u2014 Rear Combination Light RH (Back-up lamp +)",
+        "expected": "12V key ON + Reverse selected"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B24",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "MT Non-Turbo back-up light switch (mates with T1).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "GB",
+            "function": "12V IG feed (FB-16)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BrY",
+            "function": "Output to reverse lamps",
+            "expected": "12V in Reverse"
+          }
+        ]
+      },
+      {
+        "id": "B128",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          2,
+          4
+        ],
+        "note": "MT Turbo back-up light switch (mates with T9).",
+        "pins": [
+          {
+            "pin": 2,
+            "wire_color_code": "GB",
+            "function": "12V IG feed (FB-16)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "BrY",
+            "function": "Output to reverse lamps",
+            "expected": "12V in Reverse"
+          }
+        ]
+      },
+      {
+        "id": "R28",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          3,
+          4
+        ],
+        "note": "Rear Combination Light LH (Sedan layout shown; Wagon uses pin 2 ground).",
+        "pins": [
+          {
+            "pin": 3,
+            "wire_color_code": "BrY",
+            "function": "Back-up light (+)",
+            "expected": "12V in Reverse"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "B",
+            "function": "Ground to GB-8 (GND-04)",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-8",
+        "location_zone": "Rear body ground (GND-04)",
+        "source_page": 25
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "F/B Fuse No. 18 (15A, IG)",
+        "connector": "FB-16",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      }
+    ]
+  },
+  "wire-gd-tgv-iacv-turbo": {
+    "id": "wire-gd-tgv-iacv-turbo",
+    "circuit": "TGV Motors (LH/RH), IACV & Oil/PS Switches (Turbo)",
+    "system": "engine management",
+    "source_page": 74,
+    "alternate_source_pages": [
+      29,
+      68,
+      76,
+      77,
+      139
+    ],
+    "note": "Turbo (EJ205) actuators & switches on E2/F61 and SMJ (F76/B209). TGV LH (E51) and RH (E55) are 2-wire black H-bridge motor connectors.",
+    "notes": "IACV (E7, 3-pin black) receives 12V on pin 2 (R), ground on pin 3 (BW), and ECM control on pin 1 (W -> R -> G5 -> C10). Oil pressure switch (E11) grounds when oil pressure is low; PS switch (E19) grounds when steering load rises.",
+    "trace": [
+      {
+        "connector": "E51",
+        "pin": 1,
+        "wire_color_code": "L",
+        "wire_color": "Blue",
+        "location_zone": "Engine bay, LH intake manifold \u2014 TGV LH motor (+)/(-)",
+        "expected": "Switched 12V/ground via E2/F61 pin 8 -> SMJ A5 -> ECM E10 (LY)"
+      },
+      {
+        "connector": "E51",
+        "pin": 2,
+        "wire_color_code": "YL",
+        "wire_color": "Yellow/Blue",
+        "location_zone": "Engine bay, LH intake manifold \u2014 TGV LH motor return",
+        "expected": "Switched 12V/ground via E2/F61 pin 7 -> SMJ B5 -> ECM E11 (L)"
+      },
+      {
+        "connector": "E55",
+        "pin": 1,
+        "wire_color_code": "WL",
+        "wire_color": "White/Blue",
+        "location_zone": "Engine bay, RH intake manifold \u2014 TGV RH motor (+)/(-)",
+        "expected": "Switched 12V/ground via E2/F61 pin 5 -> SMJ A2 -> ECM E4 (LG)"
+      },
+      {
+        "connector": "E55",
+        "pin": 2,
+        "wire_color_code": "GL",
+        "wire_color": "Green/Blue",
+        "location_zone": "Engine bay, RH intake manifold \u2014 TGV RH motor return",
+        "expected": "Switched 12V/ground via E2/F61 pin 6 -> SMJ A4 -> ECM E5 (GY -> YG)"
+      },
+      {
+        "connector": "E7",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, throttle body \u2014 Idle Air Control Valve (IACV) signal",
+        "expected": "PWM signal via E2/F61 pin 12 (R) -> SMJ G5 -> ECM C10 (R)"
+      },
+      {
+        "connector": "E7",
+        "pin": 2,
+        "wire_color_code": "R",
+        "wire_color": "Red",
+        "location_zone": "Engine bay, throttle body \u2014 IACV 12V feed",
+        "expected": "12V key ON (from E/G(TB)-10)"
+      },
+      {
+        "connector": "E7",
+        "pin": 3,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Engine bay, throttle body \u2014 IACV ground",
+        "expected": "0V / engine ground (GE-1)"
+      },
+      {
+        "connector": "E11",
+        "pin": 1,
+        "wire_color_code": "G",
+        "wire_color": "Green",
+        "location_zone": "Engine bay, front block under alternator \u2014 Oil Pressure Switch",
+        "expected": "0V (ground) with key ON/engine OFF; open (>12V) with oil pressure"
+      },
+      {
+        "connector": "E19",
+        "pin": 1,
+        "wire_color_code": "RY",
+        "wire_color": "Red/Yellow",
+        "location_zone": "Engine bay, power steering pump \u2014 PS Oil Pressure Switch",
+        "expected": "0V (ground) under steering load; routes to ECM B24 (OrB)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E51",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "TGV LH actuator motor.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "L",
+            "function": "Motor control to ECM E10 (LY)",
+            "expected": "Switched 12V/ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "YL",
+            "function": "Motor control to ECM E11 (L)",
+            "expected": "Switched 12V/ground"
+          }
+        ]
+      },
+      {
+        "id": "E55",
+        "color": "Black",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "TGV RH actuator motor.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "WL",
+            "function": "Motor control to ECM E4 (LG)",
+            "expected": "Switched 12V/ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GL",
+            "function": "Motor control to ECM E5 (YG)",
+            "expected": "Switched 12V/ground"
+          }
+        ]
+      },
+      {
+        "id": "E7",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Idle Air Control Solenoid Valve (IACV).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "PWM control to ECM C10 (R)",
+            "expected": "Duty-cycled signal"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "R",
+            "function": "12V power feed (E/G(TB)-10)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "BW",
+            "function": "Ground to GE-1",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GE-1",
+        "location_zone": "Engine ground",
+        "source_page": 29
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-tps-pressure-tgv-sensors-turbo": {
+    "id": "wire-gd-tps-pressure-tgv-sensors-turbo",
+    "circuit": "TPS, Pressure, TGV Angle & Coolant Temp Sensors (Turbo)",
+    "system": "engine management",
+    "source_page": 75,
+    "alternate_source_pages": [
+      65,
+      67,
+      139
+    ],
+    "note": "Turbo (EJ205) 5V sensor group sharing 5V reference (ECM B9 -> Sb) and sensor ground (E/G(TB)-06 Q -> L/RG -> BG).",
+    "notes": "All 5 sensors route through E2/F61 and SMJ (F76/B209) to ECM Connector B (B135). ECT (E8) pin 3 (WG) drives the dash temperature gauge via J1.",
+    "trace": [
+      {
+        "connector": "E8",
+        "pin": 3,
+        "wire_color_code": "WG",
+        "wire_color": "White/Green",
+        "location_zone": "Engine bay, crossover pipe \u2014 ECT gauge sender (to Combination Meter)",
+        "expected": "Variable resistance (via E2/F61 pin 15 -> SMJ J1)"
+      },
+      {
+        "connector": "E8",
+        "pin": 2,
+        "wire_color_code": "H",
+        "wire_color": "Brown/Gray (BY)",
+        "location_zone": "Engine bay, crossover pipe \u2014 ECT signal to ECM B18",
+        "expected": "~0.5V hot / ~2.5V\u20133.0V cold (via E2/F61 pin 17 -> SMJ G1)"
+      },
+      {
+        "connector": "E13",
+        "pin": 3,
+        "wire_color_code": "YG",
+        "wire_color": "Yellow/Green",
+        "location_zone": "Engine bay, throttle body \u2014 TPS signal to ECM B7",
+        "expected": "~0.5V closed throttle / ~4.5V WOT (via E2/F61 pin 19 -> SMJ I2 -> Lg)"
+      },
+      {
+        "connector": "E13",
+        "pin": 1,
+        "wire_color_code": "R",
+        "wire_color": "Red",
+        "location_zone": "Engine bay, throttle body \u2014 Shared 5V reference (E13/E21/E50/E54 pin 1)",
+        "expected": "5.0V key ON (via E2/F61 pin 20 -> SMJ A1 -> ECM B9 Sb)"
+      },
+      {
+        "connector": "E21",
+        "pin": 3,
+        "wire_color_code": "Or",
+        "wire_color": "Orange",
+        "location_zone": "Engine bay, passenger strut tower/intake \u2014 Pressure (MAP) Sensor signal",
+        "expected": "Vacuum/boost voltage (via E2/F61 pin 16 VW -> SMJ F5 -> ECM B8 YB)"
+      },
+      {
+        "connector": "E50",
+        "pin": 3,
+        "wire_color_code": "YR",
+        "wire_color": "Yellow/Red",
+        "location_zone": "Engine bay, LH intake manifold \u2014 TGV Angle Sensor LH signal",
+        "expected": "~0.5V\u20134.5V (via E2/F61 pin 10 BrY -> SMJ B2 -> ECM B13 BrY)"
+      },
+      {
+        "connector": "E54",
+        "pin": 3,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Engine bay, RH intake manifold \u2014 TGV Angle Sensor RH signal",
+        "expected": "~0.5V\u20134.5V (via E2/F61 pin 9 BrR -> SMJ B1 -> ECM B23 BrR)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E8",
+        "color": "Light Gray",
+        "rows": 2,
+        "columns": 2,
+        "pin_layout": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            null
+          ]
+        ],
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Engine Coolant Temperature (ECT) sensor & gauge thermometer.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BG",
+            "function": "Sensor ground (shared)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BY",
+            "function": "ECT signal to ECM B18",
+            "expected": "~0.5V hot / ~2.5V+ cold"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WG",
+            "function": "Coolant temp gauge sender",
+            "expected": "Variable resistance"
+          }
+        ]
+      },
+      {
+        "id": "E13",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Same 3-pin layout used on E13 (TPS), E21 (MAP), E50 (TGV LH), and E54 (TGV RH).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "5V reference from ECM B9 (Sb)",
+            "expected": "5.0V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BG",
+            "function": "Sensor ground (shared)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YG",
+            "function": "TPS signal to ECM B7 (Lg)",
+            "expected": "~0.5V closed / ~4.5V WOT"
+          }
+        ]
+      },
+      {
+        "id": "E21",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Manifold Pressure (MAP) sensor.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "5V reference from ECM B9 (Sb)",
+            "expected": "5.0V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BG",
+            "function": "Sensor ground (shared)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "Or",
+            "function": "MAP signal to ECM B8 (YB)",
+            "expected": "Pressure-dependent voltage"
+          }
+        ]
+      },
+      {
+        "id": "E50",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "TGV Angle Sensor LH.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "5V reference from ECM B9 (Sb)",
+            "expected": "5.0V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BG",
+            "function": "Sensor ground (shared)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YR",
+            "function": "TGV LH angle signal to ECM B13 (BrY)",
+            "expected": "~0.5V\u20134.5V"
+          }
+        ]
+      },
+      {
+        "id": "E54",
+        "color": "Black",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "TGV Angle Sensor RH.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "R",
+            "function": "5V reference from ECM B9 (Sb)",
+            "expected": "5.0V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BG",
+            "function": "Sensor ground (shared)",
+            "expected": "0V / ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "WR",
+            "function": "TGV RH angle signal to ECM B23 (BrR)",
+            "expected": "~0.5V\u20134.5V"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
     "splices": [],
     "fuses_relays": []
   }

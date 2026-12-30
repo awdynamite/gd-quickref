@@ -1,30 +1,20 @@
 (() => {
   const tabSpecs = document.getElementById('tab-specs');
   const tabNoStart = document.getElementById('tab-nostart');
+  const tabWiring = document.getElementById('tab-wiring');
   const viewSpecs = document.getElementById('view-specs');
   const viewNoStart = document.getElementById('view-nostart');
+  const viewWiring = document.getElementById('view-wiring');
   const specsControls = document.getElementById('specs-controls');
   const root = document.getElementById('nostart-root');
+  const wiringRoot = document.getElementById('wiring-root');
 
-  // Registry of diagnostic walk-throughs (add Audio, Lighting, etc. here later)
-  const WALKTHROUGHS = [
-    {
-      id: 'nostart',
-      title: 'No-Start Diagnostic',
-      desc: 'Battery, crank, starter signal, fuel prime, immobilizer & spark tree (with inline specs + wiring traces).',
-      file: './nostart_tree.json',
-      ready: true
-    }
-  ];
-
-  let inPicker = true;
   let treeData = null;
   let wiringData = null;
   let wiringLoadPromise = null;
   let historyStack = [];
   let currentId = null;
 
-  // Inject compact styling for wiring trace & pin grid (uses index.html theme vars)
   function injectWiringStyles() {
     if (document.getElementById('ns-wiring-styles')) return;
     const style = document.createElement('style');
@@ -251,70 +241,46 @@
     document.head.appendChild(style);
   }
 
-  // Toggle between Specs and Walk-Throughs
   function switchView(mode) {
-    const isNoStart = mode === 'nostart';
-    tabSpecs.classList.toggle('active', !isNoStart);
-    tabNoStart.classList.toggle('active', isNoStart);
-    tabSpecs.setAttribute('aria-selected', String(!isNoStart));
-    tabNoStart.setAttribute('aria-selected', String(isNoStart));
-    viewSpecs.hidden = isNoStart;
-    viewNoStart.hidden = !isNoStart;
-    if (specsControls) specsControls.hidden = isNoStart;
+    const isSpecs = mode === 'specs';
+    const isDiagnose = mode === 'nostart';
+    const isWiring = mode === 'wiring';
 
-    if (isNoStart) {
+    if (tabSpecs) {
+      tabSpecs.classList.toggle('active', isSpecs);
+      tabSpecs.setAttribute('aria-selected', String(isSpecs));
+    }
+    if (tabNoStart) {
+      tabNoStart.classList.toggle('active', isDiagnose);
+      tabNoStart.setAttribute('aria-selected', String(isDiagnose));
+    }
+    if (tabWiring) {
+      tabWiring.classList.toggle('active', isWiring);
+      tabWiring.setAttribute('aria-selected', String(isWiring));
+    }
+
+    if (viewSpecs) viewSpecs.hidden = !isSpecs;
+    if (viewNoStart) viewNoStart.hidden = !isDiagnose;
+    if (viewWiring) viewWiring.hidden = !isWiring;
+    if (specsControls) specsControls.hidden = !isSpecs;
+
+    if (isDiagnose) {
       injectWiringStyles();
-      if (inPicker) renderPicker();
-      else if (!treeData) loadTree();
+      if (!treeData) loadTree();
+    } else if (isWiring) {
+      injectWiringStyles();
+      renderWiringTab();
     }
   }
 
-  tabSpecs.addEventListener('click', () => switchView('specs'));
-  tabNoStart.addEventListener('click', () => switchView('nostart'));
+  tabSpecs?.addEventListener('click', () => switchView('specs'));
+  tabNoStart?.addEventListener('click', () => switchView('nostart'));
+  tabWiring?.addEventListener('click', () => switchView('wiring'));
 
-  // Landing picker screen inside Walk-Throughs tab
-  function renderPicker() {
-    inPicker = true;
-    const card = document.createElement('div');
-    card.className = 'ns-card';
-    card.innerHTML = `
-      <div class="ns-header"><span>Walk-Throughs</span></div>
-      <p class="ns-question">Choose a diagnostic walk-through:</p>
-    `;
-
-    const opts = document.createElement('div');
-    opts.className = 'ns-options';
-
-    WALKTHROUGHS.forEach((wt) => {
-      const btn = document.createElement('button');
-      btn.className = 'ns-opt-btn';
-      btn.style.textAlign = 'left';
-      btn.innerHTML = `
-        <div style="font-weight:700; color:#fff;">${wt.title}</div>
-        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${wt.desc}</div>
-      `;
-      btn.addEventListener('click', () => {
-        inPicker = false;
-        if (!treeData) loadTree(wt.file);
-        else {
-          currentId = treeData.start_node;
-          historyStack = [];
-          render();
-        }
-      });
-      opts.appendChild(btn);
-    });
-
-    card.appendChild(opts);
-    root.innerHTML = '';
-    root.appendChild(card);
-  }
-
-  // Lazy-load diagnostic tree JSON
-  async function loadTree(file = './nostart_tree.json') {
+  async function loadTree() {
     root.innerHTML = '<div class="ns-card">Loading diagnostic tree…</div>';
     try {
-      const res = await fetch(file);
+      const res = await fetch('./nostart_tree.json');
       treeData = await res.json();
       currentId = treeData.start_node;
       historyStack = [];
@@ -325,7 +291,6 @@
     }
   }
 
-  // Lazy-load wiring_cards.json only when a wiring drawer is opened
   function ensureWiringData() {
     if (wiringData) return Promise.resolve(wiringData);
     if (wiringLoadPromise) return wiringLoadPromise;
@@ -348,6 +313,75 @@
     return wiringLoadPromise;
   }
 
+  async function renderWiringTab() {
+    if (!wiringRoot) return;
+    wiringRoot.innerHTML = '<div class="ns-card">Loading wiring circuits…</div>';
+    const data = await ensureWiringData();
+    if (!data) {
+      wiringRoot.innerHTML = '<div class="ns-card">Wiring cards not available offline yet.</div>';
+      return;
+    }
+
+    const cards = Object.values(data).sort((a, b) =>
+      (a.circuit || '').localeCompare(b.circuit || '')
+    );
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ns-card';
+    wrap.innerHTML = `
+      <div class="ns-header">
+        <span>Wiring (${cards.length})</span>
+      </div>
+      <p class="ns-question">Tap any circuit to inspect its route trace and connector pin grid:</p>
+    `;
+
+    const list = document.createElement('div');
+    list.className = 'ns-options';
+
+    cards.forEach((wireCard) => {
+      const itemWrap = document.createElement('div');
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ns-opt-btn';
+      btn.style.display = 'flex';
+      btn.style.justifyContent = 'space-between';
+      btn.style.alignItems = 'center';
+      btn.style.gap = '8px';
+      btn.style.textAlign = 'left';
+      btn.innerHTML = `
+        <span>
+          <strong style="color:#fff;">${wireCard.circuit}</strong>
+          <span style="display:block; font-size:0.74rem; color:var(--text-muted); margin-top:2px;">
+            FSM WI-${wireCard.source_page}${wireCard.system ? ` · ${wireCard.system}` : ''}
+          </span>
+        </span>
+        <span class="ns-wire-badge">▾</span>
+      `;
+
+      const drawer = document.createElement('div');
+      drawer.hidden = true;
+
+      btn.addEventListener('click', () => {
+        const willOpen = drawer.hidden;
+        drawer.hidden = !willOpen;
+        btn.querySelector('.ns-wire-badge').textContent = willOpen ? '▴' : '▾';
+        if (willOpen && !drawer.dataset.loaded) {
+          renderWiringDrawer(drawer, wireCard);
+          drawer.dataset.loaded = 'true';
+        }
+      });
+
+      itemWrap.appendChild(btn);
+      itemWrap.appendChild(drawer);
+      list.appendChild(itemWrap);
+    });
+
+    wrap.appendChild(list);
+    wiringRoot.innerHTML = '';
+    wiringRoot.appendChild(wrap);
+  }
+
   function goTo(nextId) {
     if (!treeData?.nodes?.[nextId]) return;
     historyStack.push(currentId);
@@ -356,10 +390,7 @@
   }
 
   function goBack() {
-    if (historyStack.length === 0) {
-      renderPicker();
-      return;
-    }
+    if (historyStack.length === 0) return;
     currentId = historyStack.pop();
     render();
   }
@@ -370,7 +401,6 @@
     render();
   }
 
-  // Look up a spec record from masterDatabase (loaded by index.html)
   function findSpecById(specId) {
     if (typeof masterDatabase === 'undefined' || !Array.isArray(masterDatabase)) {
       return null;
@@ -378,7 +408,6 @@
     return masterDatabase.find((item) => item.id === specId) || null;
   }
 
-  // Build compact inline HTML using the app's existing card classes
   function buildInlineSpecHtml(item) {
     const isImperial = typeof useImperial !== 'undefined' ? useImperial : true;
     const title = item.component || item.symptom || item.item || item.system || 'Specification';
@@ -424,7 +453,6 @@
     `;
   }
 
-  // Render an interactive wiring card with ordered route hops + mirror-flippable pin grid
   function renderWiringDrawer(container, wireCard) {
     container.innerHTML = '';
 
@@ -438,7 +466,6 @@
     const wrap = document.createElement('div');
     wrap.className = 'ns-wire-drawer';
 
-    // Header
     const meta = document.createElement('div');
     meta.className = 'ns-wire-meta';
     meta.innerHTML = `
@@ -462,7 +489,6 @@
       wrap.appendChild(notes);
     }
 
-    // --- Route-Hop Trace ---
     const traceSection = document.createElement('div');
     const traceLabel = document.createElement('div');
     traceLabel.className = 'ns-section-label';
@@ -474,7 +500,6 @@
     traceSection.appendChild(traceList);
     wrap.appendChild(traceSection);
 
-    // --- App-Drawn Pin Grid ---
     const gridSection = document.createElement('div');
     const gridLabel = document.createElement('div');
     gridLabel.className = 'ns-section-label';
@@ -551,7 +576,6 @@
 
       connBox.innerHTML = '';
 
-      // Connector Header + Mirror Flip Toggle
       const ch = document.createElement('div');
       ch.className = 'ns-conn-header';
       ch.innerHTML = `
@@ -576,7 +600,6 @@
       sideText.textContent = `Viewing: ${sideLabel}`;
       connBox.appendChild(sideText);
 
-      // Pin Grid with latch reference + explicit pin_layout support + safety-net fallback
       const gridWrap = document.createElement('div');
       gridWrap.className = 'ns-pin-grid-wrap';
 
@@ -640,7 +663,6 @@
 
       gridWrap.appendChild(grid);
 
-      // Permanent safety net: append any populated_pins not rendered in the grid
       const missingPins = (conn.populated_pins || []).filter((p) => !renderedSet.has(p));
       if (missingPins.length > 0) {
         const extraWrap = document.createElement('div');
@@ -660,7 +682,6 @@
         connBox.appendChild(note);
       }
 
-      // Selected Pin Detail
       const pinInfo = (conn.pins || []).find((p) => p.pin === state.selectedPin);
       if (pinInfo) {
         const detail = document.createElement('div');
@@ -692,7 +713,7 @@
       <div class="ns-header">
         <span>${isResult ? 'Diagnosis / Check' : `Step ${stepNum}`}</span>
         <div class="ns-nav-btns">
-          <button class="ns-nav-btn" data-action="back">${historyStack.length > 0 ? 'Back' : 'All Walk-Throughs'}</button>
+          ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="back">Back</button>' : ''}
           ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="reset">Restart</button>' : ''}
         </div>
       </div>
@@ -737,7 +758,6 @@
       card.appendChild(ul);
     }
 
-    // Inline expandable related card drawers
     const specIds = Array.isArray(node.related_spec_ids)
       ? node.related_spec_ids
       : (node.related_spec_id ? [node.related_spec_id] : []);
@@ -767,7 +787,6 @@
       card.appendChild(drawer);
     });
 
-    // Inline expandable Wiring Trace + App-Drawn Pin Grid drawer
     if (node.related_wiring_id) {
       const wireBtn = document.createElement('button');
       wireBtn.className = 'ns-link-btn';
