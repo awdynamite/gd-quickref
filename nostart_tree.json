@@ -158,6 +158,7 @@
       "related_spec_ids": [
         "spec-gd-spark-plug-gap"
       ],
+      "related_wiring_id": "wire-gd-crank-cam-sensors",
       "options": [
         { "label": "No spark", "next_id": "res-no-spark-sensors" },
         { "label": "Yes — good spark, still won't fire", "next_id": "res-spark-ok-fuel" }
@@ -175,7 +176,8 @@
       ],
       "related_spec_ids": [
         "torq-gd-crankshaft-position-sensor"
-      ]
+      ],
+      "related_wiring_id": "wire-gd-crank-cam-sensors"
     },
     "res-spark-ok-fuel": {
       "id": "res-spark-ok-fuel",

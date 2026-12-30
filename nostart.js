@@ -6,6 +6,18 @@
   const specsControls = document.getElementById('specs-controls');
   const root = document.getElementById('nostart-root');
 
+  // Registry of diagnostic walk-throughs (add Audio, Lighting, etc. here later)
+  const WALKTHROUGHS = [
+    {
+      id: 'nostart',
+      title: 'No-Start Diagnostic',
+      desc: 'Battery, crank, starter signal, fuel prime, immobilizer & spark tree (with inline specs + wiring traces).',
+      file: './nostart_tree.json',
+      ready: true
+    }
+  ];
+
+  let inPicker = true;
   let treeData = null;
   let wiringData = null;
   let wiringLoadPromise = null;
@@ -18,11 +30,6 @@
     const style = document.createElement('style');
     style.id = 'ns-wiring-styles';
     style.textContent = `
-      .ns-drawer-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-      }
       .ns-wire-drawer {
         background: var(--bg-dark);
         border: 1px solid var(--border);
@@ -244,7 +251,7 @@
     document.head.appendChild(style);
   }
 
-  // Toggle between Specs and No-Start Tree
+  // Toggle between Specs and Walk-Throughs
   function switchView(mode) {
     const isNoStart = mode === 'nostart';
     tabSpecs.classList.toggle('active', !isNoStart);
@@ -257,18 +264,57 @@
 
     if (isNoStart) {
       injectWiringStyles();
-      if (!treeData) loadTree();
+      if (inPicker) renderPicker();
+      else if (!treeData) loadTree();
     }
   }
 
   tabSpecs.addEventListener('click', () => switchView('specs'));
   tabNoStart.addEventListener('click', () => switchView('nostart'));
 
+  // Landing picker screen inside Walk-Throughs tab
+  function renderPicker() {
+    inPicker = true;
+    const card = document.createElement('div');
+    card.className = 'ns-card';
+    card.innerHTML = `
+      <div class="ns-header"><span>Walk-Throughs</span></div>
+      <p class="ns-question">Choose a diagnostic walk-through:</p>
+    `;
+
+    const opts = document.createElement('div');
+    opts.className = 'ns-options';
+
+    WALKTHROUGHS.forEach((wt) => {
+      const btn = document.createElement('button');
+      btn.className = 'ns-opt-btn';
+      btn.style.textAlign = 'left';
+      btn.innerHTML = `
+        <div style="font-weight:700; color:#fff;">${wt.title}</div>
+        <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${wt.desc}</div>
+      `;
+      btn.addEventListener('click', () => {
+        inPicker = false;
+        if (!treeData) loadTree(wt.file);
+        else {
+          currentId = treeData.start_node;
+          historyStack = [];
+          render();
+        }
+      });
+      opts.appendChild(btn);
+    });
+
+    card.appendChild(opts);
+    root.innerHTML = '';
+    root.appendChild(card);
+  }
+
   // Lazy-load diagnostic tree JSON
-  async function loadTree() {
+  async function loadTree(file = './nostart_tree.json') {
     root.innerHTML = '<div class="ns-card">Loading diagnostic tree…</div>';
     try {
-      const res = await fetch('./nostart_tree.json');
+      const res = await fetch(file);
       treeData = await res.json();
       currentId = treeData.start_node;
       historyStack = [];
@@ -310,7 +356,10 @@
   }
 
   function goBack() {
-    if (historyStack.length === 0) return;
+    if (historyStack.length === 0) {
+      renderPicker();
+      return;
+    }
     currentId = historyStack.pop();
     render();
   }
@@ -397,6 +446,14 @@
       <div class="ns-wire-page">FSM WI-${wireCard.source_page}</div>
     `;
     wrap.appendChild(meta);
+
+    if (wireCard.note) {
+      const topNote = document.createElement('div');
+      topNote.className = 'ns-pin-detail';
+      topNote.style.marginBottom = '2px';
+      topNote.textContent = wireCard.note;
+      wrap.appendChild(topNote);
+    }
 
     if (wireCard.notes) {
       const notes = document.createElement('div');
@@ -508,7 +565,6 @@
       flipBtn.className = `ns-flip-btn${state.isMirrored ? ' flipped' : ''}`;
       flipBtn.textContent = `Flip: ${showingTerminal ? 'Terminal → Wire' : 'Wire → Terminal'}`;
       flipBtn.addEventListener('click', () => {
-        // Flip view while keeping state.selectedPin highlighted
         state.isMirrored = !state.isMirrored;
         drawConnector();
       });
@@ -520,7 +576,7 @@
       sideText.textContent = `Viewing: ${sideLabel}`;
       connBox.appendChild(sideText);
 
-      // Pin Grid with latch reference + horizontal mirror on flip
+      // Pin Grid with latch reference + explicit pin_layout support + safety-net fallback
       const gridWrap = document.createElement('div');
       gridWrap.className = 'ns-pin-grid-wrap';
 
@@ -531,41 +587,70 @@
         gridWrap.appendChild(latch);
       }
 
-      const rows = conn.rows || 1;
-      const cols = conn.columns || 1;
       const popSet = new Set(conn.populated_pins || []);
-      const grid = document.createElement('div');
-      grid.className = 'ns-pin-grid';
-      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(30px, 1fr))`;
+      const renderedSet = new Set();
 
-      for (let r = 0; r < rows; r++) {
-        const rowPins = [];
-        for (let c = 0; c < cols; c++) {
-          rowPins.push(r * cols + c + 1);
+      let matrix = [];
+      if (Array.isArray(conn.pin_layout) && conn.pin_layout.length > 0) {
+        matrix = conn.pin_layout.map((row) => [...row]);
+      } else {
+        const rows = conn.rows || 1;
+        const cols = conn.columns || 1;
+        for (let r = 0; r < rows; r++) {
+          const rowPins = [];
+          for (let c = 0; c < cols; c++) rowPins.push(r * cols + c + 1);
+          matrix.push(rowPins);
         }
-        // Mirror each row horizontally when flipped so pin numbering matches the opposite face
-        if (state.isMirrored) rowPins.reverse();
-
-        rowPins.forEach((pinNum) => {
-          const isPopulated = popSet.has(pinNum);
-          const isSelected = pinNum === state.selectedPin;
-          const cell = document.createElement('button');
-          cell.type = 'button';
-          cell.className = `ns-pin-cell${isPopulated ? ' populated' : ''}${isSelected ? ' selected' : ''}`;
-          cell.textContent = pinNum;
-          if (isPopulated) {
-            cell.addEventListener('click', () => {
-              state.selectedPin = pinNum;
-              drawConnector();
-            });
-          } else {
-            cell.disabled = true;
-          }
-          grid.appendChild(cell);
-        });
       }
 
+      const maxCols = Math.max(...matrix.map((r) => r.length), 1);
+      const grid = document.createElement('div');
+      grid.className = 'ns-pin-grid';
+      grid.style.gridTemplateColumns = `repeat(${maxCols}, minmax(30px, 1fr))`;
+
+      const makePinCell = (pinNum) => {
+        if (pinNum === null || pinNum === undefined) {
+          const empty = document.createElement('div');
+          empty.className = 'ns-pin-cell';
+          empty.style.visibility = 'hidden';
+          return empty;
+        }
+        renderedSet.add(pinNum);
+        const isPopulated = popSet.has(pinNum);
+        const isSelected = pinNum === state.selectedPin;
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = `ns-pin-cell${isPopulated ? ' populated' : ''}${isSelected ? ' selected' : ''}`;
+        cell.textContent = pinNum;
+        if (isPopulated) {
+          cell.addEventListener('click', () => {
+            state.selectedPin = pinNum;
+            drawConnector();
+          });
+        } else {
+          cell.disabled = true;
+        }
+        return cell;
+      };
+
+      matrix.forEach((row) => {
+        const displayRow = state.isMirrored ? [...row].reverse() : row;
+        displayRow.forEach((pinNum) => grid.appendChild(makePinCell(pinNum)));
+      });
+
       gridWrap.appendChild(grid);
+
+      // Permanent safety net: append any populated_pins not rendered in the grid
+      const missingPins = (conn.populated_pins || []).filter((p) => !renderedSet.has(p));
+      if (missingPins.length > 0) {
+        const extraWrap = document.createElement('div');
+        extraWrap.className = 'ns-pin-grid';
+        extraWrap.style.marginTop = '4px';
+        extraWrap.style.gridTemplateColumns = `repeat(${missingPins.length}, minmax(30px, 1fr))`;
+        missingPins.forEach((pinNum) => extraWrap.appendChild(makePinCell(pinNum)));
+        gridWrap.appendChild(extraWrap);
+      }
+
       connBox.appendChild(gridWrap);
 
       if (conn.note) {
@@ -607,7 +692,7 @@
       <div class="ns-header">
         <span>${isResult ? 'Diagnosis / Check' : `Step ${stepNum}`}</span>
         <div class="ns-nav-btns">
-          ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="back">Back</button>' : ''}
+          <button class="ns-nav-btn" data-action="back">${historyStack.length > 0 ? 'Back' : 'All Walk-Throughs'}</button>
           ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="reset">Restart</button>' : ''}
         </div>
       </div>
@@ -652,7 +737,7 @@
       card.appendChild(ul);
     }
 
-    // Inline expandable related card drawers (supports array related_spec_ids and legacy single related_spec_id)
+    // Inline expandable related card drawers
     const specIds = Array.isArray(node.related_spec_ids)
       ? node.related_spec_ids
       : (node.related_spec_id ? [node.related_spec_id] : []);
@@ -682,7 +767,7 @@
       card.appendChild(drawer);
     });
 
-    // Inline expandable Wiring Trace + App-Drawn Pin Grid drawer (lazy-loads wiring_cards.json)
+    // Inline expandable Wiring Trace + App-Drawn Pin Grid drawer
     if (node.related_wiring_id) {
       const wireBtn = document.createElement('button');
       wireBtn.className = 'ns-link-btn';
