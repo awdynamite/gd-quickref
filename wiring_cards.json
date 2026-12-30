@@ -1,0 +1,715 @@
+{
+  "wire-gd-starter-signal": {
+    "id": "wire-gd-starter-signal",
+    "circuit": "Starter signal",
+    "source_page": 69,
+    "alternate_source_pages": [80, 125, 126, 136],
+    "notes": "MT path shown in primary trace. AT path uses Inhibitor Switch (T7/T3/B12) instead of Starter Interlock Relay (B105) and Clutch Switch (B106). On models without security, Short Connector B59 bridges pins 2 (BY) and 6 (WR) directly to bypass the Interrupt Relay.",
+    "trace": [
+      {
+        "connector": "B72",
+        "pin": 3,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Ignition switch (ST terminal), steering column",
+        "expected": "12V only with key in START"
+      },
+      {
+        "connector": "B59",
+        "pin": 2,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Under dash, behind left side — Interrupt Relay (with security) or Short Connector (without security)",
+        "expected": "12V only with key in START"
+      },
+      {
+        "connector": "B59",
+        "pin": 6,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Under dash, behind left side — Interrupt Relay output (BY on Short Connector w/o security)",
+        "expected": "12V in START when security is disarmed"
+      },
+      {
+        "connector": "B105",
+        "pin": 37,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) switch input",
+        "expected": "12V in START (branches to relay coil pin 34)"
+      },
+      {
+        "connector": "B105",
+        "pin": 34,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) coil (+)",
+        "expected": "12V in START"
+      },
+      {
+        "connector": "B105",
+        "pin": 36,
+        "wire_color_code": "GY",
+        "wire_color": "Green/Yellow",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) coil (-) to Clutch Switch",
+        "expected": "0V (ground) when clutch pedal is depressed"
+      },
+      {
+        "connector": "B106",
+        "pin": 2,
+        "wire_color_code": "GY",
+        "wire_color": "Green/Yellow",
+        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT)",
+        "expected": "0V (ground) with clutch pressed; 12V open in START"
+      },
+      {
+        "connector": "B106",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) ground side",
+        "expected": "Continuity to body ground (GB-5 via GND-01)"
+      },
+      {
+        "connector": "B105",
+        "pin": 38,
+        "wire_color_code": "Y",
+        "wire_color": "Yellow",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay (MT) output",
+        "expected": "12V in START with clutch depressed"
+      },
+      {
+        "connector": "B14",
+        "pin": 1,
+        "wire_color_code": "Y",
+        "wire_color": "Yellow",
+        "location_zone": "Engine bay, top/rear of starter motor — solenoid signal spade terminal",
+        "expected": "12V in START with clutch depressed (or P/N on AT)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B72",
+        "color": "Blue",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4],
+        "pins": [
+          { "pin": 1, "wire_color_code": "W", "function": "Battery (+B) input", "expected": "12V constant" },
+          { "pin": 2, "wire_color_code": "Y", "function": "ACC output", "expected": "12V in ACC / ON" },
+          { "pin": 3, "wire_color_code": "WB", "function": "ST (Starter) output", "expected": "12V in START" },
+          { "pin": 4, "wire_color_code": "G", "function": "IG (Ignition) output", "expected": "12V in ON / START" }
+        ]
+      },
+      {
+        "id": "B59",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 4, 6],
+        "pins": [
+          { "pin": 1, "wire_color_code": "WB", "function": "Interrupt relay coil (+)", "expected": "12V in START" },
+          { "pin": 2, "wire_color_code": "WB", "function": "Interrupt relay switch input (w/ security) / BY (w/o security)", "expected": "12V in START" },
+          { "pin": 4, "wire_color_code": "RB", "function": "Security control module trigger", "expected": "Ground when disarmed" },
+          { "pin": 6, "wire_color_code": "WR", "function": "Output to Starter Interlock Relay / Inhibitor Switch (BY w/o security)", "expected": "12V in START" }
+        ]
+      },
+      {
+        "id": "B105",
+        "color": "Black",
+        "rows": 3,
+        "columns": 12,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [34, 36, 37, 38],
+        "note": "Part of the shared under-dash Relay Block (black). Only Starter Interlock Relay cavity pins (34, 36, 37, 38) are listed.",
+        "pins": [
+          { "pin": 34, "wire_color_code": "WR", "function": "Relay coil (+)", "expected": "12V in START" },
+          { "pin": 36, "wire_color_code": "GY", "function": "Relay coil (-) to Clutch Switch", "expected": "0V (ground) w/ clutch pressed" },
+          { "pin": 37, "wire_color_code": "WR", "function": "Relay switch input", "expected": "12V in START" },
+          { "pin": 38, "wire_color_code": "Y", "function": "Relay switch output to Starter B14", "expected": "12V in START w/ clutch pressed" }
+        ]
+      },
+      {
+        "id": "B106",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2],
+        "pins": [
+          { "pin": 1, "wire_color_code": "B", "function": "Ground return to GB-5", "expected": "0V / continuity to ground" },
+          { "pin": 2, "wire_color_code": "GY", "function": "From Starter Interlock Relay coil (-)", "expected": "0V w/ clutch pressed" }
+        ]
+      },
+      {
+        "id": "B14",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 1,
+        "latch_position": "side",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1],
+        "pins": [
+          { "pin": 1, "wire_color_code": "Y", "function": "Starter solenoid trigger spade", "expected": "12V in START" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GB-5", "location_zone": "Body ground (GND-01)", "source_page": 22 }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      { "name": "Starter Interlock Relay (MT)", "connector": "B105", "location_zone": "Under dash Relay Block (black)" },
+      { "name": "Interrupt Relay (w/ Security)", "connector": "B59", "location_zone": "Under dash, behind left side" }
+    ]
+  },
+  "wire-gd-battery-main-power": {
+    "id": "wire-gd-battery-main-power",
+    "circuit": "Battery / SBF Main Power",
+    "source_page": 16,
+    "alternate_source_pages": [17, 19, 130, 136],
+    "notes": "Main battery (+) feeds SBF-1 (80A) in the under-hood Main Fuse Box (M/B), which distributes constant 12V to SBF-2 (50A), SBF-3 (50A), SBF-4 (50A), SBF-5 (30A), and SBF-6 (30A). SBF-4 feeds the ignition switch (B72 pin 1) via F38/F46/B108.",
+    "trace": [
+      {
+        "connector": "BATTERY+",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, passenger/driver front corner — Battery positive post",
+        "expected": "12.4V–12.6V constant (resting); >9.6V cranking"
+      },
+      {
+        "connector": "M/B-SBF1",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) — SBF-1 (80A) slow-blow fuse",
+        "expected": "12V constant on both sides of fuse"
+      },
+      {
+        "connector": "F38",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, under-hood Main Fuse Box (M/B) — SBF-4 (50A) output to cabin",
+        "expected": "12V constant"
+      },
+      {
+        "connector": "F46",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Front-to-Bulkhead harness junction (mates with B108)",
+        "expected": "12V constant"
+      },
+      {
+        "connector": "B108",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Cabin side of Front-to-Bulkhead harness junction (mates with F46)",
+        "expected": "12V constant"
+      },
+      {
+        "connector": "B72",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Steering column — Ignition switch (+B input)",
+        "expected": "12V constant"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F34",
+        "color": "Black",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [2, 4],
+        "pins": [
+          { "pin": 2, "wire_color_code": "W", "function": "30A SBF Holder feed to M/B", "expected": "12V constant" },
+          { "pin": 4, "wire_color_code": "WR", "function": "SBF-8 (ABS control module) feed", "expected": "12V constant" }
+        ]
+      },
+      {
+        "id": "F36",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3],
+        "pins": [
+          { "pin": 1, "wire_color_code": "L", "function": "SBF-2 (50A) output (MB-11, Rear 12V acc)", "expected": "12V constant" },
+          { "pin": 2, "wire_color_code": "BW", "function": "SBF-6 (30A) output (MB-12, Power window breaker)", "expected": "12V constant" },
+          { "pin": 3, "wire_color_code": "R", "function": "SBF-3 (50A) output (MB-10 / F/B)", "expected": "12V constant" }
+        ]
+      },
+      {
+        "id": "F38",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 1,
+        "latch_position": "side",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1],
+        "pins": [
+          { "pin": 1, "wire_color_code": "W", "function": "SBF-4 (50A) main output to Ignition Switch (B72)", "expected": "12V constant" }
+        ]
+      },
+      {
+        "id": "F46",
+        "color": "Black",
+        "rows": 2,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2],
+        "pins": [
+          { "pin": 1, "wire_color_code": "W", "function": "Alternate main feed", "expected": "12V constant" },
+          { "pin": 2, "wire_color_code": "W", "function": "Main feed to B108 / Ignition Switch B72", "expected": "12V constant" }
+        ]
+      },
+      {
+        "id": "B72",
+        "color": "Blue",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4],
+        "pins": [
+          { "pin": 1, "wire_color_code": "W", "function": "Battery (+B) input", "expected": "12V constant" },
+          { "pin": 2, "wire_color_code": "Y", "function": "ACC output", "expected": "12V in ACC / ON" },
+          { "pin": 3, "wire_color_code": "WB", "function": "ST (Starter) output", "expected": "12V in START" },
+          { "pin": 4, "wire_color_code": "G", "function": "IG (Ignition) output", "expected": "12V in ON / START" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GB-1", "location_zone": "Front body ground (GND-01)", "source_page": 22 },
+      { "id": "GB-2", "location_zone": "Front body ground (GND-01)", "source_page": 22 }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      { "name": "SBF-1 (80A)", "connector": "M/B", "location_zone": "Under-hood Main Fuse Box" },
+      { "name": "SBF-2 (50A)", "connector": "M/B / F36 pin 1", "location_zone": "Under-hood Main Fuse Box" },
+      { "name": "SBF-3 (50A)", "connector": "M/B / F36 pin 3", "location_zone": "Under-hood Main Fuse Box" },
+      { "name": "SBF-4 (50A)", "connector": "M/B / F38", "location_zone": "Under-hood Main Fuse Box" },
+      { "name": "SBF-5 (30A)", "connector": "M/B / F68", "location_zone": "Under-hood Main Fuse Box" },
+      { "name": "SBF-6 (30A)", "connector": "M/B / F36 pin 2", "location_zone": "Under-hood Main Fuse Box" }
+    ]
+  },
+  "wire-gd-clutch-interlock": {
+    "id": "wire-gd-clutch-interlock",
+    "circuit": "Clutch Interlock (MT)",
+    "source_page": 69,
+    "alternate_source_pages": [22, 80, 125, 136],
+    "notes": "MT vehicles only. When the clutch pedal is depressed, B106 closes to ground (GB-5), energizing the Starter Interlock Relay coil in B105 (pins 34 & 36). Do not confuse B106 (Natural, starter interlock) with B107 (Blue, cruise control cancel switch).",
+    "trace": [
+      {
+        "connector": "B105",
+        "pin": 34,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay coil (+)",
+        "expected": "12V in START"
+      },
+      {
+        "connector": "B105",
+        "pin": 36,
+        "wire_color_code": "GY",
+        "wire_color": "Green/Yellow",
+        "location_zone": "Under dash, Relay Block (black) — Starter Interlock Relay coil (-)",
+        "expected": "0V (ground) with clutch pressed; ~12V open in START"
+      },
+      {
+        "connector": "B106",
+        "pin": 2,
+        "wire_color_code": "GY",
+        "wire_color": "Green/Yellow",
+        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) input",
+        "expected": "0V (ground) with clutch pedal fully depressed"
+      },
+      {
+        "connector": "B106",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Clutch pedal bracket, under dash — Clutch Switch (MT) ground side",
+        "expected": "Continuity to body ground (GB-5)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B106",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2],
+        "pins": [
+          { "pin": 1, "wire_color_code": "B", "function": "Ground return to GB-5", "expected": "0V / continuity to chassis ground" },
+          { "pin": 2, "wire_color_code": "GY", "function": "Ground trigger from Starter Interlock Relay pin 36", "expected": "0V w/ clutch pressed" }
+        ]
+      },
+      {
+        "id": "B105",
+        "color": "Black",
+        "rows": 3,
+        "columns": 12,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [34, 36, 37, 38],
+        "note": "Shared under-dash Relay Block (black). Starter Interlock Relay occupies cavities 34, 36, 37, and 38.",
+        "pins": [
+          { "pin": 34, "wire_color_code": "WR", "function": "Coil (+)", "expected": "12V in START" },
+          { "pin": 36, "wire_color_code": "GY", "function": "Coil (-) to Clutch Switch B106 pin 2", "expected": "0V w/ clutch pressed" },
+          { "pin": 37, "wire_color_code": "WR", "function": "Switch input", "expected": "12V in START" },
+          { "pin": 38, "wire_color_code": "Y", "function": "Switch output to Starter B14", "expected": "12V in START w/ clutch pressed" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GB-5", "location_zone": "Body ground (GND-01)", "source_page": 22 }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      { "name": "Starter Interlock Relay (MT)", "connector": "B105", "location_zone": "Under dash, Relay Block (black)" }
+    ]
+  },
+  "wire-gd-fuel-pump-relay": {
+    "id": "wire-gd-fuel-pump-relay",
+    "circuit": "Fuel Pump Relay",
+    "source_page": 67,
+    "alternate_source_pages": [23, 78, 136, 150],
+    "notes": "Turbo models route B46 pin 4 (BY) through the Fuel Pump Controller (R122) in the rear before feeding the pump. Non-Turbo models feed the pump directly from B46 pin 4 via R1/B97 -> R46/R67 -> R58 pin 1.",
+    "trace": [
+      {
+        "connector": "B46",
+        "pin": 1,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) coil (+)",
+        "expected": "12V with key ON (from F/B Fuse No. 11 / FB-20)"
+      },
+      {
+        "connector": "B46",
+        "pin": 2,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) switch (+B input)",
+        "expected": "12V constant (from Main Relay)"
+      },
+      {
+        "connector": "B46",
+        "pin": 3,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) coil (-)",
+        "expected": "0V (ground) via GB-4 (GND-02) on Turbo models"
+      },
+      {
+        "connector": "B46",
+        "pin": 4,
+        "wire_color_code": "BY",
+        "wire_color": "Black/Yellow",
+        "location_zone": "Under dash, Relay Block — Fuel Pump Relay (green) output",
+        "expected": "12V for ~2 sec on key ON prime, and while cranking/running"
+      },
+      {
+        "connector": "B97",
+        "pin": 7,
+        "wire_color_code": "BY",
+        "wire_color": "Black/Yellow",
+        "location_zone": "Rear bulkhead-to-rear harness connector (mates with R1)",
+        "expected": "12V during prime / cranking"
+      },
+      {
+        "connector": "R122",
+        "pin": 10,
+        "wire_color_code": "BY",
+        "wire_color": "Black/Yellow",
+        "location_zone": "Rear quarter / luggage area — Fuel Pump Controller (Turbo only) power input",
+        "expected": "12V during prime / cranking"
+      },
+      {
+        "connector": "R58",
+        "pin": 1,
+        "wire_color_code": "BR",
+        "wire_color": "Black/Red",
+        "location_zone": "Under rear seat access panel — Fuel Pump Assembly connector (+)",
+        "expected": "12V (modulated on Turbo via R122 pin 7 BOr -> R46 pin 1)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B46",
+        "color": "Green",
+        "rows": 2,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4],
+        "pins": [
+          { "pin": 1, "wire_color_code": "GR", "function": "Coil (+) from F/B Fuse No. 11 (IG)", "expected": "12V key ON" },
+          { "pin": 2, "wire_color_code": "LR", "function": "Switch (+B) input from Main Relay", "expected": "12V when Main Relay energized" },
+          { "pin": 3, "wire_color_code": "B", "function": "Coil (-) to ground GB-4 (Turbo)", "expected": "0V / ground" },
+          { "pin": 4, "wire_color_code": "BY", "function": "Output to Fuel Pump Controller / Pump", "expected": "12V prime & cranking" }
+        ]
+      },
+      {
+        "id": "R122",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 5,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [5, 6, 7, 8, 9, 10],
+        "note": "Turbo models only. Controls pump duty cycle.",
+        "pins": [
+          { "pin": 5, "wire_color_code": "B", "function": "Ground (GB-7 via GND-03)", "expected": "0V / ground" },
+          { "pin": 6, "wire_color_code": "BW", "function": "Fuel pump (-) return from R46 pin 2", "expected": "Switched ground" },
+          { "pin": 7, "wire_color_code": "BOr", "function": "Fuel pump (+) output to R46 pin 1", "expected": "12V PWM during prime/run" },
+          { "pin": 8, "wire_color_code": "VW", "function": "Diagnostic/control signal from ECM", "expected": "ECM signal" },
+          { "pin": 9, "wire_color_code": "LgR", "function": "Control signal from ECM", "expected": "ECM signal" },
+          { "pin": 10, "wire_color_code": "BY", "function": "Power input from Fuel Pump Relay B46 pin 4", "expected": "12V prime & cranking" }
+        ]
+      },
+      {
+        "id": "R58",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4, 5, 6],
+        "pins": [
+          { "pin": 1, "wire_color_code": "BR", "function": "Fuel pump motor (+)", "expected": "12V prime / run" },
+          { "pin": 2, "wire_color_code": "RY", "function": "Fuel level sender signal", "expected": "Variable resistance" },
+          { "pin": 3, "wire_color_code": "L", "function": "Fuel level sender ground/return", "expected": "Low ohms to ground" },
+          { "pin": 4, "wire_color_code": "B", "function": "Fuel pump motor ground", "expected": "0V / ground" },
+          { "pin": 5, "wire_color_code": "BY", "function": "Fuel temperature sensor signal", "expected": "Thermistor resistance" },
+          { "pin": 6, "wire_color_code": "LB", "function": "Fuel temperature sensor return", "expected": "ECM sensor ground" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GB-4", "location_zone": "Body ground (GND-02)", "source_page": 23 },
+      { "id": "GB-7", "location_zone": "Rear body ground (GND-03)", "source_page": 24 }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      { "name": "Fuel Pump Relay", "connector": "B46", "location_zone": "Under dash, green 4-pin relay" },
+      { "name": "F/B Fuse No. 11 (IG)", "connector": "FB-20", "location_zone": "Cabin Fuse & Relay Box (F/B)" }
+    ]
+  },
+  "wire-gd-ecu-main-relay": {
+    "id": "wire-gd-ecu-main-relay",
+    "circuit": "ECU Main Relay",
+    "source_page": 69,
+    "alternate_source_pages": [23, 80, 136],
+    "notes": "6-pole brown relay (B47) under the dash. Energized when the ECM grounds/triggers pin 2 (LgW). Feeds constant-switched 12V to the Fuel Pump Relay (LR, pin 5), injectors/solenoids (YR, pin 4), and ECM backup/power (YL, pin 3).",
+    "trace": [
+      {
+        "connector": "F44",
+        "pin": 2,
+        "wire_color_code": "BR",
+        "wire_color": "Black/Red",
+        "location_zone": "Front-to-Bulkhead harness junction (mates with B61) — from SBF-5 (30A)",
+        "expected": "12V constant"
+      },
+      {
+        "connector": "B47",
+        "pin": 6,
+        "wire_color_code": "BR",
+        "wire_color": "Black/Red",
+        "location_zone": "Under dash — Main Relay (brown) switch (+B) input",
+        "expected": "12V constant"
+      },
+      {
+        "connector": "B47",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Under dash — Main Relay (brown) coil ground",
+        "expected": "0V / continuity to GB-4 (GND-02)"
+      },
+      {
+        "connector": "B47",
+        "pin": 2,
+        "wire_color_code": "LgW",
+        "wire_color": "Light Green/White",
+        "location_zone": "Under dash — Main Relay (brown) coil trigger from ECM (B134 pin A6 on Turbo)",
+        "expected": "12V with key ON to energize relay"
+      },
+      {
+        "connector": "B47",
+        "pin": 5,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Under dash — Main Relay output to Fuel Pump Relay (B46 pin 2)",
+        "expected": "12V with key ON / cranking"
+      },
+      {
+        "connector": "B47",
+        "pin": 3,
+        "wire_color_code": "YL",
+        "wire_color": "Yellow/Blue",
+        "location_zone": "Under dash — Main Relay output to ECM (B137 pins D2, D3 on Turbo)",
+        "expected": "12V with key ON / cranking"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B47",
+        "color": "Brown",
+        "rows": 3,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4, 5, 6],
+        "pins": [
+          { "pin": 1, "wire_color_code": "B", "function": "Coil (-) ground (GB-4)", "expected": "0V / ground" },
+          { "pin": 2, "wire_color_code": "LgW", "function": "Coil (+) trigger from ECM", "expected": "12V key ON" },
+          { "pin": 3, "wire_color_code": "YL", "function": "Switched output to ECM power pins", "expected": "12V key ON / cranking" },
+          { "pin": 4, "wire_color_code": "YR", "function": "Switched output to engine actuators/injectors", "expected": "12V key ON / cranking" },
+          { "pin": 5, "wire_color_code": "LR", "function": "Switched output to Fuel Pump Relay B46 pin 2", "expected": "12V key ON / cranking" },
+          { "pin": 6, "wire_color_code": "BR", "function": "Battery (+B) input from SBF-5 (30A)", "expected": "12V constant" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GB-4", "location_zone": "Body ground (GND-02)", "source_page": 23 }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      { "name": "Main Relay", "connector": "B47", "location_zone": "Under dash, brown 6-pin relay" },
+      { "name": "SBF-5 (30A)", "connector": "M/B / F44 pin 2", "location_zone": "Under-hood Main Fuse Box" }
+    ]
+  },
+  "wire-gd-crank-cam-sensors": {
+    "id": "wire-gd-crank-cam-sensors",
+    "circuit": "Crankshaft & Camshaft Position Sensors (Turbo)",
+    "source_page": 73,
+    "alternate_source_pages": [84, 139, 141],
+    "notes": "Turbo (EJ205) pinout shown. Shielded 2-wire VR sensors sharing shield ground at GE-2 via E1/B20. Dead crank sensor (E10 / P0335) causes no spark AND no injector pulse. Non-Turbo uses E10 (Y/Or) and E15 (B/W) through E2/B21.",
+    "trace": [
+      {
+        "connector": "E10",
+        "pin": 1,
+        "wire_color_code": "OrL",
+        "wire_color": "Orange/Blue",
+        "location_zone": "Front top of engine block, under alternator — Crankshaft Position Sensor pin 1",
+        "expected": "AC pulsing signal while cranking"
+      },
+      {
+        "connector": "E1",
+        "pin": 4,
+        "wire_color_code": "OrL",
+        "wire_color": "Orange/Blue",
+        "location_zone": "Engine-to-Bulkhead harness junction (mates with B20)",
+        "expected": "Transitions to White (W) on bulkhead side"
+      },
+      {
+        "connector": "B135",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "ECM Connector B — Crankshaft Position Sensor (+)",
+        "expected": "AC pulsing signal while cranking"
+      },
+      {
+        "connector": "E10",
+        "pin": 2,
+        "wire_color_code": "WL",
+        "wire_color": "White/Blue",
+        "location_zone": "Front top of engine block, under alternator — Crankshaft Position Sensor pin 2",
+        "expected": "Sensor return to ECM B135 pin 11 (G on bulkhead side via E1/B20 pin 3)"
+      },
+      {
+        "connector": "E15",
+        "pin": 1,
+        "wire_color_code": "Or",
+        "wire_color": "Orange",
+        "location_zone": "Driver-side timing belt cover — Camshaft Position Sensor pin 1",
+        "expected": "AC pulsing signal while cranking (transitions to R via E1/B20 pin 2)"
+      },
+      {
+        "connector": "B135",
+        "pin": 1,
+        "wire_color_code": "R",
+        "wire_color": "Red",
+        "location_zone": "ECM Connector B — Camshaft Position Sensor (+)",
+        "expected": "AC pulsing signal while cranking"
+      },
+      {
+        "connector": "E15",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Driver-side timing belt cover — Camshaft Position Sensor pin 2",
+        "expected": "Sensor return to ECM B135 pin 10 (B on bulkhead side via E1/B20 pin 1)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E10",
+        "color": "Light Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2],
+        "pins": [
+          { "pin": 1, "wire_color_code": "OrL", "function": "Crank sensor signal (+)", "expected": "AC pulse cranking" },
+          { "pin": 2, "wire_color_code": "WL", "function": "Crank sensor return (-)", "expected": "Return to ECM B135 pin 11" }
+        ]
+      },
+      {
+        "id": "E15",
+        "color": "Light Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2],
+        "pins": [
+          { "pin": 1, "wire_color_code": "Or", "function": "Cam sensor signal (+)", "expected": "AC pulse cranking" },
+          { "pin": 2, "wire_color_code": "W", "function": "Cam sensor return (-)", "expected": "Return to ECM B135 pin 10" }
+        ]
+      },
+      {
+        "id": "E1",
+        "color": "Light Gray",
+        "rows": 3,
+        "columns": 4,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [1, 2, 3, 4, 6],
+        "note": "Engine-to-bulkhead junction (mates with B20). Also carries Knock Sensor (E14) on pin 6 (RL -> W).",
+        "pins": [
+          { "pin": 1, "wire_color_code": "W", "function": "Cam sensor return (to B135 pin 10, B)", "expected": "Continuity" },
+          { "pin": 2, "wire_color_code": "Or", "function": "Cam sensor signal (to B135 pin 1, R)", "expected": "AC pulse cranking" },
+          { "pin": 3, "wire_color_code": "WL", "function": "Crank sensor return (to B135 pin 11, G)", "expected": "Continuity" },
+          { "pin": 4, "wire_color_code": "OrL", "function": "Crank sensor signal (to B135 pin 2, W)", "expected": "AC pulse cranking" },
+          { "pin": 6, "wire_color_code": "RL", "function": "Knock sensor signal (to B135 pin 4, W)", "expected": "Shielded signal" }
+        ]
+      }
+    ],
+    "grounds": [
+      { "id": "GE-2", "location_zone": "Engine ground — sensor wire shield drain (GND)", "source_page": 73 }
+    ],
+    "splices": [],
+    "fuses_relays": []
+  }
+}

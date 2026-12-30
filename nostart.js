@@ -7,8 +7,242 @@
   const root = document.getElementById('nostart-root');
 
   let treeData = null;
+  let wiringData = null;
+  let wiringLoadPromise = null;
   let historyStack = [];
   let currentId = null;
+
+  // Inject compact styling for wiring trace & pin grid (uses index.html theme vars)
+  function injectWiringStyles() {
+    if (document.getElementById('ns-wiring-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'ns-wiring-styles';
+    style.textContent = `
+      .ns-drawer-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .ns-wire-drawer {
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .ns-wire-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ns-wire-title {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .ns-wire-page {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        background: var(--badge-bg);
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      .ns-wire-notes {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+      }
+      .ns-section-label {
+        font-size: 0.72rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--accent);
+        margin-bottom: 4px;
+      }
+      .ns-trace-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .ns-hop {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px 10px;
+        cursor: pointer;
+        text-align: left;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        transition: border-color 0.15s ease, background 0.15s ease;
+      }
+      .ns-hop.active {
+        border-color: var(--accent);
+        background: var(--accent-subtle, rgba(255, 107, 0, 0.15));
+      }
+      .ns-hop-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        color: #fff;
+      }
+      .ns-wire-badge {
+        font-family: monospace;
+        font-size: 0.74rem;
+        padding: 2px 6px;
+        border-radius: 4px;
+        background: var(--badge-bg);
+        color: var(--accent);
+        border: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .ns-hop-sub {
+        font-size: 0.76rem;
+        color: var(--text-muted);
+      }
+      .ns-hop-exp {
+        font-size: 0.76rem;
+        color: #72a87f;
+        font-weight: 600;
+      }
+      .ns-conn-box {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .ns-conn-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .ns-conn-id {
+        font-size: 0.88rem;
+        font-weight: 800;
+        color: #fff;
+      }
+      .ns-conn-color {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        margin-left: 4px;
+      }
+      .ns-flip-btn {
+        background: var(--badge-bg);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 6px;
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ns-flip-btn:active,
+      .ns-flip-btn.flipped {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+      .ns-pin-grid-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        overflow-x: auto;
+        padding: 4px 0;
+      }
+      .ns-latch {
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        color: var(--text-muted);
+        background: var(--badge-bg);
+        border: 1px solid var(--border);
+        padding: 2px 14px;
+        border-radius: 4px;
+        text-transform: uppercase;
+      }
+      .ns-pin-grid {
+        display: grid;
+        gap: 4px;
+        padding: 6px;
+        background: var(--bg-dark);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      .ns-pin-cell {
+        min-width: 30px;
+        height: 30px;
+        border-radius: 4px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-muted);
+        font-size: 0.72rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: default;
+        opacity: 0.35;
+      }
+      .ns-pin-cell.populated {
+        opacity: 1;
+        background: var(--badge-bg);
+        color: var(--text);
+        cursor: pointer;
+      }
+      .ns-pin-cell.selected {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #000;
+        opacity: 1;
+      }
+      .ns-pin-detail {
+        background: var(--bg-dark);
+        border-left: 3px solid var(--accent);
+        padding: 7px 10px;
+        border-radius: 0 4px 4px 0;
+        font-size: 0.78rem;
+        color: var(--text);
+        line-height: 1.4;
+      }
+      .ns-conn-pills {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .ns-conn-pill {
+        background: var(--badge-bg);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        border-radius: 999px;
+        padding: 4px 10px;
+        font-size: 0.74rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .ns-conn-pill.active {
+        border-color: var(--accent);
+        color: var(--accent);
+        background: var(--accent-subtle, rgba(255, 107, 0, 0.15));
+      }
+    `;
+    document.head.appendChild(style);
+  }
 
   // Toggle between Specs and No-Start Tree
   function switchView(mode) {
@@ -21,13 +255,16 @@
     viewNoStart.hidden = !isNoStart;
     if (specsControls) specsControls.hidden = isNoStart;
 
-    if (isNoStart && !treeData) loadTree();
+    if (isNoStart) {
+      injectWiringStyles();
+      if (!treeData) loadTree();
+    }
   }
 
   tabSpecs.addEventListener('click', () => switchView('specs'));
   tabNoStart.addEventListener('click', () => switchView('nostart'));
 
-  // Lazy-load JSON only when user opens the tab
+  // Lazy-load diagnostic tree JSON
   async function loadTree() {
     root.innerHTML = '<div class="ns-card">Loading diagnostic tree…</div>';
     try {
@@ -40,6 +277,29 @@
       root.innerHTML = '<div class="ns-card">Could not load nostart_tree.json offline.</div>';
       console.error(err);
     }
+  }
+
+  // Lazy-load wiring_cards.json only when a wiring drawer is opened
+  function ensureWiringData() {
+    if (wiringData) return Promise.resolve(wiringData);
+    if (wiringLoadPromise) return wiringLoadPromise;
+
+    wiringLoadPromise = fetch('./wiring_cards.json')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((json) => {
+        wiringData = json;
+        return wiringData;
+      })
+      .catch((err) => {
+        console.error('Could not load wiring_cards.json:', err);
+        wiringLoadPromise = null;
+        return null;
+      });
+
+    return wiringLoadPromise;
   }
 
   function goTo(nextId) {
@@ -113,6 +373,224 @@
         ${warningsHtml}
       </div>
     `;
+  }
+
+  // Render an interactive wiring card with ordered route hops + mirror-flippable pin grid
+  function renderWiringDrawer(container, wireCard) {
+    container.innerHTML = '';
+
+    const state = {
+      activeHopIdx: 0,
+      activeConnId: wireCard.connectors?.[0]?.id || null,
+      selectedPin: wireCard.connectors?.[0]?.populated_pins?.[0] ?? null,
+      isMirrored: false
+    };
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ns-wire-drawer';
+
+    // Header
+    const meta = document.createElement('div');
+    meta.className = 'ns-wire-meta';
+    meta.innerHTML = `
+      <div class="ns-wire-title">${wireCard.circuit}</div>
+      <div class="ns-wire-page">FSM WI-${wireCard.source_page}</div>
+    `;
+    wrap.appendChild(meta);
+
+    if (wireCard.notes) {
+      const notes = document.createElement('div');
+      notes.className = 'ns-wire-notes';
+      notes.textContent = wireCard.notes;
+      wrap.appendChild(notes);
+    }
+
+    // --- Route-Hop Trace ---
+    const traceSection = document.createElement('div');
+    const traceLabel = document.createElement('div');
+    traceLabel.className = 'ns-section-label';
+    traceLabel.textContent = 'Route Trace (tap a hop to inspect pin)';
+    traceSection.appendChild(traceLabel);
+
+    const traceList = document.createElement('div');
+    traceList.className = 'ns-trace-list';
+    traceSection.appendChild(traceList);
+    wrap.appendChild(traceSection);
+
+    // --- App-Drawn Pin Grid ---
+    const gridSection = document.createElement('div');
+    const gridLabel = document.createElement('div');
+    gridLabel.className = 'ns-section-label';
+    gridLabel.textContent = 'Connector Pin Grid';
+    gridSection.appendChild(gridLabel);
+
+    const connPills = document.createElement('div');
+    connPills.className = 'ns-conn-pills';
+    connPills.style.marginBottom = '8px';
+    gridSection.appendChild(connPills);
+
+    const connBox = document.createElement('div');
+    connBox.className = 'ns-conn-box';
+    gridSection.appendChild(connBox);
+    wrap.appendChild(gridSection);
+
+    function drawTrace() {
+      traceList.innerHTML = '';
+      (wireCard.trace || []).forEach((hop, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ns-hop${idx === state.activeHopIdx ? ' active' : ''}`;
+        btn.innerHTML = `
+          <div class="ns-hop-top">
+            <span>${idx + 1}. ${hop.connector} — Pin ${hop.pin}</span>
+            <span class="ns-wire-badge">${hop.wire_color_code} · ${hop.wire_color}</span>
+          </div>
+          <div class="ns-hop-sub">${hop.location_zone}</div>
+          <div class="ns-hop-exp">Expect: ${hop.expected}</div>
+        `;
+        btn.addEventListener('click', () => {
+          state.activeHopIdx = idx;
+          const matchingConn = (wireCard.connectors || []).find((c) => c.id === hop.connector);
+          if (matchingConn) {
+            state.activeConnId = matchingConn.id;
+            state.selectedPin = hop.pin;
+          }
+          drawTrace();
+          drawConnector();
+        });
+        traceList.appendChild(btn);
+      });
+    }
+
+    function drawConnector() {
+      const connectors = wireCard.connectors || [];
+      connPills.innerHTML = '';
+      connectors.forEach((c) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = `ns-conn-pill${c.id === state.activeConnId ? ' active' : ''}`;
+        pill.textContent = c.id;
+        pill.addEventListener('click', () => {
+          state.activeConnId = c.id;
+          state.selectedPin = c.populated_pins?.[0] ?? null;
+          drawConnector();
+        });
+        connPills.appendChild(pill);
+      });
+
+      const conn = connectors.find((c) => c.id === state.activeConnId) || connectors[0];
+      if (!conn) {
+        connBox.innerHTML = '<div class="ns-wire-notes">No pin grid geometry for this circuit.</div>';
+        return;
+      }
+
+      const defaultSide = conn.view_side_default || 'terminal_side';
+      const showingTerminal = state.isMirrored
+        ? defaultSide !== 'terminal_side'
+        : defaultSide === 'terminal_side';
+      const sideLabel = showingTerminal
+        ? 'Terminal Side (Male / Front)'
+        : 'Wire Side (Female / Back-probe)';
+
+      connBox.innerHTML = '';
+
+      // Connector Header + Mirror Flip Toggle
+      const ch = document.createElement('div');
+      ch.className = 'ns-conn-header';
+      ch.innerHTML = `
+        <div>
+          <span class="ns-conn-id">${conn.id}</span>
+          ${conn.color ? `<span class="ns-conn-color">(${conn.color})</span>` : ''}
+        </div>
+      `;
+      const flipBtn = document.createElement('button');
+      flipBtn.type = 'button';
+      flipBtn.className = `ns-flip-btn${state.isMirrored ? ' flipped' : ''}`;
+      flipBtn.textContent = `Flip: ${showingTerminal ? 'Terminal → Wire' : 'Wire → Terminal'}`;
+      flipBtn.addEventListener('click', () => {
+        // Flip view while keeping state.selectedPin highlighted
+        state.isMirrored = !state.isMirrored;
+        drawConnector();
+      });
+      ch.appendChild(flipBtn);
+      connBox.appendChild(ch);
+
+      const sideText = document.createElement('div');
+      sideText.className = 'ns-wire-notes';
+      sideText.textContent = `Viewing: ${sideLabel}`;
+      connBox.appendChild(sideText);
+
+      // Pin Grid with latch reference + horizontal mirror on flip
+      const gridWrap = document.createElement('div');
+      gridWrap.className = 'ns-pin-grid-wrap';
+
+      if ((conn.latch_position || 'top') === 'top') {
+        const latch = document.createElement('div');
+        latch.className = 'ns-latch';
+        latch.textContent = 'Latch / Lock';
+        gridWrap.appendChild(latch);
+      }
+
+      const rows = conn.rows || 1;
+      const cols = conn.columns || 1;
+      const popSet = new Set(conn.populated_pins || []);
+      const grid = document.createElement('div');
+      grid.className = 'ns-pin-grid';
+      grid.style.gridTemplateColumns = `repeat(${cols}, minmax(30px, 1fr))`;
+
+      for (let r = 0; r < rows; r++) {
+        const rowPins = [];
+        for (let c = 0; c < cols; c++) {
+          rowPins.push(r * cols + c + 1);
+        }
+        // Mirror each row horizontally when flipped so pin numbering matches the opposite face
+        if (state.isMirrored) rowPins.reverse();
+
+        rowPins.forEach((pinNum) => {
+          const isPopulated = popSet.has(pinNum);
+          const isSelected = pinNum === state.selectedPin;
+          const cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = `ns-pin-cell${isPopulated ? ' populated' : ''}${isSelected ? ' selected' : ''}`;
+          cell.textContent = pinNum;
+          if (isPopulated) {
+            cell.addEventListener('click', () => {
+              state.selectedPin = pinNum;
+              drawConnector();
+            });
+          } else {
+            cell.disabled = true;
+          }
+          grid.appendChild(cell);
+        });
+      }
+
+      gridWrap.appendChild(grid);
+      connBox.appendChild(gridWrap);
+
+      if (conn.note) {
+        const note = document.createElement('div');
+        note.className = 'ns-wire-notes';
+        note.textContent = conn.note;
+        connBox.appendChild(note);
+      }
+
+      // Selected Pin Detail
+      const pinInfo = (conn.pins || []).find((p) => p.pin === state.selectedPin);
+      if (pinInfo) {
+        const detail = document.createElement('div');
+        detail.className = 'ns-pin-detail';
+        detail.innerHTML = `
+          <strong>Pin ${pinInfo.pin} (${pinInfo.wire_color_code}):</strong> ${pinInfo.function}<br>
+          <span style="color:#72a87f;">Expect: ${pinInfo.expected}</span>
+        `;
+        connBox.appendChild(detail);
+      }
+    }
+
+    drawTrace();
+    drawConnector();
+    container.appendChild(wrap);
   }
 
   function render() {
@@ -196,7 +674,6 @@
         drawer.hidden = !willOpen;
         specBtn.textContent = willOpen ? 'Hide Related Card ▴' : 'View Related Card ▾';
         if (willOpen) {
-          // Re-render inner HTML so unit toggle changes (FT-LBS / NM) stay synced
           drawer.innerHTML = buildInlineSpecHtml(specItem);
         }
       });
@@ -205,7 +682,36 @@
       card.appendChild(drawer);
     });
 
-    // related_wiring_id values in the tree are reserved seeds for the v2 wire-trace feature. Intentionally not rendered yet — no wiring data file exists.
+    // Inline expandable Wiring Trace + App-Drawn Pin Grid drawer (lazy-loads wiring_cards.json)
+    if (node.related_wiring_id) {
+      const wireBtn = document.createElement('button');
+      wireBtn.className = 'ns-link-btn';
+      wireBtn.textContent = 'View Wiring Trace ▾';
+
+      const wireDrawer = document.createElement('div');
+      wireDrawer.hidden = true;
+
+      wireBtn.addEventListener('click', async () => {
+        const willOpen = wireDrawer.hidden;
+        wireDrawer.hidden = !willOpen;
+        wireBtn.textContent = willOpen ? 'Hide Wiring Trace ▴' : 'View Wiring Trace ▾';
+
+        if (willOpen && !wireDrawer.dataset.loaded) {
+          wireDrawer.innerHTML = '<div class="ns-wire-drawer">Loading wiring trace…</div>';
+          const data = await ensureWiringData();
+          const wireCard = data?.[node.related_wiring_id];
+          if (!wireCard) {
+            wireDrawer.innerHTML = '<div class="ns-wire-drawer">Wiring card not available offline yet.</div>';
+            return;
+          }
+          renderWiringDrawer(wireDrawer, wireCard);
+          wireDrawer.dataset.loaded = 'true';
+        }
+      });
+
+      card.appendChild(wireBtn);
+      card.appendChild(wireDrawer);
+    }
 
     card.querySelector('[data-action="back"]')?.addEventListener('click', goBack);
     card.querySelector('[data-action="reset"]')?.addEventListener('click', restart);
