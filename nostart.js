@@ -9,6 +9,23 @@
   const root = document.getElementById('nostart-root');
   const wiringRoot = document.getElementById('wiring-root');
 
+  const TREES = {
+    nostart: {
+      id: 'nostart',
+      file: './nostart_tree.json',
+      label: "Won't start",
+      sub: 'No crank, clicks, cranks but no start'
+    },
+    charging: {
+      id: 'charging',
+      file: './charging_tree.json',
+      label: 'Charging / battery light / keeps going dead',
+      sub: 'Light on, low/high voltage, parasitic draw'
+    }
+  };
+
+  let loadedTrees = {};
+  let activeTreeId = null; // null = show picker
   let treeData = null;
   let wiringData = null;
   let wiringLoadPromise = null;
@@ -266,7 +283,8 @@
 
     if (isDiagnose) {
       injectWiringStyles();
-      if (!treeData) loadTree();
+      if (!activeTreeId) renderPicker();
+      else render();
     } else if (isWiring) {
       injectWiringStyles();
       renderWiringTab();
@@ -277,18 +295,61 @@
   tabNoStart?.addEventListener('click', () => switchView('nostart'));
   tabWiring?.addEventListener('click', () => switchView('wiring'));
 
-  async function loadTree() {
-    root.innerHTML = '<div class="ns-card">Loading diagnostic tree…</div>';
-    try {
-      const res = await fetch('./nostart_tree.json');
-      treeData = await res.json();
-      currentId = treeData.start_node;
-      historyStack = [];
-      render();
-    } catch (err) {
-      root.innerHTML = '<div class="ns-card">Could not load nostart_tree.json offline.</div>';
-      console.error(err);
+  function renderPicker() {
+    activeTreeId = null;
+    treeData = null;
+    currentId = null;
+    historyStack = [];
+
+    const card = document.createElement('div');
+    card.className = 'ns-card';
+    card.innerHTML = `
+      <div class="ns-header"><span>Diagnose</span></div>
+      <p class="ns-question">What's it doing?</p>
+    `;
+
+    const opts = document.createElement('div');
+    opts.className = 'ns-options';
+
+    Object.values(TREES).forEach((t) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ns-opt-btn';
+      btn.innerHTML = `
+        <strong style="color:#fff;">${t.label}</strong>
+        <span style="display:block; font-size:0.76rem; color:var(--text-muted); margin-top:2px;">${t.sub}</span>
+      `;
+      btn.addEventListener('click', () => startTree(t.id));
+      opts.appendChild(btn);
+    });
+
+    card.appendChild(opts);
+    root.innerHTML = '';
+    root.appendChild(card);
+  }
+
+  async function startTree(treeId, targetNodeId = null) {
+    const meta = TREES[treeId];
+    if (!meta) return;
+
+    activeTreeId = treeId;
+    if (!loadedTrees[treeId]) {
+      root.innerHTML = '<div class="ns-card">Loading diagnostic walk-through…</div>';
+      try {
+        const res = await fetch(meta.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        loadedTrees[treeId] = await res.json();
+      } catch (err) {
+        root.innerHTML = `<div class="ns-card">Could not load ${meta.file} offline.</div>`;
+        console.error(err);
+        return;
+      }
     }
+
+    treeData = loadedTrees[treeId];
+    historyStack = [];
+    currentId = (targetNodeId && treeData.nodes?.[targetNodeId]) ? targetNodeId : treeData.start_node;
+    render();
   }
 
   function ensureWiringData() {
@@ -383,6 +444,17 @@
   }
 
   function goTo(nextId) {
+    if (nextId === '__CROSSLINK_NOSTART_BATTERY__') {
+      startTree('nostart').then(() => {
+        if (!treeData?.nodes) return;
+        const weakNode = Object.keys(treeData.nodes).find((k) => /batt|power|click|crank/i.test(k));
+        if (weakNode && weakNode !== treeData.start_node) {
+          currentId = weakNode;
+          render();
+        }
+      });
+      return;
+    }
     if (!treeData?.nodes?.[nextId]) return;
     historyStack.push(currentId);
     currentId = nextId;
@@ -390,7 +462,10 @@
   }
 
   function goBack() {
-    if (historyStack.length === 0) return;
+    if (historyStack.length === 0) {
+      renderPicker();
+      return;
+    }
     currentId = historyStack.pop();
     render();
   }
@@ -700,7 +775,7 @@
   }
 
   function render() {
-    const node = treeData.nodes[currentId];
+    const node = treeData?.nodes?.[currentId];
     if (!node) return;
 
     const stepNum = historyStack.length + 1;
@@ -713,7 +788,7 @@
       <div class="ns-header">
         <span>${isResult ? 'Diagnosis / Check' : `Step ${stepNum}`}</span>
         <div class="ns-nav-btns">
-          ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="back">Back</button>' : ''}
+          <button class="ns-nav-btn" data-action="back">Back</button>
           ${historyStack.length > 0 ? '<button class="ns-nav-btn" data-action="reset">Restart</button>' : ''}
         </div>
       </div>

@@ -1,0 +1,166 @@
+{
+  "tree_id": "charging",
+  "title": "Charging / Battery Light / Keeps Going Dead",
+  "start_node": "chg-start",
+  "nodes": {
+    "chg-start": {
+      "type": "question",
+      "question": "Is the battery / charging warning light ON while the engine is running?",
+      "test_note": "Start the engine and check the dash. Note whether the light stays solid, flickers with RPM, or stays off.",
+      "options": [
+        { "label": "Yes — light is ON (or flickers) while running", "next_id": "chg-idle-voltage" },
+        { "label": "No light — battery just keeps going dead", "next_id": "chg-resting-voltage" }
+      ],
+      "related_wiring_id": "wire-gd-charging-system",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-idle-voltage": {
+      "type": "question",
+      "question": "Measure DC voltage across the battery posts (engine idling, all accessories OFF).",
+      "test_note": "Normal GD charging voltage is 13.8V–14.4V. Anything below 13.5V is undercharging; above 15.0V is overcharging.",
+      "options": [
+        { "label": "Low (below 13.5V)", "next_id": "chg-belt-check" },
+        { "label": "High (above 15.0V)", "next_id": "chg-overcharge-result" },
+        { "label": "Normal (13.8V–14.4V) at idle", "next_id": "chg-load-test" }
+      ],
+      "related_wiring_id": "wire-gd-charging-system",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-belt-check": {
+      "type": "question",
+      "question": "Check the alternator drive belt tension and condition.",
+      "test_note": "With the engine OFF, press the belt between the alternator and crank/power steering pulley. Look for glazing, cracking, or squealing on startup.",
+      "options": [
+        { "label": "Belt is loose, glazed, cracked, or slipping", "next_id": "chg-belt-result" },
+        { "label": "Belt is tight and in good shape", "next_id": "chg-bplus-drop" }
+      ]
+    },
+    "chg-belt-result": {
+      "type": "result",
+      "title": "Verdict: Slipping or Worn Drive Belt",
+      "checks": [
+        "Next action: Inspect the belt ribs for glazing/cracks and verify pulley alignment. Replace if worn, or tighten the alternator adjusting bolt to FSM spec.",
+        "Re-test charging voltage at the battery posts (expect 13.8V–14.4V at idle).",
+        "If voltage is still below 13.5V after belt adjustment, go back and check the charge cable and alternator."
+      ],
+      "related_wiring_id": "wire-gd-charging-system"
+    },
+    "chg-bplus-drop": {
+      "type": "question",
+      "question": "Compare voltage at the alternator B+ output stud (F25) vs. battery positive (+).",
+      "test_note": "Keep black meter lead on battery negative (−) and engine idling. Touch red lead to the alternator B+ stud (under the rubber boot), then to the battery (+) post.",
+      "options": [
+        { "label": "Alt B+ is >0.5V higher than battery (+)", "next_id": "chg-cable-sbf-result" },
+        { "label": "Alt B+ and battery (+) are both low (<13.5V)", "next_id": "chg-connector-check" }
+      ],
+      "related_wiring_id": "wire-gd-battery-main-power"
+    },
+    "chg-cable-sbf-result": {
+      "type": "result",
+      "title": "Verdict: Charge Cable / SBF-1 (80A) / Ground Drop",
+      "checks": [
+        "Next action: Inspect the main 80A slow-blow fuse (SBF-1) in the under-hood fuse box (M/B) and the F35 junction for heat damage, corrosion, or loose ring terminals.",
+        "Perform a negative-side voltage drop test: engine idling, loads ON, meter from alternator housing to battery (−) post. Expect <0.2V. High drop = clean/tighten engine-to-chassis ground straps.",
+        "Repair high-resistance cable/terminal before replacing the alternator."
+      ],
+      "related_wiring_id": "wire-gd-battery-main-power",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-connector-check": {
+      "type": "question",
+      "question": "Inspect the 3-pin green alternator connector (F26) for power & continuity.",
+      "test_note": "Unplug F26 cautiously. Pin 2 (LR) is voltage sense (S) — expect 12V constant from P-SUP-02. Pin 1 (BW) is warning lamp (L) — ground-switched to Combination Meter B1.",
+      "options": [
+        { "label": "Missing 12V on Pin 2 (LR) or corroded/melted plug", "next_id": "chg-wiring-fault-result" },
+        { "label": "Pin 2 (LR) has 12V, connector & grounds are clean", "next_id": "chg-alt-failure-result" }
+      ],
+      "related_wiring_id": "wire-gd-charging-system"
+    },
+    "chg-wiring-fault-result": {
+      "type": "result",
+      "title": "Verdict: Harness / Sense-Wire Fault (F26)",
+      "checks": [
+        "Next action: Trace F26 pin 2 (LR) back to the Main Fuse Box (M/B / P-SUP-02) for an open wire, blown fuse, or corroded cavity.",
+        "Check F26 pin 1 (BW) through F45/B62/B36 pin 13 to Combination Meter i11 (B1) if the dash light behaves erratically.",
+        "Clean or repin the F26 green connector and re-test idle voltage."
+      ],
+      "related_wiring_id": "wire-gd-charging-system"
+    },
+    "chg-alt-failure-result": {
+      "type": "result",
+      "title": "Verdict: Alternator Failure (Internal Regulator / Brushes / Diodes)",
+      "checks": [
+        "Next action: With tight belt, clean grounds, intact SBF-1 (80A), and 12V sense at F26 pin 2, low output at the B+ stud confirms an internal alternator fault.",
+        "Replace or bench-test the alternator (common GD failure: worn brushes or shorted diode trio).",
+        "After installation, confirm 13.8V–14.4V at idle and >13.2V under electrical load."
+      ],
+      "related_wiring_id": "wire-gd-charging-system",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-overcharge-result": {
+      "type": "result",
+      "title": "Verdict: Internal Voltage Regulator Failure (Overcharging >15.0V)",
+      "checks": [
+        "WARNING: Do not drive the car — sustained voltage above 15.0V can boil the battery, blow bulbs, and permanently damage the ECU and modules.",
+        "Next action: Verify F26 pin 2 (LR) sense wire is getting full battery voltage (a low sense reading tricks the regulator into overcharging).",
+        "If F26 pin 2 matches battery voltage, replace the alternator (voltage regulator is internal)."
+      ],
+      "related_wiring_id": "wire-gd-charging-system",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-load-test": {
+      "type": "question",
+      "question": "Turn ON headlights (high beam), blower fan (max), and rear defroster at ~2,000 RPM.",
+      "test_note": "Watch the voltmeter while loaded. A healthy alternator should hold above ~13.2V with steady output.",
+      "options": [
+        { "label": "Voltage sags below 13.0V under load", "next_id": "chg-alt-failure-result" },
+        { "label": "Holds 13.2V–14.4V steady, light is intermittent", "next_id": "chg-intermittent-result" }
+      ],
+      "related_wiring_id": "wire-gd-charging-system"
+    },
+    "chg-intermittent-result": {
+      "type": "result",
+      "title": "Verdict: Intermittent Charge Warning (Brushes / Loose F26 / Ground)",
+      "checks": [
+        "Next action: With engine idling, gently wiggle the 3-pin green alternator plug (F26) and watch for the dash light to flicker.",
+        "Inspect battery terminals and engine-to-chassis ground straps for intermittent corrosion.",
+        "If wiring is solid, the alternator brushes are likely near wear limits — plan a replacement or bench test before it leaves you stranded."
+      ],
+      "related_wiring_id": "wire-gd-charging-system",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-resting-voltage": {
+      "type": "question",
+      "question": "Check resting battery voltage after sitting overnight (key OFF, surface charge removed).",
+      "test_note": "If the car just ran, turn headlights ON for 30 sec then OFF and wait 5 min to clear surface charge. Healthy 100% charged = ~12.6V; 12.2V = ~50%; below 12.0V = discharged.",
+      "options": [
+        { "label": "Slow crank / clicks after sitting", "next_id": "__CROSSLINK_NOSTART_BATTERY__" },
+        { "label": "Discharged (<12.4V) after sitting overnight", "next_id": "chg-parasitic-draw" },
+        { "label": "Voltage is normal (≥12.6V) — only struggles on short trips", "next_id": "chg-short-trip-result" }
+      ],
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-parasitic-draw": {
+      "type": "result",
+      "title": "Verdict: Parasitic Draw Test & Fuse-Pull Isolation",
+      "checks": [
+        "Next action: Disconnect the negative (−) battery cable and place a digital multimeter set to DC Amps (10A socket) in series between the (−) cable and (−) post.",
+        "Close all doors/hood/trunk and wait 15–30 minutes for all modules to go to sleep. Normal quiescent draw is typically under ~35–50 mA (0.035–0.050A).",
+        "If draw is high: pull fuses one at a time in the cabin F/B and under-hood M/B until the amp reading drops sharply (common culprits: trunk/dome light, aftermarket stereo/alarms, stuck relay).",
+        "After isolating the circuit, load-test the battery — repeated deep discharges permanently reduce capacity."
+      ],
+      "related_wiring_id": "wire-gd-battery-main-power",
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    },
+    "chg-short-trip-result": {
+      "type": "result",
+      "title": "Verdict: Short-Trip Charge Balance / Aging Battery",
+      "checks": [
+        "Next action: Starting takes heavy current; trips under ~10–15 minutes may not replace what the starter pulled, especially in cold weather with seats/defroster ON.",
+        "Check battery age (date sticker) and have a CCA load test performed. If the battery is 4+ years old or fails load testing, replace it.",
+        "Verify idle charging voltage (13.8V–14.4V) and consider a trickle charger/maintainer if the car sits for weeks."
+      ],
+      "related_spec_ids": ["spec-gd-battery-voltage-and-gravity"]
+    }
+  }
+}
