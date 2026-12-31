@@ -3410,5 +3410,411 @@
     "grounds": [],
     "splices": [],
     "fuses_relays": []
+  },
+  "wire-gd-alt-sense-power": {
+    "id": "wire-gd-alt-sense-power",
+    "circuit": "Alternator B+ Output, SBF-1 & Sense Wire (F25 / F26)",
+    "system": "starting/charging",
+    "source_page": 16,
+    "alternate_source_pages": [
+      17,
+      54,
+      130
+    ],
+    "note": "Focused voltage-drop and sense-wire card for charging diagnostics. SBF-1 (80A) lives in the under-hood Main Fuse Box (M/B).",
+    "notes": "Main charging output (W) leaves Generator F25 through F35 (pins 1 & 2) to SBF-1 (80A) and Battery (+). Voltage sense wire (LR) leaves F26 pin 2 through F39 pin 3 to M/B Fuse No. 3 (10A) constant battery feed.",
+    "trace": [
+      {
+        "connector": "F25",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, front of engine \u2014 Generator B+ output stud (under rubber boot)",
+        "expected": "13.8V\u201314.4V idling (compare to battery +; >0.5V drop = cable/SBF issue)"
+      },
+      {
+        "connector": "F35",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 2-pin black junction (B+ side)",
+        "expected": "Matches F25 within <0.2V; feeds SBF-1 (80A)"
+      },
+      {
+        "connector": "F35",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 2-pin black junction (to SBF holder F34 pin 2)",
+        "expected": "12V constant / 13.8V\u201314.4V running"
+      },
+      {
+        "connector": "F34",
+        "pin": 2,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay \u2014 SBF Holder (4-pin black, 30A/main feeds)",
+        "expected": "12V constant battery voltage"
+      },
+      {
+        "connector": "F26",
+        "pin": 2,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Engine bay \u2014 Generator 3-pin green connector (S / voltage sense)",
+        "expected": "12V constant (matches battery +; low reading causes overcharging >15V)"
+      },
+      {
+        "connector": "F39",
+        "pin": 3,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 8-pin connector (from M/B Fuse No. 3 10A)",
+        "expected": "12V constant battery voltage"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F35",
+        "color": "Black",
+        "rows": 2,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Main Fuse Box (M/B) alternator B+ junction.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "B+ output to SBF-1 (80A)",
+            "expected": "13.8V\u201314.4V running"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "W",
+            "function": "Feed to SBF Holder F34 pin 2 / MB-1",
+            "expected": "12V constant / 13.8\u201314.4V running"
+          }
+        ]
+      },
+      {
+        "id": "F26",
+        "color": "Green",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Generator 3-pin green connector.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BW",
+            "function": "Charge warning lamp (L) to meter B1",
+            "expected": "0V key ON/engine OFF; ~12V+ running"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LR",
+            "function": "Voltage sense (S) from M/B Fuse No. 3 (10A)",
+            "expected": "12V constant"
+          }
+        ]
+      },
+      {
+        "id": "F39",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 4,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          3
+        ],
+        "note": "Under-hood Main Fuse Box (M/B) 8-pin connector (pin 3 = M/B Fuse No. 3 10A).",
+        "pins": [
+          {
+            "pin": 3,
+            "wire_color_code": "LR",
+            "function": "Sense wire feed to Generator F26 pin 2",
+            "expected": "12V constant"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "SBF-1 (80A)",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "M/B Fuse No. 3 (10A)",
+        "connector": "F39",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-charge-warning-dash": {
+    "id": "wire-gd-charge-warning-dash",
+    "circuit": "Charge Warning Light (Dash i10 / i11 Path)",
+    "system": "starting/charging",
+    "source_page": 54,
+    "alternate_source_pages": [
+      56,
+      57,
+      130,
+      136
+    ],
+    "note": "Dash-side trace for the battery warning light. If the light never comes on with Key ON / Engine OFF, check FB-34 (Fuse No. 13) and the BW ground trigger through F45/B62 and B36/i1.",
+    "notes": "Combination Meter receives IG power on i10 pin 7 (A7, RW) from F/B Fuse No. 13 (FB-34). The alternator pulls i11 pin 1 (B1, BW) to ground with Key ON / Engine OFF to illuminate the warning lamp.",
+    "trace": [
+      {
+        "connector": "F26",
+        "pin": 1,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Engine bay \u2014 Generator 3-pin green connector (L / lamp terminal)",
+        "expected": "0V (ground) key ON / engine OFF; ~12V+ running"
+      },
+      {
+        "connector": "F45",
+        "pin": 13,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Front-to-Bulkhead harness junction (24-pin, mates with B62)",
+        "expected": "0V key ON / engine OFF; ~12V+ running"
+      },
+      {
+        "connector": "B36",
+        "pin": 13,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Bulkhead-to-Instrument Panel junction (mates with i1)",
+        "expected": "0V key ON / engine OFF; ~12V+ running"
+      },
+      {
+        "connector": "i11",
+        "pin": 1,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Instrument panel \u2014 Combination Meter Connector B (B1)",
+        "expected": "0V key ON / engine OFF (light ON); ~12V+ running (light OFF)"
+      },
+      {
+        "connector": "i10",
+        "pin": 7,
+        "wire_color_code": "RW",
+        "wire_color": "Red/White",
+        "location_zone": "Instrument panel \u2014 Combination Meter Connector A (A7, IG power)",
+        "expected": "12V key ON (from F/B Fuse No. 13 / FB-34)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "i10",
+        "color": "Green",
+        "rows": 1,
+        "columns": 10,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          7
+        ],
+        "note": "Combination Meter Connector A (A7 = IG feed).",
+        "pins": [
+          {
+            "pin": 7,
+            "wire_color_code": "RW",
+            "function": "IG power feed from F/B Fuse No. 13 (FB-34)",
+            "expected": "12V key ON"
+          }
+        ]
+      },
+      {
+        "id": "i11",
+        "color": "Green",
+        "rows": 2,
+        "columns": 15,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Combination Meter Connector B (B1 = Charge Warning Light).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BW",
+            "function": "Ground trigger from Generator F26 pin 1",
+            "expected": "0V key ON/engine OFF; ~12V+ running"
+          }
+        ]
+      },
+      {
+        "id": "F45",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 12,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          13
+        ],
+        "note": "Front-to-Bulkhead 24-pin junction (mates with B62).",
+        "pins": [
+          {
+            "pin": 13,
+            "wire_color_code": "BW",
+            "function": "Charge warning lamp pass-through",
+            "expected": "0V key ON/engine OFF; ~12V+ running"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "F/B Fuse No. 13 (IG)",
+        "connector": "FB-34",
+        "location_zone": "Cabin Fuse & Relay Box (F/B)"
+      }
+    ]
+  },
+  "wire-gd-chassis-engine-grounds": {
+    "id": "wire-gd-chassis-engine-grounds",
+    "circuit": "Front Body & Bulkhead Ground Points (GB-1 to GB-5)",
+    "system": "starting/charging",
+    "source_page": 22,
+    "alternate_source_pages": [
+      23,
+      130,
+      136
+    ],
+    "note": "High resistance on GB-1..GB-5 or the engine-to-chassis ground straps causes low charging voltage, flickering lights, and slow cranking.",
+    "notes": "Front harness grounds (GB-1, GB-2) tie to radiator fans, front lighting, and ABS (F49 pin 23). Front-to-bulkhead ground link passes through F45/B62 pin 11 (B). Under-dash/cabin grounds (GB-3, GB-4, GB-5) tie to Combination Meter, relays, and keyless/integrated modules.",
+    "trace": [
+      {
+        "connector": "F45",
+        "pin": 11,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Front-to-Bulkhead junction (24-pin, mates with B62) \u2014 GND-01 to GND-02 tie",
+        "expected": "<0.2V drop to battery (\u2212) post under load"
+      },
+      {
+        "connector": "F17",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, front core support \u2014 Main Fan ground to GB-1",
+        "expected": "0V / continuity to GB-1 (<0.2V drop)"
+      },
+      {
+        "connector": "F16",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, front core support \u2014 Sub Fan ground to GB-1",
+        "expected": "0V / continuity to GB-1 (<0.2V drop)"
+      },
+      {
+        "connector": "F49",
+        "pin": 23,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay \u2014 ABS Control Module ground to GB-1/GB-2",
+        "expected": "0V / continuity to chassis ground"
+      },
+      {
+        "connector": "i10",
+        "pin": 6,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Instrument panel \u2014 Combination Meter A6 ground to GB-3 (via i1/B36 pin 16)",
+        "expected": "0V / continuity to GB-3"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F45",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 12,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          11
+        ],
+        "note": "Front-to-Bulkhead 24-pin junction (pin 11 = ground link between GND-01 and GND-02).",
+        "pins": [
+          {
+            "pin": 11,
+            "wire_color_code": "B",
+            "function": "Chassis ground link (GND-01 \u2194 GND-02)",
+            "expected": "<0.2V drop to battery (\u2212)"
+          }
+        ]
+      },
+      {
+        "id": "B36",
+        "color": "Natural",
+        "rows": 2,
+        "columns": 10,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          16
+        ],
+        "note": "Bulkhead-to-Instrument Panel junction (mates with i1).",
+        "pins": [
+          {
+            "pin": 16,
+            "wire_color_code": "B",
+            "function": "Combination Meter / Clock ground to GB-3",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      },
+      {
+        "id": "GB-2",
+        "location_zone": "Front body ground (GND-01)",
+        "source_page": 22
+      },
+      {
+        "id": "GB-3",
+        "location_zone": "Under-dash body ground (GND-02)",
+        "source_page": 23
+      },
+      {
+        "id": "GB-4",
+        "location_zone": "Engine bay / bulkhead ground (GND-02)",
+        "source_page": 23
+      },
+      {
+        "id": "GB-5",
+        "location_zone": "Body ground (GND-01 / GND-04)",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
   }
 }
