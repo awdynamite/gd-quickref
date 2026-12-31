@@ -1,0 +1,130 @@
+{
+  "tree_id": "boost",
+  "title": "No Boost / Low Power",
+  "start_node": "bst-start",
+  "nodes": {
+    "bst-start": {
+      "type": "question",
+      "question": "How much peak boost are you seeing, and how are you measuring it?",
+      "test_note": "Use a mechanical boost gauge, Accessport, or ECU log (manifold relative pressure). Stock targets: 02–05 WRX ~13.5 psi | 06–07 WRX ~11.6 psi | 04–07 STI ~14.5 psi. High altitude and cold/hot air temps shift peak boost slightly; tuned cars will target higher.",
+      "options": [
+        { "label": "Zero boost / vacuum only (stays at 0 psi or below)", "next_id": "bst-mech-wg-arm" },
+        { "label": "Low but present — wastegate spring only (~7–9 psi)", "next_id": "bst-ctrl-leak" },
+        { "label": "Overboost / sharp fuel cut (spikes past target)", "next_id": "bst-overboost" }
+      ],
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    "bst-mech-wg-arm": {
+      "type": "question",
+      "question": "Mechanical check: Is the wastegate actuator arm connected to the turbo flapper?",
+      "test_note": "Engine OFF and cool. Reach behind the turbo heatshield and confirm the E-clip didn't pop off and the flapper arm moves smoothly with strong spring tension.",
+      "options": [
+        { "label": "Arm is disconnected, missing clip, or stuck open", "next_id": "bst-verdict-wg-arm" },
+        { "label": "Arm is connected and snaps closed", "next_id": "bst-mech-ic-bpv" }
+      ]
+    },
+    "bst-verdict-wg-arm": {
+      "type": "result",
+      "title": "Verdict: Disconnected or Stuck Wastegate Flapper",
+      "checks": [
+        "Next action: Reattach the actuator rod to the wastegate arm and install a new C-clip/E-clip (safety-wire or use a locking clip if it popped once).",
+        "If the internal flapper is seized partially open, inspect the turbine housing for cracking/carbon buildup and verify the rod moves freely with a hand pressure pump."
+      ]
+    },
+    "bst-mech-ic-bpv": {
+      "type": "question",
+      "question": "Check the intercooler hoses, Y-pipe, BPV, and pre-turbo exhaust.",
+      "test_note": "Inspect throttle-body hose, turbo-to-TMIC Y-pipe couplers, BPV recirculation hose, and listen for exhaust ticking/soot at the header-to-uppipe flange.",
+      "options": [
+        { "label": "Popped/split coupler, stuck-open BPV, or pre-turbo exhaust leak", "next_id": "bst-verdict-mech-leak" },
+        { "label": "All hoses/exhaust look tight — still zero boost", "next_id": "bst-mech-turbo-cat" }
+      ]
+    },
+    "bst-verdict-mech-leak": {
+      "type": "result",
+      "title": "Verdict: Major Charge-Pipe, BPV, or Pre-Turbo Exhaust Leak",
+      "checks": [
+        "Next action: Re-seat and clamp popped TMIC/Y-pipe couplers (clean oil off silicone hoses first so they don't slip again). Check the BPV piston for sticking open or a torn return hose.",
+        "If soot or loud ticking is found at the uppipe/exhaust manifold flange, replace the multi-layer steel gaskets — exhaust leaks before the turbo bleed drive energy straight to atmosphere."
+      ],
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    "bst-mech-turbo-cat": {
+      "type": "question",
+      "question": "Check the turbo shaft and uppipe catalytic converter (if 02–05 WRX).",
+      "test_note": "02–05 WRX WARNING: The stock uppipe contains a pre-turbo cat that can break apart and destroy the turbine wheel. Pull the downpipe or inlet hose to check if the wheel spins freely.",
+      "options": [
+        { "label": "Wheel is seized, scraping housing, or oil pouring into TMIC", "next_id": "bst-verdict-tired-turbo" },
+        { "label": "Wheel spins cleanly — check uppipe/downpipe restriction", "next_id": "bst-verdict-cat" }
+      ],
+      "related_wiring_id": "wire-gd-knock-egt-sensors"
+    },
+    "bst-verdict-cat": {
+      "type": "result",
+      "title": "Verdict: Restricted Exhaust / Failed Uppipe Cat",
+      "checks": [
+        "Next action: On 02–05 WRX, inspect the uppipe cat immediately — broken substrate blocks exhaust flow and shreds the turbo turbine blades. Replace with a catless uppipe (STI/06+ style) if degraded.",
+        "Check the downpipe cat for melting/rattling (common after rich misfires). Also verify the EGT sensor (B279) isn't damaged or triggering a limp/CEL condition."
+      ],
+      "related_wiring_id": "wire-gd-knock-egt-sensors"
+    },
+    "bst-ctrl-leak": {
+      "type": "question",
+      "question": "Perform a boost leak test before condemning the solenoid or turbo.",
+      "test_note": "Cap the turbo inlet (after removing intake tube), pressurize gently to 10–15 psi with regulated air (remove oil cap to avoid pressurizing crankcase). Listen/spray soapy water at every coupler, BPV, vac line, and throttle body.",
+      "options": [
+        { "label": "Found boost/vacuum leak(s)", "next_id": "bst-verdict-mech-leak" },
+        { "label": "System holds pressure tightly", "next_id": "bst-ctrl-solenoid" }
+      ],
+      "related_wiring_id": "wire-gd-tps-pressure-tgv-sensors-turbo"
+    },
+    "bst-ctrl-solenoid": {
+      "type": "question",
+      "question": "Check the Boost Control Solenoid (B127) and restrictor pill.",
+      "test_note": "Verify 12V key ON at B127 pin 2 (YL). On factory 2-port setups, confirm the tiny brass restrictor pill is inside the short hose between the turbo compressor nipple and the plastic tee. Missing pill = wastegate pressure (~7–9 psi) only.",
+      "options": [
+        { "label": "Missing restrictor pill, cracked vac hose, or dead solenoid/wiring", "next_id": "bst-verdict-solenoid" },
+        { "label": "Solenoid & plumbing are good — suspect ECU pulling boost", "next_id": "bst-ctrl-ecu-iam" }
+      ],
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    "bst-verdict-solenoid": {
+      "type": "result",
+      "title": "Verdict: Boost Control Solenoid / Restrictor Pill / Vac Line Fault",
+      "checks": [
+        "Next action: Confirm the factory brass restrictor pill is installed in the compressor-to-tee hose (2-port setup). On 3-port EBCS setups, remove the pill and verify the tune matches the 3-port plumbing.",
+        "Test B127 (2-pin blue) for 12V on pin 2 (YL) and continuity on pin 1 (BW) to ECM B137 pin D24. Replace cracked boost reference lines with zip-tied silicone hose."
+      ],
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    "bst-ctrl-ecu-iam": {
+      "type": "question",
+      "question": "Is the ECU pulling boost due to knock or low IAM / DAM?",
+      "test_note": "Check IAM/DAM (normal = 16 on 16-bit WRX / 1.0 on 32-bit STI/WRX). When the ECU detects knock, it drops wastegate duty cycle to 0% — capping boost at wastegate spring pressure (~7–9 psi) to protect the engine.",
+      "options": [
+        { "label": "Yes — low IAM/DAM or active knock correction", "next_id": "__CROSSLINK_MISFIRE__" },
+        { "label": "IAM/DAM is full, no knock — check MAP/MAF & turbo health", "next_id": "bst-verdict-tired-turbo" }
+      ],
+      "related_wiring_id": "wire-gd-knock-egt-sensors"
+    },
+    "bst-overboost": {
+      "type": "result",
+      "title": "Verdict: Overboost / Fuel Cut (Act Now — Engine Risk)",
+      "checks": [
+        "WARNING: Stay out of boost until fixed. Sustained overboost causes detonation and cracked ringlands.",
+        "Check in order: (1) Swapped boost control hoses or pinched/disconnected wastegate signal line; (2) Wrong/oversized or missing restrictor pill (or 3-port EBCS wired/plumbed on a stock 2-port map); (3) Boost control solenoid (B127) stuck closed; (4) Tune mismatch (catless downpipe/intake added without tuning)."
+      ],
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    "bst-verdict-tired-turbo": {
+      "type": "result",
+      "title": "Straight Talk: Your Turbo May Be Tired",
+      "checks": [
+        "Pull the turbo inlet hose and check compressor shaft play: tiny side-to-side (radial) wiggle is normal when dry of oil pressure, but ANY front-to-back (axial/in-out) play or blades touching the housing means the bearings are done.",
+        "Heavy pooled oil in the TMIC/Y-pipe (beyond a light film), blue smoke on decel/idle, or siren/dentist-drill whining under boost confirm worn seals/bearings.",
+        "What replacement actually involves: budget for turbo, oil/coolant crush washers, uppipe/downpipe MLS gaskets, inlet hose inspection (they tear during removal), and priming oil before first start. If it's an 02–05 WRX, inspect the uppipe cat at the same time so metal fragments don't kill the new turbo."
+      ],
+      "related_wiring_id": "wire-gd-tps-pressure-tgv-sensors-turbo"
+    }
+  }
+}
