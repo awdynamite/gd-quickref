@@ -4101,5 +4101,221 @@
         "location_zone": "Under dash, brown 6-pin relay"
       }
     ]
+  },
+  "wire-gd-coolant-temp-sensor": {
+    "id": "wire-gd-coolant-temp-sensor",
+    "circuit": "Engine Coolant Temp Sensor (ECT) & Gauge Sender",
+    "system": "cooling",
+    "source_page": 72,
+    "alternate_source_pages": [
+      54,
+      57,
+      132
+    ],
+    "note": "Model-year distinction: 2002\u20132005 WRX/2.5RS use a 3-pin ECT sensor (E8) on the coolant crossover pipe \u2014 2 pins feed the ECM and 1 pin feeds the dash temp gauge. Later GD models (06\u201307) separate or multiplex gauge reading via CAN/ECM; verify your sensor pin count before probing.",
+    "notes": "Resistance decreases as coolant warms (NTC thermistor): ~2.1\u20132.9 k\u03a9 at 20\u00b0C (68\u00b0F) | ~0.8\u20131.0 k\u03a9 at 50\u00b0C (122\u00b0F) | ~0.29\u20130.36 k\u03a9 at 80\u00b0C (176\u00b0F) | ~0.18\u20130.22 k\u03a9 at 100\u00b0C (212\u00b0F). An open/shorted ECT triggers P0117/P0118 and can lock radiator fans ON or stop them from triggering.",
+    "trace": [
+      {
+        "connector": "E8",
+        "pin": 1,
+        "wire_color_code": "LgB",
+        "wire_color": "Light Green/Black",
+        "location_zone": "Engine bay, coolant crossover pipe under intake manifold \u2014 ECT signal to ECM",
+        "expected": "2.1\u20132.9 k\u03a9 cold (68\u00b0F) -> ~0.3 k\u03a9 hot (176\u00b0F); ~4.5V cold -> ~0.5\u20131.0V hot"
+      },
+      {
+        "connector": "E8",
+        "pin": 2,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Engine bay, coolant crossover pipe \u2014 ECT sensor ground return",
+        "expected": "0V / ECM sensor ground"
+      },
+      {
+        "connector": "E8",
+        "pin": 3,
+        "wire_color_code": "YR",
+        "wire_color": "Yellow/Red",
+        "location_zone": "Engine bay, coolant crossover pipe \u2014 Dash Temp Gauge sender (3-pin models)",
+        "expected": "Variable resistance to ground driving Combination Meter temp needle"
+      },
+      {
+        "connector": "B136",
+        "pin": 24,
+        "wire_color_code": "LgB",
+        "wire_color": "Light Green/Black",
+        "location_zone": "ECM Connector C/B \u2014 Coolant Temp Sensor input",
+        "expected": "Matches E8 pin 1 voltage"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E8",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 3,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3
+        ],
+        "note": "Engine Coolant Temperature (ECT) sensor on crossover pipe (3-pin early GD; 2-pin on later models without dedicated gauge pin).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "LgB",
+            "function": "ECT signal to ECM",
+            "expected": "~2.5 k\u03a9 @ 68\u00b0F / ~0.3 k\u03a9 @ 176\u00b0F"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BW",
+            "function": "Sensor ground return",
+            "expected": "0V / ECM ground"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "YR",
+            "function": "Dash temp gauge sender (02\u201305)",
+            "expected": "Variable \u03a9 to ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-fan-relay-control": {
+    "id": "wire-gd-fan-relay-control",
+    "circuit": "Radiator Fan Relay & Control Logic (Main / Sub)",
+    "system": "cooling",
+    "source_page": 62,
+    "alternate_source_pages": [
+      63,
+      130
+    ],
+    "note": "All GD radiator fan relays live in the under-hood Main Fuse Box (M/B). Turbo (WRX/STI) uses Main Fan + Sub Fan relays with independent ECM low/high speed logic (~203\u00b0F / 95\u00b0C ON, or immediately with A/C request). NA (2.5RS/2.5i) shares the same M/B relay layout with lower current draw.",
+    "notes": "When A/C is switched ON, the A/C pressure/request signal tells the ECM to ground both Main and Sub fan relay coils for continuous condenser airflow. If neither fan spins with A/C ON, check M/B fan fuses/relays, GB-1 ground, and ECT reading.",
+    "trace": [
+      {
+        "connector": "M/B",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 Main & Sub Fan Relay power feed",
+        "expected": "12V constant battery voltage (via SBF / fuse)"
+      },
+      {
+        "connector": "F17",
+        "pin": 2,
+        "wire_color_code": "GL",
+        "wire_color": "Green/Blue",
+        "location_zone": "Engine bay, front core support \u2014 Main Radiator Fan motor (+)",
+        "expected": "12V when fan relay energized (A/C ON or ECT \u2265 ~203\u00b0F)"
+      },
+      {
+        "connector": "F17",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, front core support \u2014 Main Fan motor ground to GB-1",
+        "expected": "<0.2V drop to battery (\u2212)"
+      },
+      {
+        "connector": "F16",
+        "pin": 2,
+        "wire_color_code": "GW",
+        "wire_color": "Green/White",
+        "location_zone": "Engine bay, front core support \u2014 Sub Radiator Fan motor (+)",
+        "expected": "12V when Sub Fan relay energized (A/C ON or high-temp demand)"
+      },
+      {
+        "connector": "F16",
+        "pin": 1,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, front core support \u2014 Sub Fan motor ground to GB-1",
+        "expected": "<0.2V drop to battery (\u2212)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F17",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Main Radiator Fan 2-pin connector (core support).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Ground to GB-1",
+            "expected": "<0.2V drop to battery (\u2212)"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GL",
+            "function": "12V switched from Main Fan Relay",
+            "expected": "12V when commanded ON"
+          }
+        ]
+      },
+      {
+        "id": "F16",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Sub Radiator Fan 2-pin connector (core support).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "B",
+            "function": "Ground to GB-1",
+            "expected": "<0.2V drop to battery (\u2212)"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GW",
+            "function": "12V switched from Sub Fan Relay",
+            "expected": "12V when commanded ON"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (core support)",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Main Fan Relay",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      },
+      {
+        "name": "Sub Fan Relay",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
   }
 }
