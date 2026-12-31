@@ -3816,5 +3816,290 @@
     ],
     "splices": [],
     "fuses_relays": []
+  },
+  "wire-gd-knock-egt-sensors": {
+    "id": "wire-gd-knock-egt-sensors",
+    "circuit": "Knock Sensor & EGT Sensor (Turbo)",
+    "system": "engine management",
+    "source_page": 73,
+    "alternate_source_pages": [
+      72,
+      132,
+      139
+    ],
+    "note": "Knock sensor (E14) uses shielded coaxial cable through E1/B20 pin 6 to ECM B135 (B4 signal, B22 shield) grounded at GE-2. EGT sensor (B279, 2002\u20132005 WRX up-pipe) routes to ECM B137 pin B16.",
+    "notes": "Knock sensor reads high-frequency block vibration (piezo AC mV \u2014 check torque/cracked body if P0327/P0328). EGT sensor is a thermistor in the up-pipe; open/short triggers P0545/P0546.",
+    "trace": [
+      {
+        "connector": "E14",
+        "pin": 2,
+        "wire_color_code": "RL",
+        "wire_color": "Red/Blue",
+        "location_zone": "Engine bay, top of block under throttle body/TMIC \u2014 Knock Sensor signal",
+        "expected": "Shielded AC mV spike on tap; routes via E1/B20 pin 6 (W) to ECM B135 pin B4"
+      },
+      {
+        "connector": "E1",
+        "pin": 6,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine-to-Bulkhead 10-pin light gray junction (mates with B20)",
+        "expected": "Continuous shielded signal to ECM B135 pin B4; shield on B22"
+      },
+      {
+        "connector": "B135",
+        "pin": 4,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "ECM Connector B (B4) \u2014 Knock Sensor input (shield on B22 -> GE-2)",
+        "expected": "0V DC quiescent; AC mV spikes with knock/vibration"
+      },
+      {
+        "connector": "B279",
+        "pin": 1,
+        "wire_color_code": "WB",
+        "wire_color": "White/Black",
+        "location_zone": "Engine bay, passenger strut tower / up-pipe \u2014 EGT Sensor signal",
+        "expected": "Temp-dependent voltage to ECM B137 pin B16"
+      },
+      {
+        "connector": "B279",
+        "pin": 2,
+        "wire_color_code": "Lg",
+        "wire_color": "Light Green",
+        "location_zone": "Engine bay, up-pipe \u2014 EGT Sensor ground return",
+        "expected": "0V / sensor ground via B83 pin 5"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "E14",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          2
+        ],
+        "note": "Knock sensor 1-wire active (pin 2 RL) + shielded body ground (GE-2).",
+        "pins": [
+          {
+            "pin": 2,
+            "wire_color_code": "RL",
+            "function": "Knock signal via E1/B20 pin 6 to ECM B135 (B4)",
+            "expected": "AC mV spikes on tap"
+          }
+        ]
+      },
+      {
+        "id": "B279",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Exhaust Gas Temperature (EGT) sensor connector (up-pipe, 2002\u20132005 WRX).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "WB",
+            "function": "EGT signal to ECM B137 (B16)",
+            "expected": "Temp-dependent voltage"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "Lg",
+            "function": "Sensor ground via B83 pin 5",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GE-2",
+        "location_zone": "Engine ground (knock shield)",
+        "source_page": 73
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-avcs-ocv": {
+    "id": "wire-gd-avcs-ocv",
+    "circuit": "AVCS Oil Control Valves (04+ STI / 06+ WRX)",
+    "system": "engine management",
+    "source_page": 74,
+    "alternate_source_pages": [
+      139
+    ],
+    "note": "MODEL-YEAR APPLICABILITY: 2004+ STI (EJ257) and 2006+ WRX (EJ255) ONLY. 2002\u20132005 USDM WRX (EJ205) does NOT have AVCS.",
+    "notes": "Each intake cam uses a 2-pin Oil Control Valve (OCV) solenoid driven by ECM PWM duty cycle. Low oil pressure, sludged OCV banjo filter screens, or sticking spools cause P0011/P0021 cam over-advance codes and rough idle / stalling.",
+    "trace": [
+      {
+        "connector": "OCV-RH",
+        "pin": 1,
+        "wire_color_code": "PWM+",
+        "wire_color": "Switched 12V / ECM",
+        "location_zone": "Passenger cylinder head, front \u2014 RH Intake Cam OCV Solenoid",
+        "expected": "6.5\u20138.5 \u03a9 coil resistance (verify exact pinout against 04+ STI / 06+ WRX FSM)"
+      },
+      {
+        "connector": "OCV-LH",
+        "pin": 1,
+        "wire_color_code": "PWM+",
+        "wire_color": "Switched 12V / ECM",
+        "location_zone": "Driver cylinder head, front \u2014 LH Intake Cam OCV Solenoid",
+        "expected": "6.5\u20138.5 \u03a9 coil resistance; clean/inspect banjo bolt filter screen"
+      },
+      {
+        "connector": "E11",
+        "pin": 1,
+        "wire_color_code": "G",
+        "wire_color": "Green",
+        "location_zone": "Engine bay, block under alternator \u2014 Oil Pressure Switch reference",
+        "expected": "Verify steady oil pressure before condemning OCV solenoids"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "OCV-RH",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "04+ STI / 06+ WRX 2-pin OCV solenoid (RH). Always verify exact wire colors on your model-year FSM.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "PWM+",
+            "function": "ECM duty-cycle control",
+            "expected": "6.5\u20138.5 \u03a9 coil"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GND",
+            "function": "ECM return / ground",
+            "expected": "Low \u03a9 to ECM"
+          }
+        ]
+      },
+      {
+        "id": "OCV-LH",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "04+ STI / 06+ WRX 2-pin OCV solenoid (LH).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "PWM+",
+            "function": "ECM duty-cycle control",
+            "expected": "6.5\u20138.5 \u03a9 coil"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "GND",
+            "function": "ECM return / ground",
+            "expected": "Low \u03a9 to ECM"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-boost-control-solenoid": {
+    "id": "wire-gd-boost-control-solenoid",
+    "circuit": "Boost Control Solenoid / Wastegate Duty (Turbo)",
+    "system": "engine management",
+    "source_page": 72,
+    "alternate_source_pages": [
+      69,
+      132
+    ],
+    "note": "2-pin blue connector (B127) on passenger strut tower. Powered by Main Relay (YL); ECM pulses ground on pin 1 (BW -> D24). Plumbing note: factory 2-port uses a restrictor pill in the turbo-to-tee vacuum hose \u2014 missing pill = wastegate spring pressure only (~7\u20138 psi).",
+    "notes": "With a 3-port EBCS upgrade (e.g., Perrin/Grimmspeed), the restrictor pill is removed and the tune must be adjusted. Check B127 for 12V key ON and clean vacuum lines before diagnosing boost issues.",
+    "trace": [
+      {
+        "connector": "B127",
+        "pin": 2,
+        "wire_color_code": "YL",
+        "wire_color": "Yellow/Blue",
+        "location_zone": "Engine bay, passenger strut tower \u2014 Wastegate Control Solenoid power (+)",
+        "expected": "12V key ON (from Main Relay / E/G(TB)-03)"
+      },
+      {
+        "connector": "B127",
+        "pin": 1,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Engine bay, passenger strut tower \u2014 Wastegate Control Solenoid ground trigger",
+        "expected": "ECM PWM duty-cycle ground (routes to ECM B137 pin D24)"
+      },
+      {
+        "connector": "B137",
+        "pin": 24,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "ECM Connector D (D24) \u2014 Wastegate Duty control",
+        "expected": "Duty-cycled ground under boost"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B127",
+        "color": "Blue",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Wastegate / Boost Control Solenoid (2-pin blue).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BW",
+            "function": "ECM PWM ground trigger (B137 D24)",
+            "expected": "Duty-cycled ground"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "YL",
+            "function": "12V power feed (Main Relay)",
+            "expected": "12V key ON"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Main Relay",
+        "connector": "B47",
+        "location_zone": "Under dash, brown 6-pin relay"
+      }
+    ]
   }
 }

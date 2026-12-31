@@ -21,6 +21,12 @@
       file: './charging_tree.json',
       label: 'Charging / battery light / keeps going dead',
       sub: 'Light on, low/high voltage, parasitic draw'
+    },
+misfire: {
+      id: 'misfire',
+      file: './misfire_tree.json',
+      label: 'Runs bad / misfire / rough idle',
+      sub: 'P0300–P0304, swap logic, idle/boost, compression'
     }
   };
 
@@ -392,7 +398,7 @@
       'body'
     ];
     const GROUP_LABELS = {
-      'starting/charging': 'Starting / Charging',
+      'starting/charging': 'Starting & Charging',
       'fuel': 'Fuel System',
       'engine management': 'Engine Management',
       'cooling': 'Cooling',
