@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gd-quickref-v20';
+const CACHE_NAME = 'gd-quickref-v21';
 
 const ASSETS_TO_CACHE = [
   './',
@@ -14,7 +14,8 @@ const ASSETS_TO_CACHE = [
 './wiring_cards.json',
 './charging_tree.json',
 './misfire_tree.json',
-'./boost_tree.json'
+'./boost_tree.json',
+'./overheating_tree.json'
 ];
 
 self.addEventListener('install', (event) => {

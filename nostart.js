@@ -33,6 +33,12 @@ boost: {
       file: './boost_tree.json',
       label: 'No boost / low power',
       sub: 'Zero boost, wastegate pressure, overboost, tired turbo'
+    },
+overheating: {
+      id: 'overheating',
+      file: './overheating_tree.json',
+      label: 'Overheating / temp gauge high',
+      sub: 'Fans, thermostat, airlock, leaks, head gasket'
     }
   };
 

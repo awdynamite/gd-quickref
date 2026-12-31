@@ -6,11 +6,20 @@
     "mf-start": {
       "type": "question",
       "question": "Do you have diagnostic trouble codes (DTCs) pulled?",
-      "test_note": "Scan with OBD2 first. Single-cylinder codes (P0301–P0304) narrow down fast; P0300 points to something shared by all four cylinders.",
+      "test_note": "Scan with OBD2 first. Single-cylinder codes (P0301\u2013P0304) narrow down fast; P0300 points to something shared by all four cylinders.",
       "options": [
-        { "label": "Yes — single cylinder (P0301, P0302, P0303, or P0304)", "next_id": "mf-single-swap-coil" },
-        { "label": "Yes — random / multiple (P0300)", "next_id": "mf-random-common" },
-        { "label": "No codes / no scanner", "next_id": "mf-no-codes-branch" }
+        {
+          "label": "Yes \u2014 single cylinder (P0301, P0302, P0303, or P0304)",
+          "next_id": "mf-single-swap-coil"
+        },
+        {
+          "label": "Yes \u2014 random / multiple (P0300)",
+          "next_id": "mf-random-common"
+        },
+        {
+          "label": "No codes / no scanner",
+          "next_id": "mf-no-codes-branch"
+        }
       ],
       "related_wiring_id": "wire-gd-ignition-coils-turbo"
     },
@@ -19,10 +28,22 @@
       "question": "When does it run bad or misfire?",
       "test_note": "Isolate the condition before swapping parts.",
       "options": [
-        { "label": "Idle only (smooths out once driving)", "next_id": "mf-idle-only" },
-        { "label": "Under load / boost only", "next_id": "mf-under-load" },
-        { "label": "Cold start only (clears up when warm)", "next_id": "mf-cold-only" },
-        { "label": "Hot only (runs fine cold)", "next_id": "mf-hot-only" }
+        {
+          "label": "Idle only (smooths out once driving)",
+          "next_id": "mf-idle-only"
+        },
+        {
+          "label": "Under load / boost only",
+          "next_id": "mf-under-load"
+        },
+        {
+          "label": "Cold start only (clears up when warm)",
+          "next_id": "mf-cold-only"
+        },
+        {
+          "label": "Hot only (runs fine cold)",
+          "next_id": "mf-hot-only"
+        }
       ]
     },
     "mf-single-swap-coil": {
@@ -30,10 +51,21 @@
       "question": "Step 1 of swap logic: Swap the COIL PACK with a known-good cylinder.",
       "test_note": "Clear codes and drive/idle until the misfire returns. Re-scan.",
       "options": [
-        { "label": "Misfire MOVED to the new cylinder", "next_id": "mf-verdict-coil" },
-        { "label": "Misfire STAYED on the same cylinder", "next_id": "mf-single-swap-plug" }
+        {
+          "label": "Misfire MOVED to the new cylinder",
+          "next_id": "mf-verdict-coil"
+        },
+        {
+          "label": "Misfire STAYED on the same cylinder",
+          "next_id": "mf-single-swap-plug"
+        }
       ],
-      "related_wiring_id": "wire-gd-ignition-coils-turbo"
+      "related_wiring_id": "wire-gd-ignition-coils-turbo",
+      "related_spec_ids": [
+        "torq-gd-ignition-coil",
+        "torq-gd-strut-top-and-clevis-bolts",
+        "torq-gd-swaybar-mounts-and-endlinks"
+      ]
     },
     "mf-verdict-coil": {
       "type": "result",
@@ -42,15 +74,31 @@
         "Next action: Replace the coil pack that carried the misfire. Inspect the 3-pin black connector boot for cracking, oil fouling, or loose pins.",
         "If a new coil still misfires intermittently, check the trigger wire (ECM C -> SMJ -> coil pin 3) and shared GE-1 ground (pin 2 BY)."
       ],
-      "related_wiring_id": "wire-gd-ignition-coils-turbo"
+      "related_wiring_id": "wire-gd-ignition-coils-turbo",
+      "related_spec_ids": [
+        "torq-gd-ignition-coil",
+        "torq-gd-strut-top-and-clevis-bolts",
+        "torq-gd-swaybar-mounts-and-endlinks"
+      ]
     },
     "mf-single-swap-plug": {
       "type": "question",
       "question": "Step 2 of swap logic: Pull and inspect the SPARK PLUG, then swap it with a good cylinder.",
-      "test_note": "Check plug gap (turbo NGK ~0.028–0.031 in), wet fuel, oil fouling, or cracked ceramic insulator.",
+      "test_note": "Check plug gap (turbo NGK ~0.028\u20130.031 in), wet fuel, oil fouling, or cracked ceramic insulator.",
       "options": [
-        { "label": "Misfire MOVED with the plug", "next_id": "mf-verdict-plug" },
-        { "label": "Misfire STAYED on the same cylinder", "next_id": "mf-single-swap-inj" }
+        {
+          "label": "Misfire MOVED with the plug",
+          "next_id": "mf-verdict-plug"
+        },
+        {
+          "label": "Misfire STAYED on the same cylinder",
+          "next_id": "mf-single-swap-inj"
+        }
+      ],
+      "related_spec_ids": [
+        "torq-gd-spark-plug-p051-p075",
+        "torq-gd-spark-plug",
+        "torq-gd-spark-plugs-and-coil-packs"
       ]
     },
     "mf-verdict-plug": {
@@ -59,6 +107,11 @@
       "checks": [
         "Next action: Replace all 4 spark plugs with correct heat-range NGK plugs and verify gap (do not over-gap on tuned/E85 cars).",
         "If the pulled plug was soaked in oil, check valve cover tube seals; if heavily fuel-fouled, check injector leak-down."
+      ],
+      "related_spec_ids": [
+        "torq-gd-spark-plug-p051-p075",
+        "torq-gd-spark-plug",
+        "torq-gd-spark-plugs-and-coil-packs"
       ]
     },
     "mf-single-swap-inj": {
@@ -66,10 +119,21 @@
       "question": "Step 3 of swap logic: Swap the FUEL INJECTOR with a known-good cylinder.",
       "test_note": "Use new O-rings or lube lightly before reinstalling. Clear codes and re-scan.",
       "options": [
-        { "label": "Misfire MOVED with the injector", "next_id": "mf-verdict-injector" },
-        { "label": "Misfire STILL stayed on the same cylinder", "next_id": "mf-compression-reality" }
+        {
+          "label": "Misfire MOVED with the injector",
+          "next_id": "mf-verdict-injector"
+        },
+        {
+          "label": "Misfire STILL stayed on the same cylinder",
+          "next_id": "mf-compression-reality"
+        }
       ],
-      "related_wiring_id": "wire-gd-fuel-injectors-turbo"
+      "related_wiring_id": "wire-gd-fuel-injectors-turbo",
+      "related_spec_ids": [
+        "torq-gd-fuel-injector-pipe",
+        "torq-gd-fuel-injector-pipe-rh",
+        "torq-gd-fuel-injector-pipe-lh"
+      ]
     },
     "mf-verdict-injector": {
       "type": "result",
@@ -78,7 +142,12 @@
         "Next action: Replace or professionally flow-clean the faulty injector. Verify the 2-pin dark gray injector connector latches cleanly and has 12V on pin 1 (YR).",
         "On higher-mileage/E85 cars, consider having all 4 injectors cleaned and flow-matched together."
       ],
-      "related_wiring_id": "wire-gd-fuel-injectors-turbo"
+      "related_wiring_id": "wire-gd-fuel-injectors-turbo",
+      "related_spec_ids": [
+        "torq-gd-fuel-injector-pipe",
+        "torq-gd-fuel-injector-pipe-rh",
+        "torq-gd-fuel-injector-pipe-lh"
+      ]
     },
     "mf-random-common": {
       "type": "result",
@@ -93,7 +162,7 @@
       "title": "Verdict: Idle-Only Rough Running",
       "checks": [
         "Most common: Vacuum leak after the MAF (leans out idle, smooths out under throttle), dirty/sticking IACV (E7), leaking TGV shaft seals, or fouled MAF sensor.",
-        "Check short-term fuel trims (STFT): high positive trim (+15–25%) at idle that drops toward 0% when revved to 2,500 RPM confirms a vacuum leak."
+        "Check short-term fuel trims (STFT): high positive trim (+15\u201325%) at idle that drops toward 0% when revved to 2,500 RPM confirms a vacuum leak."
       ],
       "related_wiring_id": "wire-gd-tgv-iacv-turbo"
     },
@@ -101,7 +170,7 @@
       "type": "result",
       "title": "Verdict: Under-Load / Boost Misfire (Ignition Breakdown)",
       "checks": [
-        "High cylinder pressure under boost blows out weak spark. Check spark plug gap (tighten to ~0.026–0.028 in on tuned/E85 setups), worn coil boots, and battery/charging voltage under load.",
+        "High cylinder pressure under boost blows out weak spark. Check spark plug gap (tighten to ~0.026\u20130.028 in on tuned/E85 setups), worn coil boots, and battery/charging voltage under load.",
         "If it feels like a sharp cut or hesitation with knock correction, check boost control plumbing (B127), knock sensor torque/condition (E14), and EGT (B279)."
       ],
       "related_wiring_id": "wire-gd-knock-egt-sensors"
@@ -128,11 +197,16 @@
       "title": "Straight Talk: Compression & Leakdown (Ringland Reality Check)",
       "checks": [
         "If coil, plug, and injector swaps ALL kept the misfire on the same cylinder, it's mechanical. Run a compression test (warm engine, throttle WOT, fuel pump disabled) and a cylinder leakdown test.",
-        "Healthy EJ compression: ~135–155+ psi (and within ~10–15% across all 4). Under ~100 psi on one hole (especially #4 or #2 on turbo EJs) is a red flag.",
-        "Leakdown percentages: <10% = healthy; 10–20% = worn; >20% = mechanical fault. Listen where air escapes: dipstick/oil cap = piston rings / cracked ringland; exhaust = burnt exhaust valve; intake = intake valve; coolant bubbles = head gasket.",
+        "Healthy EJ compression: ~135\u2013155+ psi (and within ~10\u201315% across all 4). Under ~100 psi on one hole (especially #4 or #2 on turbo EJs) is a red flag.",
+        "Leakdown percentages: <10% = healthy; 10\u201320% = worn; >20% = mechanical fault. Listen where air escapes: dipstick/oil cap = piston rings / cracked ringland; exhaust = burnt exhaust valve; intake = intake valve; coolant bubbles = head gasket.",
         "Bottom line: no tune, sensor, or additive fixes a cracked ringland or burnt valve. Stop driving it hard to avoid scoring the cylinder wall and plan the shortblock or head rebuild."
       ],
-      "related_wiring_id": "wire-gd-avcs-ocv"
+      "related_wiring_id": "wire-gd-avcs-ocv",
+      "related_spec_ids": [
+        "torq-gd-door-hinge-striker-and-latch",
+        "torq-gd-liftgate-trunk-latch-and-striker",
+        "spec-gd-engine-specs"
+      ]
     }
   }
 }

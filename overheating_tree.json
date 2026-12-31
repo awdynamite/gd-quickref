@@ -1,0 +1,108 @@
+{
+  "tree_id": "overheating",
+  "title": "Overheating / Temp Gauge High",
+  "start_node": "oh-start",
+  "nodes": {
+    "oh-start": {
+      "type": "question",
+      "question": "When does the temperature gauge climb above normal (~halfway)?",
+      "test_note": "WARNING: Do not open the radiator or upper coolant reservoir cap while hot — pressurized coolant causes severe burns. Let the engine cool completely first.",
+      "options": [
+        { "label": "Only when stopped / idling in traffic (cools off while moving)", "next_id": "oh-fans-check" },
+        { "label": "At highway speed / under load (even with airflow)", "next_id": "oh-coolant-level" },
+        { "label": "Immediately after coolant work / burping / heater blowing cold", "next_id": "oh-airlock-verdict" }
+      ],
+      "related_wiring_id": "wire-gd-radiator-fans"
+    },
+    "oh-fans-check": {
+      "type": "question",
+      "question": "With the engine idling warm (or A/C switched ON), are the radiator fans spinning?",
+      "test_note": "Both Main (F17) and Sub (F16) fans should come on when A/C is ON or coolant reaches ~203°F (95°C).",
+      "options": [
+        { "label": "One or both fans are NOT spinning", "next_id": "oh-fan-relay-verdict" },
+        { "label": "Both fans are spinning hard — still overheating at idle", "next_id": "oh-coolant-level" }
+      ],
+      "related_wiring_id": "wire-gd-radiator-fans"
+    },
+    "oh-fan-relay-verdict": {
+      "type": "result",
+      "title": "Verdict: Radiator Fan, Relay, or Ground Fault",
+      "checks": [
+        "Next action: Check the Main/Sub Fan fuses and relays in the under-hood Main Fuse Box (M/B).",
+        "Test for 12V at the fan connector (F17 Main / F16 Sub) with A/C ON. If 12V is present and the fan doesn't spin, check ground to GB-1 (<0.2V drop) or condemn the fan motor.",
+        "If no 12V trigger, verify the Coolant Temp Sensor (ECT) reading via OBD2 — a dead ECT can prevent ECM fan activation."
+      ],
+      "related_wiring_id": "wire-gd-radiator-fans"
+    },
+    "oh-coolant-level": {
+      "type": "question",
+      "question": "Once FULLY COOL, check the coolant level in the upper reservoir/radiator and overflow tank.",
+      "test_note": "On turbo GD models (WRX/STI), always check the metal upper expansion tank first (never just the plastic overflow bottle).",
+      "options": [
+        { "label": "Coolant is LOW or overflow tank is boiling over / overfull", "next_id": "oh-leak-vs-hg" },
+        { "label": "Coolant is FULL — upper and lower radiator hoses feel mismatched", "next_id": "oh-thermostat-check" }
+      ]
+    },
+    "oh-leak-vs-hg": {
+      "type": "question",
+      "question": "Inspect for external leaks vs. signs of combustion gases in coolant.",
+      "test_note": "Look for crusted/wet green or blue coolant around radiator end-tanks (common plastic crack), water pump weep hole, turbo coolant lines, and heater core hoses.",
+      "options": [
+        { "label": "Found visible external leak / cracked radiator end-tank", "next_id": "oh-leak-verdict" },
+        { "label": "No visible leak — bubbles in overflow, sweet exhaust smell, or milky oil", "next_id": "oh-hg-reality" }
+      ]
+    },
+    "oh-leak-verdict": {
+      "type": "result",
+      "title": "Verdict: External Coolant Leak / Failed Cap",
+      "checks": [
+        "Next action: Pressure-test the cooling system (cold) to ~15 psi to pinpoint the leak. Plastic radiator end-tanks and the small turbo coolant lines are common GD failure points.",
+        "Inspect both radiator caps on turbo cars: the metal tank cap holds pressure (137 kPa / ~1.3 bar / ~19.9 psi), while the radiator cap is a flat one-way cap. Swapped or failed caps cause overflow boiling.",
+        "After repair, refill with Subaru Super Coolant (50/50) and properly burp the system."
+      ]
+    },
+    "oh-thermostat-check": {
+      "type": "question",
+      "question": "Once up to operating temp, carefully feel the UPPER and LOWER radiator hoses (watch out for fans!).",
+      "test_note": "When the thermostat opens (~170–178°F / 77–82°C), both hoses should be hot and pressurized.",
+      "options": [
+        { "label": "Upper hose is hot, lower hose stays cold / lukewarm", "next_id": "oh-thermostat-verdict" },
+        { "label": "Both hoses are hot — radiator fins clean, still climbing at highway speed", "next_id": "oh-flow-verdict" }
+      ]
+    },
+    "oh-thermostat-verdict": {
+      "type": "result",
+      "title": "Verdict: Stuck-Closed Thermostat (or Air Pocket)",
+      "checks": [
+        "Next action: Replace the thermostat with an OEM Subaru unit (aftermarket thermostats often stick or lack the proper jiggle-pin bypass flow). Install with the jiggle pin positioned at the top.",
+        "While drained, flush the radiator if sediment is present and properly burp the system using a spill-free funnel."
+      ]
+    },
+    "oh-airlock-verdict": {
+      "type": "result",
+      "title": "Verdict: Trapped Air in Cooling System (Airlock)",
+      "checks": [
+        "Next action: EJs are notorious for trapping air in the heater core and upper rad hose. Park nose-up (or use a spill-free funnel attached to the upper turbo expansion tank / radiator neck).",
+        "Set cabin heat to MAX hot / blower LOW, idle until the thermostat opens and fans cycle twice, gently squeezing the upper radiator hose to burp bubbles out.",
+        "If bubbles keep coming back endlessly even after 20+ minutes of burping, suspect a blown head gasket (run a block/combustion-gas test)."
+      ]
+    },
+    "oh-flow-verdict": {
+      "type": "result",
+      "title": "Verdict: Restricted Radiator / Weak Water Pump",
+      "checks": [
+        "Next action: Check the front radiator/A/C condenser fins for packed bugs, bent fins, or cardboard/debris blocking airflow.",
+        "If external airflow is clear and thermostat is confirmed open, check for a clogged radiator core (cool spots across the face) or a slipping/eroded water pump impeller (usually replaced with the timing belt every 105k miles)."
+      ]
+    },
+    "oh-hg-reality": {
+      "type": "result",
+      "title": "Straight Talk: Head Gasket Reality Check",
+      "checks": [
+        "Before pulling the engine, confirm with a combustion-gas (block) tester on the upper coolant tank and/or a cylinder leakdown test. Do not guess.",
+        "Classic EJ signs: persistent bubbles in the overflow bottle while running, coolant pushed into the overflow tank that never sucks back in when cool, white sweet-smelling exhaust, or repeated overheating after burping.",
+        "Bottom line: Stop-leak products clog the heater core and radiator and do not permanently fix a blown head gasket. If confirmed, stop driving hot to avoid warping the heads/deck and plan for MLS head gaskets, head resurfacing, and timing belt service while it's out."
+      ]
+    }
+  }
+}
