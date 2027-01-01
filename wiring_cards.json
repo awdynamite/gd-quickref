@@ -4695,7 +4695,7 @@
       136
     ],
     "note": "The ECM controls the A/C relay in the under-hood Main Fuse Box (M/B). Before the ECM allows the clutch (F3) to engage, the dual/triple pressure switch (F12) must see safe refrigerant pressure (~28 psi minimum) and the evaporator thermistor must not read frozen.",
-    "notes": "Low refrigerant charge is the #1 reason the A/C clutch won't click on. Also verify clutch coil resistance (~3.0\u20134.5 \u03a9) and magnetic clutch air gap if 12V reaches F3 without engaging.",
+    "notes": "Low refrigerant charge is the #1 reason the A/C clutch won't click on. Also verify clutch coil resistance (~3.0\u20134.5 \u03a9) and magnetic clutch air gap if 12V reaches F3 without engaging. Dual/triple pressure switch (F12) specs: Low-pressure cutoff opens below ~28 psi (196 kPa); High-pressure cutoff opens above ~427 psi (2,942 kPa).",
     "trace": [
       {
         "connector": "M/B",
@@ -4791,7 +4791,7 @@
       136
     ],
     "note": "Covers the dash HVAC control head power/ground and mode/recirculation door actuator feedback. 2002\u20132004 models often use cable-driven temp blend; later GD/STI auto-climate adds motorized air-mix actuators.",
-    "notes": "If heat stays cold on a hot engine, check coolant level/airlock and heater core hoses first before pulling the dash apart for a blend door.",
+    "notes": "If heat stays cold on a hot engine, check coolant level/airlock and heater core hoses first before pulling the dash apart for a blend door. Evaporator/cabin thermistor (NTC) reference: ~2.0\u20132.5 k\u03a9 @ 25\u00b0C (77\u00b0F) | ~4.5\u20135.5 k\u03a9 @ 10\u00b0C (50\u00b0F) | ~6.5\u20138.0 k\u03a9 @ 0\u00b0C (32\u00b0F, A/C clutch freeze cutoff).",
     "trace": [
       {
         "connector": "I59",
@@ -4856,5 +4856,373 @@
     ],
     "splices": [],
     "fuses_relays": []
+  },
+  "wire-gd-obd2-dlc": {
+    "id": "wire-gd-obd2-dlc",
+    "circuit": "OBD-II Data Link Connector (DLC / B40)",
+    "system": "body",
+    "source_page": 104,
+    "alternate_source_pages": [
+      54,
+      138
+    ],
+    "note": "Dead scan tool (won't power up) = check pin 16 (12V constant from interior F/B fuse \u2014 often shared with Dome/Clock/Cigar depending on year) and pins 4/5 (grounds). 2002\u20132005 GD uses K-Line / Subaru Select Monitor (pin 7); 2006\u20132007 CAN-equipped models add CAN High (pin 6) and CAN Low (pin 14).",
+    "notes": "Located under the driver-side dash knee bolster (above pedals). Never force oversized plugs into the DLC \u2014 spread pin 16/4/5 terminals cause intermittent 'No Link' errors.",
+    "trace": [
+      {
+        "connector": "B40",
+        "pin": 16,
+        "wire_color_code": "RW",
+        "wire_color": "Red/White",
+        "location_zone": "Under driver dash knee bolster \u2014 DLC 12V Constant Battery Power",
+        "expected": "12V constant (key ON or OFF); if 0V check interior F/B MB/Clock/Dome fuse"
+      },
+      {
+        "connector": "B40",
+        "pin": 4,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Under driver dash \u2014 DLC Chassis Ground",
+        "expected": "<0.2V drop to battery (\u2212)"
+      },
+      {
+        "connector": "B40",
+        "pin": 5,
+        "wire_color_code": "BW",
+        "wire_color": "Black/White",
+        "location_zone": "Under driver dash \u2014 DLC Signal Ground",
+        "expected": "<0.2V drop to battery (\u2212)"
+      },
+      {
+        "connector": "B40",
+        "pin": 7,
+        "wire_color_code": "G",
+        "wire_color": "Green",
+        "location_zone": "Under driver dash \u2014 K-Line / ISO 9141-2 / SSM to ECM (02\u201307)",
+        "expected": "~10\u201312V idle pulse key ON; direct path to ECM diagnostic pin"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B40",
+        "color": "Black",
+        "rows": 2,
+        "columns": 8,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          4,
+          5,
+          6,
+          7,
+          14,
+          16
+        ],
+        "note": "Standard 16-pin OBD-II DLC (facing connector under driver dash).",
+        "pins": [
+          {
+            "pin": 4,
+            "wire_color_code": "B",
+            "function": "Chassis ground",
+            "expected": "<0.2V drop"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "BW",
+            "function": "Signal ground",
+            "expected": "<0.2V drop"
+          },
+          {
+            "pin": 6,
+            "wire_color_code": "L",
+            "function": "CAN High (late GD / 06\u201307)",
+            "expected": "~2.5\u20133.5V active"
+          },
+          {
+            "pin": 7,
+            "wire_color_code": "G",
+            "function": "K-Line / SSM (02\u201307)",
+            "expected": "~10\u201312V idle"
+          },
+          {
+            "pin": 14,
+            "wire_color_code": "W",
+            "function": "CAN Low (late GD / 06\u201307)",
+            "expected": "~1.5\u20132.5V active"
+          },
+          {
+            "pin": 16,
+            "wire_color_code": "RW",
+            "function": "B+ constant 12V feed",
+            "expected": "12V constant"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GI-1",
+        "location_zone": "Instrument panel ground",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-immobilizer": {
+    "id": "wire-gd-immobilizer",
+    "circuit": "Immobilizer System (05\u201307 STI, 06\u201307 WRX)",
+    "system": "engine management",
+    "source_page": 108,
+    "alternate_source_pages": [
+      54,
+      138
+    ],
+    "note": "Equipped on 2005\u20132007 STI and 2006\u20132007 WRX (2002\u20132005 WRX USDM does NOT have factory immobilizer). If the red key security light stays solid/flashing and the engine cranks for ~1\u20132 seconds then dies (or won't fire), check the transponder antenna ring around the ignition cylinder.",
+    "notes": "Aftermarket remote-start bypass rings, damaged transponder chips inside the key fob, or swapping an ECM/cluster/BIU without re-pairing keys will trip the immobilizer lockout.",
+    "trace": [
+      {
+        "connector": "B110",
+        "pin": 1,
+        "wire_color_code": "G",
+        "wire_color": "Green",
+        "location_zone": "Steering column ignition barrel \u2014 Transponder Antenna Coil (+)",
+        "expected": "Low-voltage RF signal to Immobilizer Module (B112)"
+      },
+      {
+        "connector": "B112",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under driver dash near steering column \u2014 Immobilizer Module B+ feed",
+        "expected": "12V constant / ignition feed"
+      },
+      {
+        "connector": "B112",
+        "pin": 4,
+        "wire_color_code": "LY",
+        "wire_color": "Blue/Yellow",
+        "location_zone": "Immobilizer Module -> ECM / BIU Handshake Data Line",
+        "expected": "Serial digital handshake pulse on key ON"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B110",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Transponder antenna coil ring around ignition key cylinder.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "G",
+            "function": "Antenna coil (+)",
+            "expected": "Continuity to B112"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Antenna coil (\u2212)",
+            "expected": "Continuity to B112"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GI-1",
+        "location_zone": "Instrument panel ground",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-wipers-washers": {
+    "id": "wire-gd-wipers-washers",
+    "circuit": "Front Wipers, Intermittent Relay & Washer Pump",
+    "system": "body",
+    "source_page": 112,
+    "alternate_source_pages": [
+      113,
+      140
+    ],
+    "note": "Wiper motor (F25) gets switched 12V key ON via the Wiper fuse in the interior F/B. If wipers run fine on LOW/HIGH but won't return to the bottom of the windshield when switched OFF, the internal park switch or ground is at fault.",
+    "notes": "Washer pump (F26) sits on the bottom of the washer fluid reservoir behind the passenger front fender liner.",
+    "trace": [
+      {
+        "connector": "F25",
+        "pin": 1,
+        "wire_color_code": "LW",
+        "wire_color": "Blue/White",
+        "location_zone": "Engine bay firewall, driver/center cowl \u2014 Wiper Motor LOW speed",
+        "expected": "12V when stalk is on LOW"
+      },
+      {
+        "connector": "F25",
+        "pin": 2,
+        "wire_color_code": "LR",
+        "wire_color": "Blue/Red",
+        "location_zone": "Engine bay firewall \u2014 Wiper Motor HIGH speed",
+        "expected": "12V when stalk is on HIGH"
+      },
+      {
+        "connector": "F25",
+        "pin": 4,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay firewall \u2014 Wiper Motor ground",
+        "expected": "<0.2V drop to body ground"
+      },
+      {
+        "connector": "F26",
+        "pin": 1,
+        "wire_color_code": "GW",
+        "wire_color": "Green/White",
+        "location_zone": "Washer reservoir (passenger front fender) \u2014 Washer Pump (+)",
+        "expected": "12V when pulling washer stalk"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F25",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 5,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "note": "Front wiper motor 5-pin connector (cowl / firewall).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "LW",
+            "function": "LOW speed feed",
+            "expected": "12V on LOW"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "LR",
+            "function": "HIGH speed feed",
+            "expected": "12V on HIGH"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "L",
+            "function": "Park switch (+12V IG)",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "B",
+            "function": "Motor ground",
+            "expected": "<0.2V drop"
+          },
+          {
+            "pin": 5,
+            "wire_color_code": "LY",
+            "function": "Park return signal to stalk",
+            "expected": "12V until parked"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Wiper Fuse",
+        "connector": "F/B",
+        "location_zone": "Interior fuse box"
+      }
+    ]
+  },
+  "wire-gd-horn-clockspring": {
+    "id": "wire-gd-horn-clockspring",
+    "circuit": "Horn Relay, Switch & Clock Spring (Non-SRS Path)",
+    "system": "body",
+    "source_page": 116,
+    "alternate_source_pages": [
+      54,
+      140
+    ],
+    "note": "WARNING \u2014 SRS AIRBAG PROXIMITY: The clock spring (roll connector) carries BOTH the horn/cruise wires AND the yellow SRS airbag inflator harness. Always disconnect the negative battery terminal and wait 10+ minutes before touching steering wheel/clock spring connectors. SRS airbag pins are intentionally excluded from this card \u2014 refer to the official Subaru FSM SRS section.",
+    "notes": "Horn relay lives in the under-hood Main Fuse Box (M/B). The steering wheel horn pad simply grounds the relay coil through the clock spring. If the horn works when jumping the relay but not from the wheel, the clock spring ribbon or steering column ground is open.",
+    "trace": [
+      {
+        "connector": "M/B",
+        "pin": 1,
+        "wire_color_code": "GW",
+        "wire_color": "Green/White",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 Horn Relay power & fuse",
+        "expected": "12V constant battery voltage"
+      },
+      {
+        "connector": "F19",
+        "pin": 1,
+        "wire_color_code": "GB",
+        "wire_color": "Green/Black",
+        "location_zone": "Behind front bumper / core support \u2014 Horn (+)",
+        "expected": "12V when horn pad pressed (grounds through horn bracket)"
+      },
+      {
+        "connector": "B69",
+        "pin": 1,
+        "wire_color_code": "GY",
+        "wire_color": "Green/Yellow",
+        "location_zone": "Steering column base \u2014 Clock Spring NON-SRS horn ground trigger",
+        "expected": "Open released; grounds (<1 \u03a9) when horn pad pressed"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F19",
+        "color": "Black",
+        "rows": 1,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "Single-pin horn connector behind front grille/bumper.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "GB",
+            "function": "12V switched from Horn Relay",
+            "expected": "12V horn pressed"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Horn Relay & Fuse",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
   }
 }
