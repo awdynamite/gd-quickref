@@ -4561,5 +4561,300 @@
     "grounds": [],
     "splices": [],
     "fuses_relays": []
+  },
+  "wire-gd-blower-motor-resistor": {
+    "id": "wire-gd-blower-motor-resistor",
+    "circuit": "Blower Motor, Relay & Speed Resistor",
+    "system": "climate/hvac",
+    "source_page": 92,
+    "alternate_source_pages": [
+      93,
+      136
+    ],
+    "note": "Classic GD symptom: if the blower ONLY works on speed 4 (MAX) and is dead on speeds 1, 2, and 3, the blower resistor pack (mounted in the air duct behind the glove box) has an open thermal fuse or burnt coil. Speed 4 bypasses the resistor straight to ground.",
+    "notes": "Verify 12V key ON at the blower motor (+) wire (via Blower Relay in the interior fuse box) before replacing the motor or resistor.",
+    "trace": [
+      {
+        "connector": "I58",
+        "pin": 1,
+        "wire_color_code": "LW",
+        "wire_color": "Blue/White",
+        "location_zone": "Behind glove box, bottom of blower box \u2014 Blower Motor (+)",
+        "expected": "12V key ON (from Blower Relay in interior F/B)"
+      },
+      {
+        "connector": "I58",
+        "pin": 2,
+        "wire_color_code": "BR",
+        "wire_color": "Black/Red",
+        "location_zone": "Behind glove box \u2014 Blower Motor (\u2212) return to resistor/switch",
+        "expected": "Switched to ground through resistor (speeds 1\u20133) or direct ground (speed 4)"
+      },
+      {
+        "connector": "I57",
+        "pin": 4,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Behind glove box, air duct \u2014 Blower Resistor Pack ground",
+        "expected": "<0.2V drop to chassis ground; open resistor kills speeds 1\u20133"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "I58",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Blower motor 2-pin connector (under passenger dash/glove box).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "LW",
+            "function": "12V switched power from Blower Relay",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "BR",
+            "function": "Ground return via resistor / fan switch",
+            "expected": "Variable V on 1\u20133; ~0V on 4"
+          }
+        ]
+      },
+      {
+        "id": "I57",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 4,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "note": "Blower speed resistor pack (4-pin, mounted into blower duct for cooling airflow).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "BR",
+            "function": "From blower motor (\u2212)",
+            "expected": "Continuity to speeds 1\u20133"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "Y",
+            "function": "Speed 1 tap",
+            "expected": "Highest \u03a9"
+          },
+          {
+            "pin": 3,
+            "wire_color_code": "G",
+            "function": "Speed 2/3 tap",
+            "expected": "Lower \u03a9"
+          },
+          {
+            "pin": 4,
+            "wire_color_code": "B",
+            "function": "Ground return",
+            "expected": "0V / chassis ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GI-1",
+        "location_zone": "Instrument panel ground",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "Blower Relay",
+        "connector": "F/B",
+        "location_zone": "Interior fuse box / under dash"
+      }
+    ]
+  },
+  "wire-gd-ac-compressor-relay": {
+    "id": "wire-gd-ac-compressor-relay",
+    "circuit": "A/C Compressor Clutch, Relay & Pressure Switch",
+    "system": "climate/hvac",
+    "source_page": 93,
+    "alternate_source_pages": [
+      62,
+      136
+    ],
+    "note": "The ECM controls the A/C relay in the under-hood Main Fuse Box (M/B). Before the ECM allows the clutch (F3) to engage, the dual/triple pressure switch (F12) must see safe refrigerant pressure (~28 psi minimum) and the evaporator thermistor must not read frozen.",
+    "notes": "Low refrigerant charge is the #1 reason the A/C clutch won't click on. Also verify clutch coil resistance (~3.0\u20134.5 \u03a9) and magnetic clutch air gap if 12V reaches F3 without engaging.",
+    "trace": [
+      {
+        "connector": "M/B",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under-hood Main Fuse Box (M/B) \u2014 A/C Relay power feed",
+        "expected": "12V constant battery voltage (check A/C fuse)"
+      },
+      {
+        "connector": "F12",
+        "pin": 1,
+        "wire_color_code": "G",
+        "wire_color": "Green",
+        "location_zone": "Engine bay, front receiver-drier / A/C line \u2014 Pressure Switch",
+        "expected": "Closed circuit when refrigerant pressure is within normal range"
+      },
+      {
+        "connector": "F3",
+        "pin": 1,
+        "wire_color_code": "GR",
+        "wire_color": "Green/Red",
+        "location_zone": "Top of A/C compressor (engine bay front) \u2014 Magnetic Clutch (+)",
+        "expected": "12V when A/C commanded ON; clutch grounds through compressor body (~3\u20134.5 \u03a9)"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "F3",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 1,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1
+        ],
+        "note": "A/C compressor magnetic clutch single-wire connector.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "GR",
+            "function": "12V switched from A/C Relay",
+            "expected": "12V when A/C ON; ~3\u20134.5 \u03a9 to ground"
+          }
+        ]
+      },
+      {
+        "id": "F12",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 4,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "A/C dual/triple pressure switch on receiver-drier.",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "G",
+            "function": "Pressure OK signal",
+            "expected": "Continuity when charged"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Return / ECM reference",
+            "expected": "0V / ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "A/C Relay",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-hvac-control-actuators": {
+    "id": "wire-gd-hvac-control-actuators",
+    "circuit": "HVAC Control Panel & Mode / Recirc Actuators",
+    "system": "climate/hvac",
+    "source_page": 94,
+    "alternate_source_pages": [
+      92,
+      136
+    ],
+    "note": "Covers the dash HVAC control head power/ground and mode/recirculation door actuator feedback. 2002\u20132004 models often use cable-driven temp blend; later GD/STI auto-climate adds motorized air-mix actuators.",
+    "notes": "If heat stays cold on a hot engine, check coolant level/airlock and heater core hoses first before pulling the dash apart for a blend door.",
+    "trace": [
+      {
+        "connector": "I59",
+        "pin": 1,
+        "wire_color_code": "LY",
+        "wire_color": "Blue/Yellow",
+        "location_zone": "Center console behind HVAC panel \u2014 Control head ignition power",
+        "expected": "12V key ON"
+      },
+      {
+        "connector": "I59",
+        "pin": 2,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Center console behind HVAC panel \u2014 Control head ground",
+        "expected": "<0.2V drop to chassis ground"
+      },
+      {
+        "connector": "I60",
+        "pin": 1,
+        "wire_color_code": "GW",
+        "wire_color": "Green/White",
+        "location_zone": "Behind glove box / heater box \u2014 Mode / Recirculation Actuator",
+        "expected": "Reverses polarity (12V/0V) when switching modes"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "I59",
+        "color": "White",
+        "rows": 2,
+        "columns": 6,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Dash HVAC control panel main harness connector (partial pinout reference).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "LY",
+            "function": "Switched 12V ignition feed",
+            "expected": "12V key ON"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Ground to GI-1",
+            "expected": "<0.2V drop to chassis ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GI-1",
+        "location_zone": "Instrument panel ground",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": []
   }
 }

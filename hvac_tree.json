@@ -1,0 +1,103 @@
+{
+  "tree_id": "hvac",
+  "title": "No A/C / No Heat / Blower Dead",
+  "start_node": "hv-start",
+  "nodes": {
+    "hv-start": {
+      "type": "question",
+      "question": "What is the HVAC system doing right now?",
+      "test_note": "Start by separating airflow (blower fan) from temperature (A/C or heater core).",
+      "options": [
+        { "label": "Blower fan is DEAD (no airflow on some or all speeds)", "next_id": "hv-blower-speeds" },
+        { "label": "Air blows fine, but A/C is WARM (not cold)", "next_id": "hv-ac-clutch" },
+        { "label": "Air blows fine, but NO HEAT (or stuck on one vent)", "next_id": "hv-no-heat" }
+      ],
+      "related_wiring_id": "wire-gd-blower-motor-resistor"
+    },
+    "hv-blower-speeds": {
+      "type": "question",
+      "question": "Does the blower fan work on speed 4 (MAX)?",
+      "test_note": "Flip the fan switch to the highest setting with key ON.",
+      "options": [
+        { "label": "Works ONLY on speed 4 (dead on speeds 1, 2, 3)", "next_id": "hv-verdict-resistor" },
+        { "label": "Dead on ALL speeds (including speed 4)", "next_id": "hv-verdict-blower-motor" }
+      ],
+      "related_wiring_id": "wire-gd-blower-motor-resistor"
+    },
+    "hv-verdict-resistor": {
+      "type": "result",
+      "title": "Verdict: Failed Blower Speed Resistor Pack",
+      "checks": [
+        "Speed 4 bypasses the resistor pack straight to ground, so speeds 1–3 dying together is a textbook burnt blower resistor (I57) mounted behind the glove box.",
+        "Next action: Unplug I57, pull the resistor (2 screws), and replace it. Check the blower motor for stiffness/high draw or a clogged cabin filter so it doesn't overheat the new resistor."
+      ],
+      "related_wiring_id": "wire-gd-blower-motor-resistor"
+    },
+    "hv-verdict-blower-motor": {
+      "type": "result",
+      "title": "Verdict: Blower Fuse, Relay, or Motor Fault",
+      "checks": [
+        "Next action: Check the blower fuse(s) and Blower Relay in the interior fuse box (F/B).",
+        "Unplug I58 at the blower motor behind the glove box and test pin 1 (LW) for 12V key ON. If 12V is present and a quick jump of pin 2 (BR) to ground doesn't spin the fan, the blower motor is dead (sometimes a light tap wakes it temporarily)."
+      ],
+      "related_wiring_id": "wire-gd-blower-motor-resistor"
+    },
+    "hv-ac-clutch": {
+      "type": "question",
+      "question": "With engine idling and A/C switched ON (fan speed 1+), is the A/C compressor clutch spinning?",
+      "test_note": "Look at the FRONT plate of the A/C compressor pulley — the center plate should lock in and spin with the belt.",
+      "options": [
+        { "label": "NO — pulley spins, center clutch plate sits still", "next_id": "hv-ac-power" },
+        { "label": "YES — clutch is locked in and spinning, still blowing warm", "next_id": "hv-verdict-ac-charge" }
+      ],
+      "related_wiring_id": "wire-gd-ac-compressor-relay"
+    },
+    "hv-ac-power": {
+      "type": "question",
+      "question": "Check the A/C relay/fuse (M/B) and test for 12V at compressor clutch wire F3.",
+      "test_note": "Never force-jumper the clutch long-term without checking refrigerant pressure — running dry damages the compressor.",
+      "options": [
+        { "label": "12V IS reaching F3, but clutch doesn't click/engage", "next_id": "hv-verdict-clutch" },
+        { "label": "NO 12V reaching F3", "next_id": "hv-verdict-ac-low-charge" }
+      ],
+      "related_wiring_id": "wire-gd-ac-compressor-relay"
+    },
+    "hv-verdict-clutch": {
+      "type": "result",
+      "title": "Verdict: Failed A/C Clutch Coil or Excessive Air Gap",
+      "checks": [
+        "Next action: With engine off, measure clutch coil resistance from F3 pin 1 (GR) to compressor ground. Normal is ~3.0–4.5 Ω; open (OL) = dead coil.",
+        "If the coil ohms out fine, check clutch plate air gap (should be ~0.3–0.6 mm). A worn clutch shim gap prevents the magnet from pulling in."
+      ],
+      "related_wiring_id": "wire-gd-ac-compressor-relay"
+    },
+    "hv-verdict-ac-low-charge": {
+      "type": "result",
+      "title": "Verdict: Low Refrigerant (Pressure Switch Cutout) or A/C Relay",
+      "checks": [
+        "Most common: Low refrigerant charge causes pressure switch (F12) to lock out the compressor to save it.",
+        "Swap the A/C relay in the under-hood Main Fuse Box (M/B) with an identical relay to rule it out, then check static/running manifold pressures before adding R-134a."
+      ],
+      "related_wiring_id": "wire-gd-ac-compressor-relay"
+    },
+    "hv-verdict-ac-charge": {
+      "type": "result",
+      "title": "Verdict: Low Charge, Condenser Airflow, or Blend Door",
+      "checks": [
+        "Next action: Confirm both radiator/condenser fans run continuously when A/C is ON (poor airflow kills cooling at idle). Check high/low side manifold pressures for an undercharge or restricted expansion valve.",
+        "Feel the thick low-side aluminum A/C pipe at the firewall: if it's ice cold and sweating while cabin air is warm, the temperature blend door is letting hot air mix in."
+      ],
+      "related_wiring_id": "wire-gd-hvac-control-actuators"
+    },
+    "hv-no-heat": {
+      "type": "result",
+      "title": "Verdict: No Heat / Stuck Vent Checklist",
+      "checks": [
+        "1. Check coolant level (when cool!) and burp airlocks — low coolant or trapped air in the heater core is the #1 cause of cold cabin heat on EJs.",
+        "2. With engine warm, carefully feel BOTH heater core hoses on the firewall: both hot = coolant flowing (suspect blend door/cable); one hot, one cold = clogged heater core or air pocket.",
+        "3. If air only blows out of one vent (e.g., defrost only), inspect the mode actuator (I60) or HVAC control panel wiring (I59)."
+      ],
+      "related_wiring_id": "wire-gd-hvac-control-actuators"
+    }
+  }
+}

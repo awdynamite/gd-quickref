@@ -45,6 +45,12 @@ abs: {
       file: './abs_tree.json',
       label: 'ABS light on / brake issue',
       sub: 'Red BRAKE vs amber ABS, wheel speed sensors, tone ring'
+    },
+hvac: {
+      id: 'hvac',
+      file: './hvac_tree.json',
+      label: 'No A/C / no heat / blower dead',
+      sub: 'Blower resistor, A/C clutch, low charge, heater core'
     }
   };
 
@@ -413,6 +419,7 @@ abs: {
       'engine management',
       'cooling',
       'brakes/abs',
+      'climate/hvac',
       'lighting',
       'body'
     ];
@@ -422,6 +429,7 @@ abs: {
       'engine management': 'Engine Management',
       'cooling': 'Cooling',
       'brakes/abs': 'Brakes / ABS',
+      'climate/hvac': 'Climate / HVAC',
       'lighting': 'Lighting',
       'body': 'Body & Accessories',
       'other': 'Other Circuits'
