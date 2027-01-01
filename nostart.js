@@ -1,4 +1,4 @@
-(() => {
+﻿(() => {
   const tabSpecs = document.getElementById('tab-specs');
   const tabNoStart = document.getElementById('tab-nostart');
   const tabWiring = document.getElementById('tab-wiring');
@@ -26,7 +26,7 @@ misfire: {
       id: 'misfire',
       file: './misfire_tree.json',
       label: 'Runs bad / misfire / rough idle',
-      sub: 'P0300–P0304, swap logic, idle/boost, compression'
+      sub: 'P0300â€“P0304, swap logic, idle/boost, compression'
     },
 boost: {
       id: 'boost',
@@ -371,7 +371,7 @@ renderDtcQuickRef(root);
 
     activeTreeId = treeId;
     if (!loadedTrees[treeId]) {
-      root.innerHTML = '<div class="ns-card">Loading diagnostic walk-through…</div>';
+      root.innerHTML = '<div class="ns-card">Loading diagnostic walk-throughâ€¦</div>';
       try {
         const res = await fetch(meta.file);
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -413,7 +413,7 @@ renderDtcQuickRef(root);
 
   async function renderWiringTab() {
     if (!wiringRoot) return;
-    wiringRoot.innerHTML = '<div class="ns-card">Loading wiring circuits…</div>';
+    wiringRoot.innerHTML = '<div class="ns-card">Loading wiring circuitsâ€¦</div>';
     const data = await ensureWiringData();
     if (!data) {
       wiringRoot.innerHTML = '<div class="ns-card">Wiring cards not available offline yet.</div>';
@@ -470,7 +470,7 @@ renderDtcQuickRef(root);
         <div style="color:#9ca3af;font-size:13px;line-height:1.4;margin-bottom:8px;">${c.likely_cause}</div>
         <button type="button" data-dtc-tree="${c.tree_id}"
           style="background:#f59e0b;color:#111827;border:none;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">
-          Open ${c.tree_id.toUpperCase()} Tree →
+          Open ${c.tree_id.toUpperCase()} Tree â†’
         </button>
       </div>
     `).join('');
@@ -490,21 +490,6 @@ renderDtcQuickRef(root);
   draw('');
   input.addEventListener('input', e => draw(e.target.value));
 }
-let _dtcCache = null;
-
-async function renderDtcQuickRef(container) {
-  if (!container) return;
-
-  // Avoid duplicate sections on re-render
-  let wrap = container.querySelector('#dtc-quickref-section');
-  if (!wrap) {
-    wrap = document.createElement('div');
-    wrap.id = 'dtc-quickref-section';
-    wrap.style.cssText = 'margin-top:20px;padding-top:16px;border-top:1px solid #2b2f3a;';
-    container.appendChild(wrap);
-  }
-
-
    const GROUP_ORDER = [
       'starting/charging',
       'fuel',
@@ -550,7 +535,7 @@ async function renderDtcQuickRef(container) {
       <div class="ns-header">
         <span>Wiring (${total})</span>
       </div>
-      <p class="ns-question">Grouped by system — tap any circuit to inspect its route trace and connector pin grid:</p>
+      <p class="ns-question">Grouped by system â€” tap any circuit to inspect its route trace and connector pin grid:</p>
     `;
 
     sortedKeys.forEach((key) => {
@@ -584,7 +569,7 @@ async function renderDtcQuickRef(container) {
                 FSM WI-${wireCard.source_page}
               </span>
             </span>
-            <span class="ns-wire-badge">▾</span>
+            <span class="ns-wire-badge">â–¾</span>
           `;
 
           const drawer = document.createElement('div');
@@ -593,7 +578,7 @@ async function renderDtcQuickRef(container) {
           btn.addEventListener('click', () => {
             const willOpen = drawer.hidden;
             drawer.hidden = !willOpen;
-            btn.querySelector('.ns-wire-badge').textContent = willOpen ? '▴' : '▾';
+            btn.querySelector('.ns-wire-badge').textContent = willOpen ? 'â–´' : 'â–¾';
             if (willOpen && !drawer.dataset.loaded) {
               renderWiringDrawer(drawer, wireCard);
               drawer.dataset.loaded = 'true';
@@ -669,7 +654,7 @@ function goTo(nextId) {
           <span class="torque-secondary">${secondary}</span>
         </div>`;
     } else if (item.interval) {
-      mainMetricHtml = `<div class="interval-pill">⏱️ ${item.interval}</div>`;
+      mainMetricHtml = `<div class="interval-pill">â±ï¸ ${item.interval}</div>`;
     }
 
     let specsHtml = '';
@@ -683,7 +668,7 @@ function goTo(nextId) {
 
     let warningsHtml = '';
     if (Array.isArray(item.warnings) && item.warnings.length > 0) {
-      warningsHtml = item.warnings.map((w) => `<div class="warning-box">⚠️ ${w}</div>`).join('');
+      warningsHtml = item.warnings.map((w) => `<div class="warning-box">âš ï¸ ${w}</div>`).join('');
     }
 
     return `
@@ -771,8 +756,8 @@ function goTo(nextId) {
         btn.className = `ns-hop${idx === state.activeHopIdx ? ' active' : ''}`;
         btn.innerHTML = `
           <div class="ns-hop-top">
-            <span>${idx + 1}. ${hop.connector} — Pin ${hop.pin}</span>
-            <span class="ns-wire-badge">${hop.wire_color_code} · ${hop.wire_color}</span>
+            <span>${idx + 1}. ${hop.connector} â€” Pin ${hop.pin}</span>
+            <span class="ns-wire-badge">${hop.wire_color_code} Â· ${hop.wire_color}</span>
           </div>
           <div class="ns-hop-sub">${hop.location_zone}</div>
           <div class="ns-hop-exp">Expect: ${hop.expected}</div>
@@ -834,7 +819,7 @@ function goTo(nextId) {
       const flipBtn = document.createElement('button');
       flipBtn.type = 'button';
       flipBtn.className = `ns-flip-btn${state.isMirrored ? ' flipped' : ''}`;
-      flipBtn.textContent = `Flip: ${showingTerminal ? 'Terminal → Wire' : 'Wire → Terminal'}`;
+      flipBtn.textContent = `Flip: ${showingTerminal ? 'Terminal â†’ Wire' : 'Wire â†’ Terminal'}`;
       flipBtn.addEventListener('click', () => {
         state.isMirrored = !state.isMirrored;
         drawConnector();
@@ -1015,7 +1000,7 @@ function goTo(nextId) {
 
       const specBtn = document.createElement('button');
       specBtn.className = 'ns-link-btn';
-      specBtn.textContent = 'View Related Card ▾';
+      specBtn.textContent = 'View Related Card â–¾';
 
       const drawer = document.createElement('div');
       drawer.hidden = true;
@@ -1024,7 +1009,7 @@ function goTo(nextId) {
       specBtn.addEventListener('click', () => {
         const willOpen = drawer.hidden;
         drawer.hidden = !willOpen;
-        specBtn.textContent = willOpen ? 'Hide Related Card ▴' : 'View Related Card ▾';
+        specBtn.textContent = willOpen ? 'Hide Related Card â–´' : 'View Related Card â–¾';
         if (willOpen) {
           drawer.innerHTML = buildInlineSpecHtml(specItem);
         }
@@ -1037,7 +1022,7 @@ function goTo(nextId) {
     if (node.related_wiring_id) {
       const wireBtn = document.createElement('button');
       wireBtn.className = 'ns-link-btn';
-      wireBtn.textContent = 'View Wiring Trace ▾';
+      wireBtn.textContent = 'View Wiring Trace â–¾';
 
       const wireDrawer = document.createElement('div');
       wireDrawer.hidden = true;
@@ -1045,10 +1030,10 @@ function goTo(nextId) {
       wireBtn.addEventListener('click', async () => {
         const willOpen = wireDrawer.hidden;
         wireDrawer.hidden = !willOpen;
-        wireBtn.textContent = willOpen ? 'Hide Wiring Trace ▴' : 'View Wiring Trace ▾';
+        wireBtn.textContent = willOpen ? 'Hide Wiring Trace â–´' : 'View Wiring Trace â–¾';
 
         if (willOpen && !wireDrawer.dataset.loaded) {
-          wireDrawer.innerHTML = '<div class="ns-wire-drawer">Loading wiring trace…</div>';
+          wireDrawer.innerHTML = '<div class="ns-wire-drawer">Loading wiring traceâ€¦</div>';
           const data = await ensureWiringData();
           const wireCard = data?.[node.related_wiring_id];
           if (!wireCard) {
