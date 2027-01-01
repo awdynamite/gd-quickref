@@ -1098,5 +1098,5 @@ function goTo(nextId) {
 
     root.innerHTML = '';
     root.appendChild(card);
-  }
+  }}
 })();
