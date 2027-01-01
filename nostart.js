@@ -448,6 +448,7 @@ async function renderDtcQuickRef(container) {
 }
 
   async function renderWiringTab() {
+  async function renderWiringTab() {
     if (!wiringRoot) return;
     wiringRoot.innerHTML = '<div class="ns-card">Loading wiring circuits…</div>';
     const data = await ensureWiringData();
