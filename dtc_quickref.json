@@ -1,0 +1,145 @@
+{
+  "title": "Common GD DTC Quick-Ref (Top 20)",
+  "codes": [
+    {
+      "code": "P0300",
+      "name": "Random / Multiple Cylinder Misfire",
+      "likely_cause": "Vacuum/boost leak, weak coil/plugs, low fuel pressure, or timing jump",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-ignition-coils-turbo"
+    },
+    {
+      "code": "P0301\u2013P0304",
+      "name": "Cylinder 1\u20134 Misfire Detected",
+      "likely_cause": "Swap coil pack & plug to see if misfire moves; check injector connector & compression",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-ignition-coils-turbo"
+    },
+    {
+      "code": "P0171",
+      "name": "System Too Lean (Bank 1)",
+      "likely_cause": "Post-MAF intake/vacuum leak, dirty MAF sensor, or weak fuel pump",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    {
+      "code": "P0172",
+      "name": "System Too Rich (Bank 1)",
+      "likely_cause": "Pre-turbo boost/intercooler coupler leak, leaking injector, or bad front O2/AFR",
+      "tree_id": "boost",
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    {
+      "code": "P0102 / P0103",
+      "name": "MAF Sensor Circuit Low / High",
+      "likely_cause": "Unplugged MAF, corroded connector, failed MAF, or open 5V/ground wire",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    {
+      "code": "P0117 / P0118",
+      "name": "Engine Coolant Temp (ECT) Low / High",
+      "likely_cause": "Open/shorted ECT sensor (E8) or harness; causes hard cold starts or locked-ON fans",
+      "tree_id": "overheating",
+      "related_wiring_id": "wire-gd-coolant-temp-sensor"
+    },
+    {
+      "code": "P0128",
+      "name": "Coolant Temp Below Thermostat Regulating Temp",
+      "likely_cause": "Thermostat stuck open or slow to warm up (OEM thermostat recommended)",
+      "tree_id": "overheating",
+      "related_wiring_id": "wire-gd-coolant-temp-sensor"
+    },
+    {
+      "code": "P0244",
+      "name": "Turbocharger Wastegate Solenoid Range / Perf",
+      "likely_cause": "Overboost/boost spike, cracked EBCS vac lines, or stuck wastegate actuator",
+      "tree_id": "boost",
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    {
+      "code": "P0299",
+      "name": "Turbocharger Underboost",
+      "likely_cause": "Boost leak, blown intercooler coupler, torn turbo inlet, or seized wastegate",
+      "tree_id": "boost",
+      "related_wiring_id": "wire-gd-boost-control-solenoid"
+    },
+    {
+      "code": "P0335",
+      "name": "Crankshaft Position Sensor (CKP) Circuit",
+      "likely_cause": "No-start or stall; inspect CKP sensor plug, harness, and tone wheel",
+      "tree_id": "nostart",
+      "related_wiring_id": "wire-gd-crank-cam-sensors"
+    },
+    {
+      "code": "P0340 / P0341",
+      "name": "Camshaft Position Sensor (CMP) Circuit / Perf",
+      "likely_cause": "Bad cam sensor, oil-soaked connector, or jumped timing belt",
+      "tree_id": "nostart",
+      "related_wiring_id": "wire-gd-crank-cam-sensors"
+    },
+    {
+      "code": "P0011 / P0021",
+      "name": "AVCS Intake Cam Timing Over-Advanced (B1/B2)",
+      "likely_cause": "Clogged AVCS banjo bolt filter screen, low/dirty oil, or sticking OCV solenoid",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-avcs-ocv"
+    },
+    {
+      "code": "P0420",
+      "name": "Catalyst System Efficiency Below Threshold",
+      "likely_cause": "Aging rear O2 sensor, exhaust leak before rear O2, or failing downpipe cat",
+      "tree_id": "boost",
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    {
+      "code": "P0130 / P0134",
+      "name": "Front O2 / AFR Sensor Circuit / No Activity",
+      "likely_cause": "Dead front wideband/O2 sensor, heater fuse blown, or exhaust manifold leak",
+      "tree_id": "misfire",
+      "related_wiring_id": "wire-gd-maf-o2-af-sensors"
+    },
+    {
+      "code": "P0327 / P0328",
+      "name": "Knock Sensor Circuit Low / High",
+      "likely_cause": "Cracked knock sensor housing (under intake manifold) or loose harness ground",
+      "tree_id": "boost",
+      "related_wiring_id": "wire-gd-knock-egt-sensors"
+    },
+    {
+      "code": "P0562",
+      "name": "System Voltage Low",
+      "likely_cause": "Failing alternator, loose/corroded battery terminals, or weak battery",
+      "tree_id": "charging",
+      "related_wiring_id": "wire-gd-charging-system"
+    },
+    {
+      "code": "P0600 / U0100",
+      "name": "Serial / CAN Comm Link Malfunction",
+      "likely_cause": "Low voltage, aftermarket radio/K-Line tap, open CAN bus (~60 \u03a9 check), or bad ground",
+      "tree_id": "obd",
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    {
+      "code": "P1570 / B1570",
+      "name": "Immobilizer / Key Transponder Error (05\u201307)",
+      "likely_cause": "Unpaired/blank key, dislodged antenna ring (B110), or bypass module fault",
+      "tree_id": "obd",
+      "related_wiring_id": "wire-gd-immobilizer"
+    },
+    {
+      "code": "C0021\u2013C0024",
+      "name": "ABS Wheel Speed Sensor Circuit (FL/FR/RL/RR)",
+      "likely_cause": "Failed sensor (~1.0\u20131.5 k\u03a9 inductive), cracked tone ring, or damaged wheel-well pigtail",
+      "tree_id": "abs",
+      "related_wiring_id": "wire-gd-abs-wheel-speed-sensors"
+    },
+    {
+      "code": "P0530 / P1518",
+      "name": "A/C Refrigerant Pressure / Starter Switch",
+      "likely_cause": "Low refrigerant charge / pressure switch cutout (F12), or A/C relay fault",
+      "tree_id": "hvac",
+      "related_wiring_id": "wire-gd-ac-compressor-relay"
+    }
+  ]
+}
