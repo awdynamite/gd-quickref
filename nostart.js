@@ -39,6 +39,12 @@ overheating: {
       file: './overheating_tree.json',
       label: 'Overheating / temp gauge high',
       sub: 'Fans, thermostat, airlock, leaks, head gasket'
+    },
+abs: {
+      id: 'abs',
+      file: './abs_tree.json',
+      label: 'ABS light on / brake issue',
+      sub: 'Red BRAKE vs amber ABS, wheel speed sensors, tone ring'
     }
   };
 
@@ -401,11 +407,12 @@ overheating: {
       return;
     }
 
-    const GROUP_ORDER = [
+   const GROUP_ORDER = [
       'starting/charging',
       'fuel',
       'engine management',
       'cooling',
+      'brakes/abs',
       'lighting',
       'body'
     ];
@@ -414,6 +421,7 @@ overheating: {
       'fuel': 'Fuel System',
       'engine management': 'Engine Management',
       'cooling': 'Cooling',
+      'brakes/abs': 'Brakes / ABS',
       'lighting': 'Lighting',
       'body': 'Body & Accessories',
       'other': 'Other Circuits'

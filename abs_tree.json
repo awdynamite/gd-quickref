@@ -1,0 +1,111 @@
+{
+  "tree_id": "abs",
+  "title": "ABS Light On / Brake Issue",
+  "start_node": "abs-start",
+  "nodes": {
+    "abs-start": {
+      "type": "question",
+      "question": "Which warning light or symptom are you seeing?",
+      "test_note": "The RED BRAKE light is a hydraulic/fluid/parking brake warning. The AMBER ABS light disables anti-lock assist but keeps normal base brakes working.",
+      "options": [
+        { "label": "RED 'BRAKE' light is ON (or BOTH Red + Amber lights)", "next_id": "abs-red-brake-light" },
+        { "label": "AMBER 'ABS' light is ON steadily", "next_id": "abs-module-power" },
+        { "label": "No light, or intermittent ABS buzzing/pulsing on dry pavement", "next_id": "abs-false-pulsing" }
+      ],
+      "related_wiring_id": "wire-gd-brake-fluid-parking-switch"
+    },
+    "abs-red-brake-light": {
+      "type": "question",
+      "question": "Check brake fluid level in the master cylinder and parking brake handle.",
+      "test_note": "Safety first: do not drive if the pedal feels soft, sinks to the floor, or fluid is empty.",
+      "options": [
+        { "label": "Fluid is LOW or leaking at a caliper/line", "next_id": "abs-verdict-low-fluid" },
+        { "label": "Fluid is FULL and handle is all the way down", "next_id": "abs-verdict-switch-alt" }
+      ],
+      "related_wiring_id": "wire-gd-brake-fluid-parking-switch"
+    },
+    "abs-verdict-low-fluid": {
+      "type": "result",
+      "title": "Verdict: Low Brake Fluid / Worn Pads or Hydraulic Leak",
+      "checks": [
+        "Next action: Inspect all four brake pad sets first — worn pads drop reservoir fluid level naturally as caliper pistons extend.",
+        "If pads are thick, inspect brake lines, caliper bleeder screws, rubber flex hoses, and the master cylinder for wet fluid leaks before topping off with fresh DOT 3 / DOT 4 fluid."
+      ]
+    },
+    "abs-verdict-switch-alt": {
+      "type": "result",
+      "title": "Verdict: Parking/Fluid Switch Stuck — or Charging Fault",
+      "checks": [
+        "Unplug the master cylinder level switch (B55). If the RED light goes out, the float switch is stuck. If it stays on, inspect the parking brake switch (R11) under the center console.",
+        "If BOTH the RED BRAKE light and the BATTERY light are on together, that's an alternator/charging fault — switch to the Charging diagnostic tree."
+      ],
+      "related_wiring_id": "wire-gd-brake-fluid-parking-switch"
+    },
+    "abs-module-power": {
+      "type": "question",
+      "question": "Before pulling wheels, check battery voltage and ABS fuses/grounds.",
+      "test_note": "A weak battery (<10.5V cranking) or blown M/B ABS motor fuse will trip the amber ABS light even when all 4 wheel speed sensors are fine.",
+      "options": [
+        { "label": "Blown ABS fuse, corroded ground (GB-1), or low battery voltage", "next_id": "abs-verdict-power" },
+        { "label": "Power, fuses, and grounds are all good", "next_id": "abs-wss-check" }
+      ],
+      "related_wiring_id": "wire-gd-abs-control-module"
+    },
+    "abs-verdict-power": {
+      "type": "result",
+      "title": "Verdict: ABS Power Supply, Fuse, or Ground Fault",
+      "checks": [
+        "Next action: Replace the blown M/B ABS fuse (if it blows again immediately, suspect a shorted ABS pump motor). Clean and tighten the passenger strut tower ground (GB-1/GB-2) to <0.2V drop.",
+        "Verify healthy battery/charging voltage (13.8–14.5V running) and clear ABS codes."
+      ],
+      "related_wiring_id": "wire-gd-abs-control-module"
+    },
+    "abs-wss-check": {
+      "type": "question",
+      "question": "Check the 4 Wheel Speed Sensors (FL, FR, RL, RR) with a multimeter or scan tool.",
+      "test_note": "Disconnect each sensor plug (front: wheel well/strut tower; rear: under rear seat cushion). Measure resistance across pins 1 & 2.",
+      "options": [
+        { "label": "One corner reads Open (OL), Short (~0 Ω), or way off from the others", "next_id": "abs-verdict-wss" },
+        { "label": "All 4 sensors measure ~1.0–1.5 kΩ evenly", "next_id": "abs-module-reality" }
+      ],
+      "related_wiring_id": "wire-gd-abs-wheel-speed-sensors"
+    },
+    "abs-verdict-wss": {
+      "type": "result",
+      "title": "Verdict: Failed Wheel Speed Sensor (or Damaged Harness)",
+      "checks": [
+        "Next action: Inspect the sensor pigtail for rubbing against the axle/tire/control arm. If wiring is intact, replace that corner's wheel speed sensor.",
+        "Before installing the new sensor, clean rust/debris off the mounting bore so the air gap stays within spec. Test-drive above 15 mph to confirm the ABS light clears."
+      ],
+      "related_wiring_id": "wire-gd-abs-wheel-speed-sensors"
+    },
+    "abs-false-pulsing": {
+      "type": "question",
+      "question": "Inspect the wheel speed sensor tips and toothed tone rings at all 4 corners.",
+      "test_note": "Low-speed dry-pavement ABS buzzing is almost always a cracked/rusted tone ring, metal shavings stuck to the sensor magnet, or a loose wheel bearing shifting the air gap.",
+      "options": [
+        { "label": "Found metal shavings, rust, cracked tone ring, or wheel bearing play", "next_id": "abs-verdict-tonering" },
+        { "label": "All rings and tips look clean — still buzzing", "next_id": "abs-module-reality" }
+      ],
+      "related_wiring_id": "wire-gd-abs-wheel-speed-sensors"
+    },
+    "abs-verdict-tonering": {
+      "type": "result",
+      "title": "Verdict: Dirty Sensor Tip, Cracked Tone Ring, or Loose Bearing",
+      "checks": [
+        "Next action: Wipe metallic brake/rust dust off the magnetic sensor tip with a rag (never gouge it). Spin each wheel and inspect every tone ring tooth for cracks or missing teeth.",
+        "If the wheel has 12-and-6 o'clock play, replace the wheel bearing/hub assembly — a wobbling hub alters the sensor air gap and triggers false ABS."
+      ],
+      "related_wiring_id": "wire-gd-abs-wheel-speed-sensors"
+    },
+    "abs-module-reality": {
+      "type": "result",
+      "title": "Straight Talk: Wiring Continuity vs. ABS Module Fault",
+      "checks": [
+        "If all 4 wheel speed sensors ohm out evenly (~1.0–1.5 kΩ), tone rings are clean, and M/B fuses + GB-1 ground pass load testing, do an ABS code scan (bi-directional/Subaru-capable scanner).",
+        "Check harness continuity from each corner connector back to ABS connector B150 before replacing the Hydraulic Control Unit (ABSCM&H/U). Used GD ABS modules are cheap and plentiful from salvage yards — match part numbers when swapping, and bleed the brakes after replacement."
+      ],
+      "related_wiring_id": "wire-gd-abs-control-module"
+    }
+  }
+}

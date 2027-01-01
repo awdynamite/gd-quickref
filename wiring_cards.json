@@ -4317,5 +4317,249 @@
         "location_zone": "Under-hood Main Fuse Box"
       }
     ]
+  },
+  "wire-gd-abs-control-module": {
+    "id": "wire-gd-abs-control-module",
+    "circuit": "ABS Control Module & Pump Power / Grounds",
+    "system": "brakes/abs",
+    "source_page": 86,
+    "alternate_source_pages": [
+      87,
+      134
+    ],
+    "note": "ABS Hydraulic Electronic Control Unit (ABSCM&H/U) sits on the passenger strut tower. Always verify the high-current ABS motor/solenoid fuses in the under-hood Main Fuse Box (M/B) and chassis grounds (GB-1/GB-2) before condemning the module.",
+    "notes": "Low battery voltage (<10.5V) during cranking or a failing alternator commonly logs phantom ABS module low-voltage codes and lights the amber ABS lamp. Clear/retest after verifying charging voltage.",
+    "trace": [
+      {
+        "connector": "B150",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Engine bay, passenger strut tower \u2014 ABS Pump Motor B+ feed (via M/B SBF/Fuse)",
+        "expected": "12V constant battery voltage (under-hood M/B ABS motor fuse)"
+      },
+      {
+        "connector": "B150",
+        "pin": 2,
+        "wire_color_code": "WR",
+        "wire_color": "White/Red",
+        "location_zone": "Engine bay, passenger strut tower \u2014 ABS Solenoid Valve B+ feed",
+        "expected": "12V constant battery voltage (verify zero voltage drop under load)"
+      },
+      {
+        "connector": "B150",
+        "pin": 16,
+        "wire_color_code": "B",
+        "wire_color": "Black",
+        "location_zone": "Engine bay, passenger strut tower \u2014 ABS Module Power Ground to GB-1/GB-2",
+        "expected": "<0.2V drop to battery (\u2212); clean ring terminal on strut tower/fender"
+      },
+      {
+        "connector": "B150",
+        "pin": 14,
+        "wire_color_code": "GW",
+        "wire_color": "Green/White",
+        "location_zone": "Brake pedal bracket \u2014 Stop Light Switch input to ABS",
+        "expected": "0V pedal released; 12V pedal pressed"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B150",
+        "color": "Black",
+        "rows": 2,
+        "columns": 10,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2,
+          14,
+          16
+        ],
+        "note": "ABS Control Module / Hydraulic Unit main harness connector (passenger strut tower).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "ABS pump motor B+ feed",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "WR",
+            "function": "ABS solenoid B+ feed",
+            "expected": "12V constant"
+          },
+          {
+            "pin": 14,
+            "wire_color_code": "GW",
+            "function": "Stop light switch input",
+            "expected": "12V brake pressed"
+          },
+          {
+            "pin": 16,
+            "wire_color_code": "B",
+            "function": "Power ground to GB-1/GB-2",
+            "expected": "<0.2V drop to battery (\u2212)"
+          }
+        ]
+      }
+    ],
+    "grounds": [
+      {
+        "id": "GB-1",
+        "location_zone": "Front body ground (core support / passenger fender)",
+        "source_page": 22
+      }
+    ],
+    "splices": [],
+    "fuses_relays": [
+      {
+        "name": "ABS Motor / Solenoid Fuses",
+        "connector": "M/B",
+        "location_zone": "Under-hood Main Fuse Box"
+      }
+    ]
+  },
+  "wire-gd-abs-wheel-speed-sensors": {
+    "id": "wire-gd-abs-wheel-speed-sensors",
+    "circuit": "ABS Wheel Speed Sensors (FL / FR / RL / RR)",
+    "system": "brakes/abs",
+    "source_page": 87,
+    "alternate_source_pages": [
+      86,
+      134
+    ],
+    "note": "4 corners feed directly back to the ABS module (B150). Passive inductive sensors (common 02\u201307 WRX/RS) read ~1.0\u20131.5 k\u03a9 across the 2 pins and generate AC voltage when spinning the wheel by hand.",
+    "notes": "Rust-jacking, metal shavings on the magnetic tip, cracked tone rings, or excessive air gap cause false ABS activation at low speed (pedal buzzing on dry pavement) even when no code is set.",
+    "trace": [
+      {
+        "connector": "ABS-FL",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Driver front wheel well / strut tower \u2014 Front Left WSS connector",
+        "expected": "~1.0\u20131.5 k\u03a9 across pins 1 & 2 (inductive); AC mV pulse when hub rotates"
+      },
+      {
+        "connector": "ABS-FR",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Passenger front wheel well / strut tower \u2014 Front Right WSS connector",
+        "expected": "~1.0\u20131.5 k\u03a9 across pins 1 & 2 (compare left vs right readings)"
+      },
+      {
+        "connector": "ABS-RL",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under rear seat cushion, driver side \u2014 Rear Left WSS connector",
+        "expected": "~1.0\u20131.5 k\u03a9 across pins 1 & 2; inspect cable for rubbing/pinch"
+      },
+      {
+        "connector": "ABS-RR",
+        "pin": 1,
+        "wire_color_code": "W",
+        "wire_color": "White",
+        "location_zone": "Under rear seat cushion, passenger side \u2014 Rear Right WSS connector",
+        "expected": "~1.0\u20131.5 k\u03a9 across pins 1 & 2; open/infinite \u03a9 = failed sensor or broken wire"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "ABS-WSS",
+        "color": "Gray",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Typical 2-pin ABS wheel speed sensor connector (verify corner location on fender/under rear seat).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "W",
+            "function": "WSS signal (+) to ABS module",
+            "expected": "~1.0\u20131.5 k\u03a9 to pin 2"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "WSS return (\u2212) to ABS module",
+            "expected": "AC mV spike spinning wheel"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": []
+  },
+  "wire-gd-brake-fluid-parking-switch": {
+    "id": "wire-gd-brake-fluid-parking-switch",
+    "circuit": "Brake Fluid Level & Parking Brake Switch",
+    "system": "brakes/abs",
+    "source_page": 82,
+    "alternate_source_pages": [
+      54,
+      134
+    ],
+    "note": "The RED brake warning light on the Combination Meter turns ON when EITHER the master cylinder fluid level switch (B55) closes (low fluid) OR the parking brake switch (R11) grounds (handle pulled up).",
+    "notes": "Low brake fluid often indicates worn brake pads rather than a leak \u2014 inspect pad thickness before just topping off the reservoir. Never ignore a steady red BRAKE light while driving.",
+    "trace": [
+      {
+        "connector": "B55",
+        "pin": 1,
+        "wire_color_code": "GB",
+        "wire_color": "Green/Black",
+        "location_zone": "Engine bay, brake master cylinder reservoir \u2014 Fluid Level Switch",
+        "expected": "Open circuit when full; closes to ground when fluid level drops"
+      },
+      {
+        "connector": "R11",
+        "pin": 1,
+        "wire_color_code": "RY",
+        "wire_color": "Red/Yellow",
+        "location_zone": "Center console under parking brake lever \u2014 Parking Brake Switch",
+        "expected": "Open circuit handle down; closes to ground when lever is pulled"
+      }
+    ],
+    "connectors": [
+      {
+        "id": "B55",
+        "color": "Natural",
+        "rows": 1,
+        "columns": 2,
+        "latch_position": "top",
+        "view_side_default": "terminal_side",
+        "populated_pins": [
+          1,
+          2
+        ],
+        "note": "Master cylinder reservoir fluid level switch (2-pin).",
+        "pins": [
+          {
+            "pin": 1,
+            "wire_color_code": "GB",
+            "function": "Signal to Combination Meter BRAKE lamp",
+            "expected": "Grounds when fluid low"
+          },
+          {
+            "pin": 2,
+            "wire_color_code": "B",
+            "function": "Ground return",
+            "expected": "0V / chassis ground"
+          }
+        ]
+      }
+    ],
+    "grounds": [],
+    "splices": [],
+    "fuses_relays": []
   }
 }
