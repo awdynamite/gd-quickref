@@ -526,6 +526,14 @@ async function renderDtcQuickRef(container) {
   draw('');
   input.addEventListener('input', e => draw(e.target.value));
 }
+    if (!wiringRoot) return;
+    wiringRoot.innerHTML = '<div class="ns-card">Loading wiring circuits…</div>';
+    const data = await ensureWiringData();
+    if (!data) {
+      wiringRoot.innerHTML = '<div class="ns-card">Wiring cards not available offline yet.</div>';
+      return;
+    }
+
    const GROUP_ORDER = [
       'starting/charging',
       'fuel',
