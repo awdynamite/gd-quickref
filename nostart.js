@@ -595,7 +595,6 @@ renderDtcQuickRef(root);
 
     wiringRoot.innerHTML = '';
     wiringRoot.appendChild(wrap);
-  }
 function goTo(nextId) {
     if (nextId === '__CROSSLINK_NOSTART_BATTERY__') {
       startTree('nostart').then(() => {
