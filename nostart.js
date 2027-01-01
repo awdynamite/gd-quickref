@@ -362,6 +362,7 @@ obd: {
     card.appendChild(opts);
     root.innerHTML = '';
     root.appendChild(card);
+renderDtcQuickRef(root);
   }
 
   async function startTree(treeId, targetNodeId = null) {
@@ -418,6 +419,91 @@ obd: {
       wiringRoot.innerHTML = '<div class="ns-card">Wiring cards not available offline yet.</div>';
       return;
     }
+// --- Common GD DTC Quick-Ref (Top 20) ---
+
+  if (!_dtcCache) {
+    try {
+      const res = await fetch('./dtc_quickref.json');
+      const data = await res.json();
+      _dtcCache = data.codes || [];
+    } catch (e) {
+      wrap.innerHTML = '<p style="color:#9ca3af;font-size:13px;">DTC quick-ref unavailable offline.</p>';
+      return;
+    }
+  }
+
+  wrap.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <h3 style="margin:0;font-size:14px;color:#f59e0b;letter-spacing:0.04em;text-transform:uppercase;">
+        Common GD DTCs (${_dtcCache.length})
+      </h3>
+    </div>
+    <input id="dtc-search-input" type="search" placeholder="Filter code or symptom (e.g. P0300, misfire, boost)..."
+      style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #374151;background:#111827;color:#f3f4f6;font-size:14px;" />
+    <div id="dtc-cards-list" style="display:flex;flex-direction:column;gap:8px;"></div>
+  `;
+
+  const input = wrap.querySelector('#dtc-search-input');
+  const listEl = wrap.querySelector('#dtc-cards-list');
+
+  const draw = (q = '') => {
+    const term = q.trim().toLowerCase();
+    const matches = _dtcCache.filter(c =>
+      !term ||
+      c.code.toLowerCase().includes(term) ||
+      c.name.toLowerCase().includes(term) ||
+      c.likely_cause.toLowerCase().includes(term)
+    );
+
+    if (!matches.length) {
+      listEl.innerHTML = '<p style="color:#9ca3af;font-size:13px;margin:4px 0;">No matching DTC codes.</p>';
+      return;
+    }
+
+    listEl.innerHTML = matches.map(c => `
+      <div style="background:#161b26;border:1px solid #2b2f3a;border-radius:10px;padding:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">
+          <strong style="color:#f59e0b;font-family:monospace;font-size:14px;">${c.code}</strong>
+          <span style="color:#9ca3af;font-size:11px;text-transform:uppercase;">${c.tree_id}</span>
+        </div>
+        <div style="color:#f3f4f6;font-size:14px;font-weight:600;margin:4px 0;">${c.name}</div>
+        <div style="color:#9ca3af;font-size:13px;line-height:1.4;margin-bottom:8px;">${c.likely_cause}</div>
+        <button type="button" data-dtc-tree="${c.tree_id}"
+          style="background:#f59e0b;color:#111827;border:none;border-radius:6px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;">
+          Open ${c.tree_id.toUpperCase()} Tree →
+        </button>
+      </div>
+    `).join('');
+
+    listEl.querySelectorAll('[data-dtc-tree]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tid = btn.getAttribute('data-dtc-tree');
+        if (typeof startTree === 'function' && TREES[tid]) {
+          startTree(tid);
+        } else if (typeof loadTree === 'function' && TREES[tid]) {
+          loadTree(tid);
+        }
+      });
+    });
+  };
+
+  draw('');
+  input.addEventListener('input', e => draw(e.target.value));
+}
+let _dtcCache = null;
+
+async function renderDtcQuickRef(container) {
+  if (!container) return;
+
+  // Avoid duplicate sections on re-render
+  let wrap = container.querySelector('#dtc-quickref-section');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.id = 'dtc-quickref-section';
+    wrap.style.cssText = 'margin-top:20px;padding-top:16px;border-top:1px solid #2b2f3a;';
+    container.appendChild(wrap);
+  }
+
 
    const GROUP_ORDER = [
       'starting/charging',
