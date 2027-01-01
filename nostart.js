@@ -51,6 +51,12 @@ hvac: {
       file: './hvac_tree.json',
       label: 'No A/C / no heat / blower dead',
       sub: 'Blower resistor, A/C clutch, low charge, heater core'
+    },
+obd: {
+      id: 'obd',
+      file: './obd_tree.json',
+      label: "OBD2 port dead / won't connect",
+      sub: 'DLC pin 16 power, grounds, K-Line/CAN, immobilizer'
     }
   };
 

@@ -1,0 +1,93 @@
+{
+  "tree_id": "obd",
+  "title": "OBD2 port dead / won't connect",
+  "start_node": "obd-start",
+  "nodes": {
+    "obd-start": {
+      "type": "question",
+      "question": "When you plug a scan tool into the OBD-II port (B40), what happens?",
+      "test_note": "The DLC (B40) is under the driver-side dash knee bolster above the pedals. Always check with key ON (engine off) first.",
+      "options": [
+        { "label": "Scan tool screen stays completely DEAD (no power)", "next_id": "obd-power-check" },
+        { "label": "Scan tool powers up, but says 'No Link' / 'Failed to Connect'", "next_id": "obd-comm-check" },
+        { "label": "Connects, but car won't start / red key security light flashing", "next_id": "obd-immo-verdict" }
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-power-check": {
+      "type": "question",
+      "question": "Check B40 Pin 16 (RW) for 12V constant power and Pins 4 (B) / 5 (BW) for ground.",
+      "test_note": "Pin 16 is the bottom-right corner when looking straight at the DLC face with the wide edge on top. Measure between Pin 16 and a known good chassis ground first, then Pin 16 to Pin 4 and Pin 5.",
+      "options": [
+        { "label": "0V on Pin 16 (missing 12V constant power)", "next_id": "obd-verdict-fuse" },
+        { "label": "12V present to chassis, but dead to Pin 4 or Pin 5", "next_id": "obd-verdict-ground" },
+        { "label": "12V and both grounds are GOOD at B40", "next_id": "obd-verdict-spread-pins" }
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-verdict-fuse": {
+      "type": "result",
+      "title": "Verdict: Blown DLC Power Fuse (Interior F/B)",
+      "checks": [
+        "Next action: Check the interior fuse box (F/B) under the driver dash — Pin 16 shares a constant 12V feed with the Dome / Clock / Cigarette lighter circuit depending on GD model year.",
+        "If the fuse blows again immediately, unplug any aftermarket accessories (boost controller, dash cam, radio harness splice) before replacing."
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-verdict-ground": {
+      "type": "result",
+      "title": "Verdict: Open OBD-II Ground (Pin 4 or Pin 5)",
+      "checks": [
+        "Next action: Check continuity from B40 Pin 4 (B) and Pin 5 (BW) to instrument panel ground GI-1 (<0.2V drop to battery negative).",
+        "Repair any broken ground wire or loose GI-1 eyelet behind the driver kick panel / dash brace."
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-verdict-spread-pins": {
+      "type": "result",
+      "title": "Verdict: Spread DLC Terminals or Bad Scan Tool",
+      "checks": [
+        "Next action: Inspect the metal female terminals inside B40 — oversized cheap Bluetooth dongles often spread Pin 16, 4, or 5 open so normal pins lose contact.",
+        "Test your scan tool on another vehicle to rule out a blown internal fuse or bad OBD cable."
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-comm-check": {
+      "type": "question",
+      "question": "What model year GD are you scanning, and do you have aftermarket audio/gauges tapped in?",
+      "test_note": "2002–2005 GD uses K-Line / SSM on Pin 7 (G). 2006–2007 CAN-equipped models add CAN High (Pin 6, L) and CAN Low (Pin 14, W).",
+      "options": [
+        { "label": "02–05 WRX/RS/STI — Pin 7 (K-Line) won't talk", "next_id": "obd-verdict-kline" },
+        { "label": "06–07 WRX/STI — CAN / K-Line won't talk", "next_id": "obd-verdict-can" }
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-verdict-kline": {
+      "type": "result",
+      "title": "Verdict: K-Line / Pin 7 or Aftermarket Radio Fault",
+      "checks": [
+        "Next action: Confirm ignition is ON (key in ON, not ACC). Check Pin 7 (G) for ~10–12V idle voltage with key ON.",
+        "Disconnect aftermarket radios, Accessports, or wideband/datalogger taps — a shorted aftermarket device pulling the K-Line down kills communication with the ECM."
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-verdict-can": {
+      "type": "result",
+      "title": "Verdict: CAN Bus / Terminating Resistance Fault (06–07)",
+      "checks": [
+        "Next action: With battery disconnected, measure resistance between B40 Pin 6 (CAN-H) and Pin 14 (CAN-L). Normal CAN bus reads ~60 Ω (two 120 Ω resistors in parallel).",
+        "If it reads ~120 Ω or open, one leg of the CAN bus or an ECM/cluster connector is open. If 0 Ω, the CAN lines are shorted together."
+      ],
+      "related_wiring_id": "wire-gd-obd2-dlc"
+    },
+    "obd-immo-verdict": {
+      "type": "result",
+      "title": "Verdict: Immobilizer Lockout (05–07 STI, 06–07 WRX)",
+      "checks": [
+        "Note: 2002–2005 USDM WRX does not have a factory immobilizer. On 05–07 STI / 06–07 WRX, a flashing/solid red key light means the ECM isn't getting a valid handshake from the transponder ring (B110) / Immobilizer module (B112).",
+        "Next action: Try a spare factory key (metal-only blank keys won't start the car), check around the ignition barrel for a dislodged antenna ring or aftermarket remote-start bypass, and inspect B112 power/ground."
+      ],
+      "related_wiring_id": "wire-gd-immobilizer"
+    }
+  }
+}
